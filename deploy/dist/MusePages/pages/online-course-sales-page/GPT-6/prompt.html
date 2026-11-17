@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Course Sales Page | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Online Course Sales Page</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Online Course Sales Page
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+A single-page sales page for [COURSE], an online course teaching [TOPIC], taught by [INSTRUCTOR], priced $[PRICE] or three payments of $[PRICE]/3-ish (plan math exact in content.ts). It must do the long-form job in one scroll: promise + video-frame hero (placeholder modal, honest), sample outcome strip, six-module curriculum accordion, instructor story, three sample results, full-pay/3-pay pricing with inclusions, a 30-day guarantee, and an eight-question FAQ. One page: index.html with sections (#curriculum, #instructor, #results, #pricing, #faq). Everything runs in the browser; nothing is submitted anywhere.
+
+- Audience: Hobbyists and career-switchers 22–45 who have three tabs of similar courses open and a folder of abandoned projects. They buy when the curriculum proves depth, the results feel honest, and the guarantee removes the last excuse.
+- Goal: Sell the enrollment. Within ten seconds a visitor knows what they&#39;ll make and that it&#39;s for beginners; within three minutes they&#39;ve read two modules, one result and the guarantee.
+- Tone: Encouraging and specific, like the instructor&#39;s first email to a student: concrete outcomes (&#39;you will ship a 60-second game&#39;), zero income claims, one warm joke per screen.
+
+## Stack
+- Framework: Vite 5 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: react (MIT), react-dom (MIT), motion (motion.dev, import from &#39;motion/react&#39;) (MIT), lucide-react (MIT), tailwindcss (MIT), postcss (MIT), autoprefixer (MIT), vite (MIT), @vitejs/plugin-react (MIT), typescript (Apache-2.0), @fontsource/domine (OFL-1.1), @fontsource-variable/assistant (OFL-1.1)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Scaffold with npm create vite@latest using the react-ts template. One HTML page at the project root: index.html (entry src/main.tsx).
+  - vite.config.ts: base &#39;./&#39;, plugins [react()], build { outDir &#39;dist&#39;, sourcemap false, assetsInlineLimit 0 }. Do not copy src/ into dist/.
+  - Tailwind 3.4 through PostCSS, content [&#39;./index.html&#39;, &#39;./src/**/*.{ts,tsx}&#39;]. In tailwind.config.ts add every color under Design to theme.extend.colors with kebab-case keys (cream, walnut, card, espresso, roast, marigold, marigold-deep, sage, rule) and fontFamily display [&#39;Domine&#39;, &#39;Georgia&#39;, &#39;serif&#39;], sans [&#39;Assistant Variable&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;]. Set borderRadius DEFAULT to 14px and add maxWidth { container: &#39;1080px&#39; } — a letter-width read.
+  - In src/fonts.ts import &#39;@fontsource/domine/500.css&#39;, &#39;@fontsource/domine/700.css&#39; and &#39;@fontsource-variable/assistant&#39;; import src/fonts.ts and src/index.css from the entry file.
+  - File layout: src/content.ts (every string, module, lesson, run time, result, plan, inclusion, FAQ answer and image path, typed), src/lib/brand.ts (courseSlug = [COURSE] lowercased with every run of non-alphanumeric characters replaced by &#39;-&#39;, emailDomain = &#39;hello.&#39; + instructorSlug + &#39;.example&#39; style invented address: instructor@ + courseSlug without hyphens + &#39;.com&#39;), src/lib/storage.ts (safe localStorage get/set wrapped in try/catch, keys prefixed with courseSlug + &#39;:&#39;).
+  - State: src/store/plan.ts is a tiny external store (useSyncExternalStore) holding { plan: &#39;full&#39; | &#39;three&#39; } persisted to localStorage key courseSlug + &#39;:plan&#39;; the pricing card, sticky CTA and final CTA all read the same plan price.
+  - Components in src/components/: Header.tsx (sticky with an always-visible Enroll button reading the live plan price), Hero.tsx (VideoFrame.tsx — poster, play glyph, duration badge; PlayModal.tsx — the honest placeholder), OutcomeStrip.tsx, Curriculum.tsx (ModuleAccordion.tsx), Instructor.tsx, Results.tsx (ResultCard.tsx), Pricing.tsx (PlanToggle.tsx, IncludedList.tsx), Guarantee.tsx, Faq.tsx, FinalCta.tsx, Footer.tsx, Reveal.tsx (Motion whileInView wrapper), Eyebrow.tsx. src/pages/Home.tsx composes them.
+  - Before the first build, download every image listed under Assets into public/images/ with curl -L -o using the exact file names given. The build itself never fetches anything.
+  - public/favicon.svg as described under Assets. index.html: lang en, &lt;meta name=&#39;theme-color&#39; content=&#39;#FAF6EE&#39;&gt;, &lt;link rel=&#39;icon&#39; href=&#39;./favicon.svg&#39; type=&#39;image/svg+xml&#39;&gt;, &lt;title&gt;[COURSE] — Learn [TOPIC] from zero&lt;/title&gt;.
+  - Write ASSETS.md at the project root as described under Assets.
+  - dist/ holds index.html, hashed JS/CSS, the woff2 fonts, favicon.svg and the six images. Keep it under 10 MB.
+
+## Variables
+- [COURSE] — Course name (default: &quot;Tiny Games Workshop&quot;). Invented course title. Used in the title, hero, header, footer, localStorage keys and the enrollment button (&#39;Enroll — $[PRICE]&#39;). Never a real course.
+- [TOPIC] — What it teaches (default: &quot;making tiny 2D games from scratch&quot;). One lowercase phrase for the skill. Drives the hero promise, module titles, two results and three FAQ answers. Keep it beginner-true (no prior experience needed).
+- [INSTRUCTOR] — Instructor (default: &quot;Theo Marsh&quot;). The invented teacher&#39;s name. Used in the bio, the video modal (&#39;a note from [INSTRUCTOR]&#39;), results&#39; context and the footer signature. Never a real person.
+- [PRICE] — Full price (default: &quot;149&quot;). The full-payment price as digits. The three-pay plan is exactly 3 × $55 for the default ($165 total, stated plainly); if [PRICE] differs, the plan prices recompute in content.ts as round thirds + $16 with the total shown. Drives the pricing card, sticky CTA and final CTA.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/online-course-sales-page in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+---
+**This is the public part of a VibeFather Pro prompt.** The page sections, layout, motion and asset instructions that make the live demo look the way it does are for Pro members: https://vibefather.ai/templates/online-course-sales-page?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=awesome-vibe-coding-websites&amp;utm_content=pro-prompt
+— Prompt by VibeFather · https://vibefather.ai/t/online-course-sales-page · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

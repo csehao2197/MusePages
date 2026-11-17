@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aethera — Beyond silence | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Aethera — Beyond silence</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>Prompt: Cinematic Hero Section with Looping Video Background
+
+Create a fullscreen single-page hero section using React + Vite + Tailwind CSS + TypeScript with the following specifications:
+
+Fonts:
+Display text (headings, logo): Instrument Serif
+Body text (navigation, descriptions): Inter
+Import both fonts in /src/styles/fonts.css
+
+Video Background:
+URL: https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_083109_283f3553-e28f-428b-a723-d639c617eb2b.mp4
+Position: top: &#39;300px&#39; with inset: &#39;auto 0 0 0&#39;
+Implement custom fade-in/fade-out loop logic using React useEffect and useRef:
+Use requestAnimationFrame to continuously monitor currentTime and duration
+Fade in over 0.5s at the start (opacity 0 to 1)
+Fade out over 0.5s before the end (opacity 1 to 0)
+On ended event: set opacity to 0, wait 100ms, reset currentTime = 0, then play() again
+This creates a seamless manual loop with smooth fade transitions
+Add gradient overlays: absolute inset-0 bg-gradient-to-b from-background via-transparent to-background positioned over the video
+
+Navigation Bar:
+Logo: &quot;Aethera®&quot; (with registered trademark symbol as superscript)
+Logo styling: text-3xl, tracking-tight, Instrument Serif, color #000000
+Menu items: Home (color #000000), Studio, About, Journal, Reach Us (all others #6F6F6F)
+Menu items: text-sm with transition-colors
+CTA button: &quot;Begin Journey&quot;, rounded-full, px-6 py-2.5, text-sm, black background (#000000), white text, hover scale 1.03
+Layout: flex justify-between, px-8 py-6, max-w-7xl mx-auto
+
+Hero Section:
+Positioning: paddingTop: &#39;calc(8rem - 75px)&#39;, pb-40
+Layout: centered (flex flex-col items-center justify-center text-center), px-6
+Headline:
+Text: &quot;Beyond silence, we build the eternal.&quot;
+Styling: text-5xl sm:text-7xl md:text-8xl, max-w-7xl, font-normal
+Font: Instrument Serif
+Line height: 0.95
+Letter spacing: -2.46px
+Color: #000000 for main text, #6F6F6F for italic emphasized words (&quot;silence,&quot; and &quot;the eternal.&quot;)
+Animation: animate-fade-rise
+
+Description:
+Text: &quot;Building platforms for brilliant minds, fearless makers, and thoughtful souls. Through the noise, we craft digital havens for deep work and pure flows.&quot;
+Styling: text-base sm:text-lg, max-w-2xl, mt-8, leading-relaxed
+Color: #6F6F6F
+Animation: animate-fade-rise-delay
+
+Hero CTA Button:
+Text: &quot;Begin Journey&quot;
+Styling: rounded-full, px-14 py-5, text-base, mt-12
+Colors: black background (#000000), white text (#FFFFFF)
+Hover: scale 1.03
+Animation: animate-fade-rise-delay-2
+
+Colors:
+Background: white (#FFFFFF)
+Headlines/logos/buttons: black (#000000)
+Descriptions/menu items: gray (#6F6F6F)
+Button text: white (#FFFFFF)
+
+Animations (in /src/styles/theme.css):
+fade-rise: opacity 0 to 1, translateY 20px to 0, duration 0.8s, ease-out
+fade-rise-delay: same as fade-rise but with 0.2s delay
+fade-rise-delay-2: same as fade-rise but with 0.4s delay
+
+Layout Structure:
+Container: relative min-h-screen w-full overflow-hidden
+Background video layer (z-0)
+Gradient overlay on video
+Navigation bar (z-10)
+Hero section (z-10)
+All elements should be responsive and maintain the glassmorphic aesthetic with the specified padding, positioning, and smooth animations.
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

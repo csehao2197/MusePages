@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zedian UX UI design portfolio | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Zedian UX UI design portfolio</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>Act like an award-winning elite designer and expert web developer. Your objective is to build a premium, highly responsive, visually stunning, and interactive dark-themed portfolio website from scratch using React, Tailwind CSS, and Framer Motion. The resulting website should feel highly polished, expensive, and dynamic, employing smooth scroll transitions, micro-interactions, and 3D stacking effects.
+
+Follow this detailed specification precisely to recreate the website.
+
+---
+
+## 1. Technical Stack \u0026 Architecture
+- **Framework**: React.js (via Vite)
+- **Styling**: Tailwind CSS
+- **Animation Library**: Framer Motion (used for all scroll animations, layouts, and physics-based interactions)
+- **Icons**: `lucide-react`
+- **File Structure**:
+  - `src/App.jsx` (Main container, renders Navbar, Hero, About, RecentWorks, Services, Footer)
+  - `src/index.css` (Tailwind directives and global styles like dark background)
+  - `src/components/` (Contains all UI sections)
+
+## 2. Design System
+
+### Color Palette
+- **Primary Background**: `#0d1116` (Deep dark slate)
+- **Secondary Background/Surface**: `#14181f` (Slightly lighter slate for cards)
+- **Primary Accent**: `#00df8f` (Vibrant neon green / Cyberpunk green)
+- **Gradient Accent**: `from-[#00df8f] to-[#00b373]`
+- **Primary Text**: `#ffffff` (Pure white for headings)
+- **Secondary Text**: `#9ca3af` (Gray-400 for paragraphs)
+- **Borders/Dividers**: `rgba(255, 255, 255, 0.1)` (White with 10% opacity)
+
+### Typography
+- **Primary Font**: Modern sans-serif (e.g., &#39;Inter&#39;, &#39;Outfit&#39;, or &#39;Space Grotesk&#39;)
+- **Headings (`font-display`)**: Bold, tight letter spacing (`tracking-tighter`), tight line heights (`leading-[0.9]`).
+- **Body (`font-sans`)**: Regular to Medium, relaxed line height (`leading-relaxed`) for readability.
+- **Labels/Tags**: Uppercase, heavily spaced (`tracking-widest`), small sizes (`text-sm` or `text-xs`).
+
+---
+
+## 3. Section Specifications
+
+### A. Navigation Bar (`Navbar.jsx`)
+- **Layout**: Fixed top, `w-full`, `h-24`, `z-50`.
+- **Styling**: `bg-[#0f1115]/80` with `backdrop-blur-md` for a glass effect.
+- **Logo**: Left-aligned &quot;ZEDIAN&quot; in white text with a neon green period (`&lt;span className=&quot;text-[#00df8f]&quot;&gt;.&lt;/span&gt;`). Clicking the logo triggers a smooth scroll to the top of the page.
+- **Links**: Center-right aligned list (`ABOUT`, `WORK`, `CONTACT`). Text is `text-sm`, `font-semibold`, `text-gray-300`, uppercase, with a hover transition to `#00df8f`. Clicking a link smoothly scrolls to the respective section ID.
+- **Action Button**: Far right circular button with a neon green dot inside.
+
+### B. Hero Section (`Hero.jsx`)
+- **Layout**: `min-h-screen`, vertically centered, hidden overflow. Split into two columns on desktop (`lg:grid-cols-2`).
+- **Background**: Deep background color `#0d1116` with a faint CSS grid overlay (`linear-gradient` 1px lines, 40px sizing, 3% opacity).
+- **Typography Graphic**: A massive, barely visible text reading &quot;DESIGN&quot; (`text-[20vw]`, `opacity-[0.02]`) centered in the absolute background.
+- **Left Column (Text Content)**:
+  - Subheading: &quot;UX/UI DESIGNER&quot; with a small neon green dot indicator.
+  - Main Heading: &quot;DIGITAL&quot; in solid white, followed by &quot;EXPERIENCES.&quot; where &quot;EXPERIENCES&quot; uses an outline text effect (`text-transparent`, `WebkitTextStroke: &#39;2px #00df8f&#39;`) and the period is solid neon green.
+  - Body: Short intro paragraph explaining the designer&#39;s craft.
+  - CTA Buttons: 
+    - &quot;View My Work&quot;: Neon green gradient background, pill shape, white icon inside. Scale-up on hover.
+    - &quot;Contact Me&quot;: Dark surface, thin white border, green dot.
+- **Right Column (Interactive ID Card)**:
+  - Use `&lt;motion.div&gt;` with `drag`, `dragElastic={0.2}`, and `dragConstraints`.
+  - Floating animation using `animate={{ y: [0, -15, 0], rotateZ: [-1, 1, -1] }}` on an infinite loop.
+  - **Visual Design**: Looks like a physical ID badge. Dark gray rounded container with an inner border.
+  - Contains a centered portrait image (use a placeholder AI portrait).
+  - Bottom of the card features a dark gradient overlay revealing the text &quot;Zedian.&quot; and &quot;Lead UX/UI Designer&quot;.
+  - A &quot;Lanyard Strip&quot; extends upwards from the card out of the screen using absolute positioning.
+
+### C. About Section (`About.jsx`)
+- **Layout**: `py-32`, split layout (`lg:grid-cols-2`). Section ID: `#about`.
+- **Left Column**:
+  - Heading: &quot;DESIGNING WITH PURPOSE.&quot;
+  - Text: Two paragraphs detailing a multidisciplinary background.
+  - Stats Row: Two columns showing &quot;20+ Awards&quot; and &quot;100% Commitment&quot; separated by a thin vertical divider.
+- **Right Column (My Toolkit)**:
+  - A glassmorphism card (`bg-white/5`, `backdrop-blur-md`) containing an array of skill chips.
+  - Skills: &#39;UI/UX Design&#39;, &#39;Figma&#39;, &#39;React.js&#39;, &#39;Framer Motion&#39;, &#39;Tailwind CSS&#39;, etc.
+  - Hover states: Chips glow neon green on hover (`hover:border-[#00df8f] hover:text-[#00df8f] hover:shadow-[0_0_15px_rgba(0,223,143,0.3)]`).
+  - Animation: Chips stagger fade-in when scrolled into view.
+
+### D. Recent Works Section (`RecentWorks.jsx`)
+- **Layout**: `py-32`. Top header features &quot;RECENT WORKS&quot; and a &quot;View All Projects&quot; button. Section ID: `#work`.
+- **Core Mechanic**: A 3D Stacked Card Interactive Deck.
+  - Render a grid split (`lg:grid-cols-12`). Left side (7 cols) holds the stack, right side (5 cols) holds project details.
+  - **Left Side (The Stack)**: Absolute positioned cards stacked on top of each other. Uses React State `activeIdx`.
+    - Active card (`diff === 0`) is at `y: 0`, `scale: 1`, front z-index.
+    - Cards behind shift down (`y: diff * 35`), scale down (`scale: 1 - diff * 0.05`), and tilt backward (`rotateX: diff * 2`).
+    - Interaction: Clicking the front card cycles it to the back. Clicking a back card pulls it instantly to the front.
+    - Images: Use high-quality Unsplash architecture/design URLs.
+  - **Right Side (Description Panel)**:
+    - Anchored to the top (`items-start`). No background or borders, just raw text.
+    - Uses `&lt;AnimatePresence mode=&quot;wait&quot;&gt;` to cleanly fade/slide text when the active project changes.
+    - Displays: Category, Title, Description, Tags (array of pills), and an &quot;Explore Project&quot; button.
+    - Bottom of the left column contains a navigation dot indicator mapping to the active card.
+
+### E. Services Section (`Services.jsx`)
+- **Layout**: Accordion style list inside a narrow container (`max-w-4xl`).
+- **Heading**: Centered, &quot;STAGES OF WEBSITE DEVELOPMENT&quot; (with &quot;DEVELOPMENT&quot; using a transparent text stroke outline).
+- **Accordion Items**: 
+  - List of stages: BRIEFING, ANALYTICS, PROTOTYPING, DESIGN, ADAPTIVE, THE FINAL.
+  - Each item has a number, large title, and a Plus/Minus toggle icon.
+  - On click, use `&lt;AnimatePresence&gt;` and `&lt;motion.div&gt;` to smoothly animate height (`height: &#39;auto&#39;`) to reveal descriptive text beneath.
+  - Staggered `whileInView` fade-in for the list items upon scrolling.
+
+### F. Footer Section (`Footer.jsx`)
+- **Layout**: `pt-32 pb-10`, `border-t border-white/10`. Section ID: `#contact`.
+- **Background Graphic**: Massive text reading &quot;CONTACT&quot; (`text-[25vw]`) anchored to the bottom with 5% opacity.
+- **Top Row**: 
+  - Left: &quot;HOW CAN I HELP?&quot; heading and bio paragraph. Email CTA button (solid white, black text, pill shape).
+  - Right: Two-column grid of links (&quot;Menu&quot; and &quot;Socials&quot;).
+- **Bottom Row**: Copyright text (&quot;© 2026 Zedian Portfolio. All rights reserved.&quot;) and privacy links.
+
+---
+
+## 4. Animations \u0026 Micro-Interactions
+- **Scroll Triggers**: Every major text block and container must use `framer-motion`&#39;s `whileInView={{ opacity: 1, y: 0 }}`. Use `viewport={{ once: true, margin: &quot;-100px&quot; }}` so animations trigger cleanly as elements enter the screen.
+- **Staggering**: Use `transition={{ delay: index * 0.1, duration: 0.6 }}` when animating lists (like the skills chips or service items).
+- **Physics**: The ID card in the Hero section MUST use `framer-motion` drag physics with `dragElastic={0.2}` and `dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}` so it snaps back naturally like a real hanging badge.
+- **Transitions**: The 3D stack in Recent Works should use an easing curve `ease: [0.32, 0.72, 0, 1]` for luxurious, smooth card swapping.
+
+## 5. Responsive Behavior
+- **Mobile First**: Use default Tailwind utility classes for mobile layout.
+- **Typography**: Scale fonts dynamically (e.g., `text-3xl sm:text-4xl md:text-5xl lg:text-6xl`).
+- **Layouts**: Grids collapse to single columns on small screens (`grid-cols-1 md:grid-cols-2 lg:grid-cols-12`).
+- **Stack UI**: Ensure the 3D card stack container height is responsive (`h-[340px] sm:h-[450px] md:h-[480px]`) so the navigation dots sit flush beneath the images on all screen sizes.
+
+## 6. Image Assets
+Use placeholder images from Unsplash. Example assets for the Recent Works array:
+- `https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80\u0026w=800\u0026auto=format\u0026fit=crop`
+- `https://images.unsplash.com/photo-1542204165-65bf26472b9b?q=80\u0026w=800\u0026auto=format\u0026fit=crop`
+- `https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80\u0026w=800\u0026auto=format\u0026fit=crop`
+- `https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80\u0026w=800\u0026auto=format\u0026fit=crop`
+
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

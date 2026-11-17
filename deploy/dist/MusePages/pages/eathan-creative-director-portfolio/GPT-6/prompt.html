@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eathan Creative Director Portfolio | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Eathan Creative Director Portfolio</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># AI Code Generation Blueprint: High-Contrast Creative Director Portfolio
+
+Act as an award-winning UI/UX designer and elite frontend web developer. Create a highly detailed and comprehensive web application mimicking the digital portfolio of &quot;Eathan&quot;.
+
+Follow this precise blueprint to construct a fully responsive, pixel-perfect, interactive portfolio web application in React (Vite + TypeScript + Tailwind CSS + Framer Motion + Three.js).
+
+================================================================================
+1. DESIGN SYSTEM \u0026 AESTHETICS
+================================================================================
+
+### Color Palette (Hex/RGB)
+*   **Primary Background (Deep Space Blue)**: `#030014`
+*   **Secondary Drawer Background**: `#333333`
+*   **Highlight / Accent (Electric Acid Lime Green)**: `#CCFF00`
+*   **Primary Text**: `#FFFFFF`
+*   **Secondary Text / Meta**: `rgba(255, 255, 255, 0.5)` or `white/50`
+*   **Line / Energy Elements**: `#88AAFF` (opacity 0.2)
+
+### Typography
+Define the following CSS custom properties via Tailwind `@theme`:
+*   **Display Font (`font-display`)**: `&quot;Anton&quot;, &quot;Impact&quot;, &quot;Arial Black&quot;, sans-serif`
+*   **Sans Font (`font-sans`)**: `&quot;Space Grotesk&quot;, &quot;Inter&quot;, system-ui, sans-serif`
+*   **Mono Font (`font-mono`)**: `&quot;IBM Plex Mono&quot;, &quot;SFMono-Regular&quot;, Consolas, monospace`
+
+**Selection Style**: 
+Background: `#CCFF00`, Text: `#000000`.
+
+================================================================================
+2. LAYOUT \u0026 HIERARCHY
+================================================================================
+
+The application relies on a single-view React `App.tsx` utilizing a layered z-index strategy. The root wrapper uses `min-h-screen`, `overflow-hidden`, `flex-col`, and `bg-[#030014]`.
+
+### Z-Index Layers:
+*   `z-0`: `ParticleBackground` (Three.js WebGL canvas).
+*   `z-10`: `HeroImage` (Large, absolute-positioned cut-out character at the bottom).
+*   `z-20`: `HeroContent` (Typography and bio text, centered and responsive).
+*   `z-30`: `Header` and `FooterMarquee` (Sticky overlays).
+*   `z-50`: `InfoDrawer` (Sliding side panel).
+
+================================================================================
+3. COMPONENT SPECIFICATIONS
+================================================================================
+
+### 3.1. ParticleBackground (Three.js WebGL)
+*   **Setup**: Full-screen fixed canvas (`z-0`), `pointer-events-none`.
+*   **Particles**: `15,000` points using `PointsMaterial`. Additive blending, base color `0x001f3f`, size `0.5`, opacity `0.2`.
+*   **Lines**: `530` energy lines moving forward in Z-space, using `LineMaterial`, color `0x88aaff`, linewidth `0.005`, opacity `0.20`, dashed `true`.
+*   **Post-processing**: `EffectComposer` with `RenderPass` and `UnrealBloomPass` (threshold 1.0, strength 0.8, radius 0.1).
+*   **Interaction**: On mouse move, calculate 3D pointer intersection. 
+    *   **Effect**: Particles within a distance of `20` are repulsed (force multiplier `0.04`) and their color interpolates towards `#CCFF00` (max mix multiplier `0.4`).
+    *   Spring force returns them to original positions.
+
+### 3.2. Header
+*   **Logo**: Left-aligned, &quot;EATHAN&quot; (`font-display`, uppercase, tracking-widest). Next to it is a circle (`bg-[#CCFF00]`, text black, `w-10 h-10`) containing &quot;✦&quot; that rotates 180 degrees on group hover.
+*   **Links**: &quot;ARCHIVE&quot;, &quot;PROCESS&quot;, &quot;LABS&quot; (hidden on mobile, font-mono, text-xs).
+*   **Action Button**: &quot;COMMISSION&quot; button triggering the drawer.
+
+### 3.3. Hero Content (Typography \u0026 Bio)
+*   **Position**: Flex-1 container, centered, relative `z-20`.
+*   **Mammoth Headline**: 
+    *   Top line: &quot;DESIGN WITH&quot; - Transparent text with a white stroke (`-webkit-text-stroke: 1px white`, thicker on larger breakpoints). Sizes range from `17px` to `70px`.
+    *   Bottom line: Rotates between &quot;PURPOSE&quot;, &quot;IMPACT&quot;, &quot;INTENT&quot; every 4 seconds. Solid `#CCFF00` text, extremely large sizes (`50px` to `180px`). Uses a custom React `ScrambleText` effect cycling random uppercase characters before settling on the target word.
+*   **Typewriter Bio**: 
+    *   Text: `&quot;I&#39;m Eathan — a freelance UI/UX designer crafting bold, high-contrast digital experiences that are intuitive, impactful, and built to stand out.&quot;`
+    *   Animation: Framer Motion staggering effect (`delay: index * 0.02`, `duration: 0.05` per character). The entire bio remounts and re-animates on a loop every 7 seconds via a shifting React `key`.
+
+### 3.4. Hero Image (Subject Cut-out)
+*   **Asset**: `https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/hero_main_1.png.png`
+*   **Position**: Absolute bottom, centered horizontally (`left-1/2 -translate-x-1/2`). `z-10`.
+*   **Sizing**: Responsive height taking up maximum available vertical space (`85%` mobile to `110%` desktop), ensuring prominent presence.
+*   **Filters**: `brightness-95`, `grayscale`, `contrast-125`, and a large drop shadow (`drop-shadow-[0_25px_50px_rgba(0,0,0,0.5)]`).
+*   **Animation**: Subtle scale up (`scale-[1.04]`) with a 700ms ease-out transition on hover.
+
+### 3.5. Footer Marquee
+*   **Content**: &quot;EATHAN ROY // CREATIVE DIRECTOR // EATHAN ROY // CREATIVE DIRECTOR //&quot;
+*   **Style**: Ultra-large transparent text with a thin white stroke (`-webkit-text-stroke: 1px rgba(255,255,255,0.15)`). Positioned absolutely at the bottom edge. Infinite CSS translate keyframe animation.
+
+### 3.6. InfoDrawer (Side Menu)
+*   **Animation**: Slides in from the right using Framer Motion (`x: &#39;100%&#39;` to `0`, spring physics).
+*   **Design**: Width `sm:max-w-xl md:max-w-2xl`. Background `bg-[#333333]`. Border left `border-white/5`.
+*   **Structure**: 
+    *   Sticky header (`bg-[#333333]/90` backdrop blur) with a close button and dynamic back/menu button.
+    *   Main menu lists: &#39;PROJECTS&#39;, &#39;BLOG&#39;, &#39;ABOUT&#39;, &#39;RESUME&#39;, &quot;LET&#39;S WORK&quot;.
+    *   **Contact Form (&quot;LET&#39;S WORK&quot;)**:
+        *   Input fields and textareas have transparent backgrounds, bottom white borders, and focus states that change border to `#CCFF00`.
+        *   Custom Select element with options having `bg-[#333333]`.
+        *   Solid `#CCFF00` submit button.
+
+================================================================================
+4. TECHNICAL \u0026 ARCHITECTURE REQUIREMENTS
+================================================================================
+
+*   **Dependencies**: `react`, `framer-motion`, `lucide-react`, `three`, `tailwindcss`.
+*   **Responsiveness**: 100% fluid scaling across mobile, tablet, and desktop breakpoints. Rely on Tailwind&#39;s arbitrary values and percentage heights for absolute scaling without scrollbars.
+*   **Performance**: Avoid memory leaks in Three.js by properly disposing of geometry, materials, and renderer in the component cleanup function (`useEffect` return).
+*   **Accessibility**: Ensure button elements have proper roles, images contain descriptive `alt` tags (`alt=&quot;Eathan&quot;`), and the color contrast on text meets WCAG standards (using high-opacity whites against the `#030014` backdrop).
+*   **SEO**: Maintain semantic HTML (proper `&lt;main&gt;`, `&lt;h1&gt;`, `&lt;h2&gt;` tag hierarchies).
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

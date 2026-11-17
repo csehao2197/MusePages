@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jet Engine Interactive Explainer | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Jet Engine Interactive Explainer</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Jet Engine Interactive Explainer
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+Build a one-page interactive engineering explainer for [BRAND]&#39;s [ENGINE] ([MODEL_ID]), aimed at [AUDIENCE]. The default is an original high-bypass turbofan modeled entirely from Three.js primitives and custom blade geometry. A large working engine leads into five scroll-driven cutaway states covering the fan and bypass, compressor, combustor, and turbine with exhaust. A synchronized throttle changes two coaxial spool groups and directional airflow particles. When variable values change, redesign the procedural engine architecture, stage data, captions, guide, and quiz to fit the new [ENGINE] while preserving the layout, interaction model, and visual system.
+
+- Audience: [AUDIENCE], plus educators, museum interpreters, technical creators, and aviation enthusiasts who need a clear visual explanation without CAD software or prior thermodynamics knowledge. The default copy welcomes engineering students and explains specialist terms in plain language.
+- Goal: Help visitors identify the major engine stages, trace bypass and core airflow, connect each turbine to the components it drives, and test their understanding. The primary action, [PRIMARY_CTA], enters the scroll tour. A persistent throttle and motion pause control make cause and effect inspectable rather than a passive animation.
+- Tone: Precise, curious, calm, and educational. Use short declarative explanations, concrete mechanical relationships, and honest labels for simplified sample data. The page should feel like a carefully art-directed engineering exhibit, not an aircraft cockpit, military interface, game HUD, or generic technology landing page.
+
+## Stack
+- Framework: Vite 6 + React 19 + TypeScript
+- Styling: Vanilla CSS
+- Libraries: three (MIT), lucide-react (ISC), @fontsource/space-grotesk (OFL), @fontsource/inter (OFL), @fontsource/ibm-plex-mono (OFL)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Use Vite with React and TypeScript. Set base: &#39;./&#39; and build.sourcemap: false in vite.config.ts; the production command must emit only static files to dist/. Do not substitute another framework, renderer, styling system, physics engine, or state library.
+  - Install and import three, lucide-react, and the three listed Fontsource packages locally. Import OrbitControls and RoomEnvironment from three/examples/jsm; use PMREMGenerator with RoomEnvironment for metallic reflections instead of downloading an HDRI.
+  - Create src/content.ts as the single source for resolved variable values, navigation labels, hero copy, tour states, geometry parameters, stage records, airflow explanations, quiz questions, and footer copy. Include the default [BRAND], [ENGINE], [AUDIENCE], [PRIMARY_CTA], and [MODEL_ID] values there, rewrite all engine-specific content when those values change, and never leave square-bracket variable tokens visible in the rendered site.
+  - Build the default engine along the X axis from original lathed nacelle and casing bands, an exhaust cone, two coaxial shafts, 22 wide fan blades, three low-pressure and six high-pressure compressor rotor rows with static stator rows between them, an annular combustor with 12 small fuel-nozzle markers, one high-pressure turbine row, and three low-pressure turbine rows. Use custom tapered, slightly twisted BufferGeometry blades and InstancedMesh for repeated blades. Keep the model recognizably turbofan-like but do not copy any real engine or CAD design.
+  - Use MeshStandardMaterial for titanium, steel, and dark casing, a neutral procedural environment, one broad key light, a cooler rim light, and a code-generated contact-shadow plane. Enable antialiasing and alpha; cap pixel ratio at 1.6 on desktop and 1.35 on mobile. Use one Points geometry for 160 desktop or 80 mobile airflow particles with deterministic seeded paths, and pause requestAnimationFrame work while the scene is offscreen or the document is hidden.
+  - Keep one shared React engine state: throttle, motionPaused, showCoreFlow, showBypassFlow, scrollProgress, activeStage, selectedStage, and controlMode. At throttle 0 all rotors and particles stop; at throttle 1 the N1 fan, low-pressure compressor, and low-pressure turbine rotate at 4.8 radians per second while the N2 high-pressure compressor and turbine rotate at 12.5 radians per second. Interpolate linearly between those endpoints and label the 2.6:1 relationship as a visual teaching ratio, not measured RPM. Drive particle velocity from the same throttle value.
+  - Create a reusable EngineScene component for the hero, tour, and lab, with shared geometry definitions and only the visible scene rendering. Provide an original inline SVG longitudinal cutaway as a no-WebGL fallback, including intake, fan, compressor, combustor, turbine, bypass duct, exhaust, and stage labels; all controls must still update the HTML readouts when WebGL is unavailable.
+  - Use Lucide icons only for ArrowDown, Play, Pause, RotateCcw, Gauge, Wind, Layers3, Check, X, ChevronRight, and Menu. Give every icon button an accessible text label and 44px minimum touch targets.
+  - Centralize responsive rules and keyframes in src/styles.css. Support 1440×900 and 390×844 without horizontal overflow or console errors, include visible keyboard focus, and implement prefers-reduced-motion by stopping continuous rotor and particle movement, removing camera easing and entrance animation, and retaining instant cutaway states, manual controls, quiz feedback, and all explanatory content.
+
+## Variables
+- [BRAND] — Brand (default: &quot;Aerofield Lab&quot;). Invented educational studio or engineering lab name used in the header, lesson copy, and footer.
+- [ENGINE] — Engine subject (default: &quot;High-Bypass Turbofan&quot;). An air-breathing engine that can be modeled from code and divided into four meaningful teaching stages.
+- [AUDIENCE] — Audience (default: &quot;engineering students&quot;). Lowercase descriptive audience phrase that fits naturally after for in the hero copy.
+- [PRIMARY_CTA] — Primary action (default: &quot;Explore the engine&quot;). Short button label that scrolls to the engine tour and remains suitable for the selected subject.
+- [MODEL_ID] — Model identifier (default: &quot;AF-09&quot;). Short invented alphanumeric identifier used in technical labels and the lesson recap, never a real engine designation.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/jet-engine-interactive-explainer in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+---
+**This is the public part of a VibeFather Pro prompt.** The page sections, layout, motion and asset instructions that make the live demo look the way it does are for Pro members: https://vibefather.ai/templates/jet-engine-interactive-explainer?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=awesome-vibe-coding-websites&amp;utm_content=pro-prompt
+Inspired by Kimi 3D Make Showcase — https://www.kimi.com/showcases/3dmake
+— Prompt by VibeFather · https://vibefather.ai/t/jet-engine-interactive-explainer · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prisma — A Collective for Pure Vision | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Prisma — A Collective for Pure Vision</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>Create a React + Vite + TypeScript + Tailwind CSS landing page for a creative studio called &quot;Prisma&quot;. The page has 3 sections: Hero, About, and Features. Use framer-motion for animations and lucide-react for icons. The design is dark, moody, and cinematic with a warm cream color palette.
+
+FONTS
+
+Load two Google Fonts in index.html:
+
+Almarai (weights: 300, 400, 700, 800) -- used as the global default font
+Instrument Serif (italic only) -- used for italic accent text in the About section
+
+In index.css, set the global font family:
+
+* { font-family: &#39;Almarai&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, &#39;Roboto&#39;, &#39;Oxygen&#39;, &#39;Ubuntu&#39;, &#39;Cantarell&#39;, sans-serif; }
+
+In tailwind.config.js, extend:
+
+colors.primary: #DEDBC8 (warm cream, used for all primary text and accents)
+fontFamily.serif: [&#39;&quot;Instrument Serif&quot;&#39;, &#39;serif&#39;]
+
+COLOR SYSTEM
+
+Background: black (#000000) globally, #101010 for the About card, #212121 for Features cards
+Primary text color: #E1E0CC (applied via inline style, slightly different from Tailwind primary)
+Tailwind primary: #DEDBC8 (used for utility classes like text-primary, text-primary/70)
+Gray text: text-gray-400, text-gray-500
+Navbar link color: rgba(225, 224, 204, 0.8) with hover: #E1E0CC
+
+CUSTOM CSS UTILITIES (index.css)
+
+Two SVG noise texture utilities:
+
+.noise-overlay: fractal noise (baseFrequency: 0.85, numOctaves: 3) used as overlay on hero video
+.bg-noise: fractal noise (baseFrequency: 0.9, numOctaves: 4) used as subtle background in Features section
+Both use inline SVG data URIs with feTurbulence filter.
+
+SECTION 1: HERO
+
+Full viewport height (h-screen). The entire section has p-4 md:p-6 padding creating an inset effect. Inside is a container with rounded-2xl md:rounded-[2rem] and overflow-hidden.
+
+Background video:
+URL: https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4
+autoPlay loop muted playsInline, object-cover, fills entire container
+Noise overlay on top: .noise-overlay with opacity-[0.7] mix-blend-overlay pointer-events-none
+Gradient overlay: bg-gradient-to-b from-black/30 via-transparent to-black/60
+
+Navbar:
+Absolutely positioned at top center
+Black background pill that hangs from top edge: bg-black rounded-b-2xl md:rounded-b-3xl px-4 py-2 md:px-8
+5 nav items: &quot;Our story&quot;, &quot;Collective&quot;, &quot;Workshops&quot;, &quot;Programs&quot;, &quot;Inquiries&quot;
+Text size: text-[10px] sm:text-xs md:text-sm
+Gap between items: gap-3 sm:gap-6 md:gap-12 lg:gap-14
+Link color: rgba(225, 224, 204, 0.8), hover: #E1E0CC (inline styles)
+
+Hero Content (bottom-aligned):
+Absolutely positioned at bottom: absolute bottom-0 left-0 right-0
+12-column grid: left 8 columns for heading, right 4 columns for text + button
+Giant heading &quot;Prisma&quot; using WordsPullUp component:
+Responsive sizes: text-[26vw] sm:text-[24vw] md:text-[22vw] lg:text-[20vw] xl:text-[19vw] 2xl:text-[20vw]
+font-medium leading-[0.85] tracking-[-0.07em]
+Color: #E1E0CC
+Has a superscript asterisk (*) on the final &quot;a&quot; of &quot;Prisma&quot;: positioned with absolute top-[0.65em] -right-[0.3em] text-[0.31em]
+Pull-up animation: each word slides up from y:20 with staggered delay of 0.08s, triggered by useInView
+
+Description paragraph (right column):
+&quot;Prisma is a worldwide network of visual artists, filmmakers and storytellers bound not by place, status or labels but by passion and hunger to unlock potential through our unique perspectives.&quot;
+text-primary/70 text-xs sm:text-sm md:text-base, line-height: 1.2
+Framer motion: fade up from y:20, delay 0.5s, custom ease [0.16, 1, 0.3, 1]
+
+CTA Button &quot;Join the lab&quot;:
+Pill shape: bg-primary rounded-full
+Black text, font-medium, text-sm sm:text-base
+Right side has a black circle (bg-black rounded-full w-9 h-9 sm:w-10 sm:h-10) containing a white/cream ArrowRight icon
+Hover: gap increases (hover:gap-3), circle scales up (group-hover:scale-110)
+Framer motion: fade up from y:20, delay 0.7s, same custom ease
+
+SECTION 2: ABOUT
+
+bg-black, padded section with centered content
+Inner card: bg-[#101010], centered text, max-w-6xl
+Top: small label &quot;Visual arts&quot; in text-primary, text-[10px] sm:text-xs
+Main heading uses WordsPullUpMultiStyle component with 3 segments:
+&quot;I am Marcus Chen,&quot; -- font-normal (Almarai)
+&quot;a self-taught director.&quot; -- italic font-serif (Instrument Serif italic)
+&quot;I have skills in color grading, visual effects, and narrative design.&quot; -- font-normal
+Container: text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl max-w-3xl mx-auto leading-[0.95] sm:leading-[0.9]
+Each word animates in with pull-up effect (y:20 to y:0), staggered at 0.08s delay
+
+Body paragraph below with scroll-linked character opacity animation:
+Text: &quot;Over the last seven years, I have worked with Parallax, a Berlin-based production house that crafts cinema, series, and Noir Studio in Paris. Together, we have created work that has earned international acclaim at several major festivals.&quot;
+text-[#DEDBC8], text-xs sm:text-sm md:text-base
+Each character is individually wrapped in an AnimatedLetter component
+Uses useScroll with target offset [&#39;start 0.8&#39;, &#39;end 0.2&#39;]
+Each character&#39;s opacity transitions from 0.2 to 1 based on scroll position, creating a progressive text reveal effect
+Character staggering: charProgress = index / totalChars, range [charProgress - 0.1, charProgress + 0.05]
+
+SECTION 3: FEATURES
+
+min-h-screen bg-black, with subtle .bg-noise overlay at opacity-[0.15]
+Header text uses WordsPullUpMultiStyle:
+Line 1: &quot;Studio-grade workflows for visionary creators.&quot; in cream
+Line 2: &quot;Built for pure vision. Powered by art.&quot; in text-gray-500
+Both: text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal
+
+4-column card grid (lg:h-[480px], gap-3 sm:gap-2 md:gap-1):
+
+Each card has staggered entrance animation: scale from 0.95 + fade in, triggered by useInView (once, margin &quot;-100px&quot;), staggered at 0.15s intervals with ease [0.22, 1, 0.36, 1].
+
+Card 1 - Video card: Full video background (URL: https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260406_133058_0504132a-0cf3-4450-a370-8ea3b05c95d4.mp4), autoPlay loop muted playsInline, object-cover. Bottom text: &quot;Your creative canvas.&quot; in #E1E0CC.
+
+Card 2 - &quot;Project Storyboard.&quot; (01): bg-[#212121], small image icon at top (https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260405_171918_4a5edc79-d78f-4637-ac8b-53c43c220606.png&amp;w=1280&amp;q=85, 10x10 sm:12x12 rounded), title with number, 4 checklist items with green Check icons, &quot;Learn more&quot; link with rotated arrow (-45deg).
+
+Card 3 - &quot;Smart Critiques.&quot; (02): Same layout as Card 2. Icon: https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260405_171741_ed9845ab-f5b2-4018-8ce7-07cc01823522.png&amp;w=1280&amp;q=85. 3 checklist items about AI analysis, creative notes, tool integrations.
+
+Card 4 - &quot;Immersion Capsule.&quot; (03): Same layout. Icon: https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260405_171809_f56666dc-c099-4778-ad82-9ad4f209567b.png&amp;w=1280&amp;q=85. 3 checklist items about notification silencing, ambient soundscapes, schedule syncing.
+
+All feature card checklist items use Check icon from lucide-react in text-primary color, with text-gray-400 description text. &quot;Learn more&quot; buttons use ArrowRight rotated -45deg.
+
+SHARED ANIMATION COMPONENTS
+
+WordsPullUp: Splits text by spaces, each word is a motion.span that slides up (y:20 to 0) with staggered delay. Uses useInView (once: true). Supports showAsterisk prop that adds a superscript * after the last character &quot;a&quot; of the final word.
+WordsPullUpMultiStyle: Takes an array of {text, className} segments, splits all into individual words preserving per-word className. Same pull-up animation. Words are wrapped in inline-flex flex-wrap justify-center.
+
+RESPONSIVE BREAKPOINTS
+
+The page is fully responsive across mobile, tablet, and desktop. Cards in Features switch from 1-col (mobile) to 2-col (md) to 4-col (lg). Hero text scales from 26vw down to 19vw. Navbar items compress with smaller gaps on mobile. All padding, font sizes, and spacing use Tailwind responsive prefixes (sm/md/lg/xl/2xl).
+
+TECH STACK
+
+Vite + React 18 + TypeScript
+Tailwind CSS 3
+framer-motion (for all animations: pull-up text, fade-in, scroll-linked opacity, card entrances)
+lucide-react (ArrowRight, Check icons)
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

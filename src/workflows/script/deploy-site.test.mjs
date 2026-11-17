@@ -145,6 +145,48 @@ test("sync discovers every prompt/model result, defaults to disabled, and preser
     assert.deepEqual(await syncDeployConfig(workspace), config);
 });
 
+test("sync and dist ignore unmatched output folders without registering or modifying them", async (t) =>
+{
+    const workspace = await fixture(t);
+    await result(workspace, "001-travel", "model-a");
+    const standalone = path.join(workspace, "out", "pages", "photo_equipment", "gpt-6.1-sol");
+    await mkdir(standalone,
+    {
+        recursive: true
+    });
+    await writeFile(path.join(standalone, "index.html"), "<h1>Standalone camera shop</h1>");
+    await writeFile(path.join(standalone, "package.json"), "not a valid project manifest");
+    await mkdir(path.join(workspace, "out", "pages", "unrelated draft"));
+    const config = await syncDeployConfig(workspace);
+    assert.deepEqual(Object.keys(config.pages), ["001-travel"]);
+    config.pages["001-travel"].pages[0].enabled = true;
+    await saveConfig(workspace, config);
+    assert.equal((await publishSite(workspace)).pages, 1);
+    assert.deepEqual(Object.keys((await configFile(workspace)).pages), ["001-travel"]);
+    assert.deepEqual(await readdir(path.join(workspace, "deploy", "dist", "MusePages", "pages")), ["travel"]);
+    assert.equal(await readFile(path.join(standalone, "index.html"), "utf8"), "<h1>Standalone camera shop</h1>");
+    assert.equal(await readFile(path.join(standalone, "package.json"), "utf8"), "not a valid project manifest");
+});
+
+test("dist still rejects a selected page with a missing original prompt and preserves the existing site", async (t) =>
+{
+    const workspace = await fixture(t);
+    await result(workspace, "001-travel", "model-a");
+    const config = await syncDeployConfig(workspace);
+    config.pages["001-travel"].pages[0].enabled = true;
+    await saveConfig(workspace, config);
+    await publishSite(workspace);
+    const target = path.join(workspace, "deploy", "dist", "MusePages", "index.html");
+    const previous = await readFile(target, "utf8");
+    const configPath = path.join(workspace, "deploy", "config.json");
+    const previousConfig = await readFile(configPath, "utf8");
+    await unlink(path.join(workspace, "data", "prompts", "001-travel", "001-travel.md"));
+    await assert.rejects(publishSite(workspace), /Original prompt is missing: 001-travel/);
+    assert.equal(await readFile(target, "utf8"), previous);
+    assert.equal(await readFile(configPath, "utf8"), previousConfig);
+    assert.deepEqual((await readdir(path.join(workspace, "deploy"))).sort(), ["config.json", "dist"]);
+});
+
 test("legacy arrays migrate once by first prompt appearance, preserving model order and every option field", async (t) =>
 {
     const workspace = await fixture(t);

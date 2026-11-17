@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conference Talk Slide Deck | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Conference Talk Slide Deck</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Conference Talk Slide Deck
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+A slide website for [TALK], a 20-minute talk by [SPEAKER]: nine slides across seven types, keyboard-driven, with an overview grid, speaker notes, deep links and a print handout. One page, index.html; everything runs in the browser.
+
+- Audience: A speaker rehearsing at their desk and an audience reading the deck later from a link. Both need big type, obvious progress, and zero clicking.
+- Goal: Present fluently. Within five seconds the deck advances with a keypress; within a minute the visitor has opened the overview and jumped to a slide.
+- Tone: Stage-confident: short lines, big claims earned by the next slide. One joke per three slides.
+
+## Stack
+- Framework: Vite 5 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: react (MIT), react-dom (MIT), motion (motion.dev, import from &#39;motion/react&#39;) (MIT), lucide-react (ISC), tailwindcss (MIT), postcss (MIT), autoprefixer (MIT), vite (MIT), @vitejs/plugin-react (MIT), typescript (Apache-2.0), @fontsource-variable/bricolage-grotesque (OFL-1.1), @fontsource-variable/inter (OFL-1.1), @fontsource/jetbrains-mono (OFL-1.1)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Scaffold with npm create vite@latest using the react-ts template (pin the version if the latest template targets newer majors), then keep one real HTML page: index.html (entry src/main.tsx).
+  - vite.config.ts: base &#39;./&#39;, plugins [react()], build { outDir &#39;dist&#39;, sourcemap false, assetsInlineLimit 0 }. Do not copy src/ into dist/.
+  - Tailwind 3.4 through PostCSS, content [&#39;./index.html&#39;, &#39;./src/**/*.{ts,tsx}&#39;]. In tailwind.config.ts add every color under Design to theme.extend.colors with kebab-case keys (stage, stage-2, line, bone, mist, spotlight, spotlight-deep, spotlight-mist, good) and fontFamily display [&#39;Bricolage Grotesque Variable&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;], sans [&#39;Inter Variable&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;], mono [&#39;JetBrains Mono&#39;, &#39;ui-monospace&#39;, &#39;monospace&#39;]. Set borderRadius DEFAULT to 8px and add maxWidth { deck: &#39;1180px&#39; }.
+  - In src/fonts.ts import &#39;@fontsource-variable/bricolage-grotesque&#39;, &#39;@fontsource-variable/inter&#39; and &#39;@fontsource/jetbrains-mono/400.css&#39; plus &#39;500.css&#39;; import src/fonts.ts and src/index.css from the entry file.
+  - File layout: src/content.ts (the talk: speaker, title, venue line, slides — a discriminated union of the seven types with every string typed; each slide carries its own speaker note), src/lib/brand.ts (speakerSlug = [SPEAKER] lowercased with every run of non-alphanumeric characters replaced by &#39;-&#39;, talkSlug from [TALK]), src/lib/highlight.ts (the tiny tokenizer for code slides: regex spans for strings, numbers, comments, keywords, functions — returns React-safe token arrays, no dangerouslySetInnerHTML).
+  - State: src/store/deck.ts is a tiny external store (useSyncExternalStore) holding { index, overviewOpen, notesOpen } and syncing the hash (#/3) both ways (hashchange listener + replaceState on navigation).
+  - Keyboard: a single window keydown handler — ArrowRight/ArrowLeft/Space/Backspace navigate (Space and Backspace never scroll: preventDefault when the deck has focus context), Home/End jump, digits 1–9 jump to that slide, G toggles overview, S toggles notes, Escape closes overlays. All buttons that mirror keys carry the key hint in mono chips.
+  - Components in src/components/: Deck.tsx (SlideFrame.tsx with ProgressBar.tsx, Counter.tsx, KeyHints.tsx), slides/TitleSlide.tsx, AgendaSlide.tsx, StatementSlide.tsx, BulletsSlide.tsx (BulletRow.tsx), CodeSlide.tsx (CodeBlock.tsx, FocusHint.tsx), TwoColSlide.tsx, ClosingSlide.tsx; OverviewGrid.tsx (MiniSlide.tsx), NotesDrawer.tsx. src/pages/DeckPage.tsx composes them.
+  - CodeSlide: the sample occupies the left 7 cols at JetBrains Mono 400 20px / 1.7 on Stage 2; the tokenizer colors tokens per the palette; the right 4 cols carry the slide&#39;s point and a FocusHint (&#39;← → step lines&#39;): pressing ArrowUp/ArrowDown (when the code slide is active and no overlay is open) moves a Spotlight 2px underline between numbered lines, dimming others to 40%. The stepping is optional decoration — the full code is always visible.
+  - OverviewGrid: press G — a scrim over the deck with a 3-column grid of MiniSlides (scaled-down live renders, aria-labels with slide titles); arrow keys move a Spotlight selection ring, Enter jumps, Escape/G closes.
+  - NotesDrawer: press S — a bottom drawer (240px) with the current slide&#39;s speaker note in Inter 15px Mist, a &#39;Notes are yours, not the audience&#39;s&#39; caption, and next/prev mirrors.
+  - Slide transitions: incoming slides fade in place (opacity + 8px scale 0.995→1, 320ms --ease-out); outgoing exit instantly. Under prefers-reduced-motion: instant swaps, no transitions anywhere.
+  - Print stylesheet (@media print in index.css): one slide per page (each SlideFrame breaks to a new page, backgrounds preserved via print-color-adjust: exact), progress bar and overlays hidden; @page margin 12mm. A quiet &#39;Print handout&#39; button (Printer icon) beside the counter.
+  - public/favicon.svg as described under Assets. index.html: lang en, &lt;meta name=&#39;theme-color&#39; content=&#39;#0C0D10&#39;&gt;, &lt;link rel=&#39;icon&#39; href=&#39;./favicon.svg&#39; type=&#39;image/svg+xml&#39;&gt;, &lt;title&gt;[TALK] — slides&lt;/title&gt;.
+  - Write ASSETS.md at the project root as described under Assets.
+  - dist/ holds index.html, hashed JS/CSS, the woff2 fonts and favicon.svg. Keep it under 3 MB.
+
+## Variables
+- [SPEAKER] — Speaker name (default: &quot;Elena Marsh&quot;). The invented speaker&#39;s name. Used on the title slide, closing slide and footer line. Never a real speaker.
+- [TALK] — Talk title (default: &quot;Ship Small, Sleep Well&quot;). The talk&#39;s title, title case. Drives the title slide, document.title and the deck&#39;s voice. Invented, not a real talk.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/conference-talk-slide-deck in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+## Design
+### Colors
+- Stage `#0C0D10` — The deck&#39;s ground everywhere.
+- Stage 2 `#131519` — Code panels, overview tiles, notes drawer.
+- Line `#23262D` — 1px hairlines: progress bar track, code panel border, drawer border.
+- Bone `#F2EFE9` — Slide text — headlines, bullets, statements.
+- Mist `#8E939D` — Meta text: counters, key hints, captions, notes.
+- Spotlight `#E8B44A` — The one warm accent: the progress bar fill, active rings, key-hint chips, code focus underline, links.
+- Spotlight Deep `#C99633` — Pressed states.
+- Spotlight Mist `#2E2712` — Selected overview tiles, code keyword tint.
+- Good `#7FB069` — Code strings and the closing slide&#39;s thanks dot.
+
+### Typography
+- Display: title, statements, bullet leads — Bricolage Grotesque, big and warm: Bricolage Grotesque (OFL), weights 400/600
+- Text and UI: agenda, two-column copy, notes, counters: Inter (OFL), weights 400/500/600
+- Mono: code, key hints, slide numbers: JetBrains Mono (OFL), weights 400/500
+
+### Layout &amp; motion
+- Spacing: The deck fills the viewport (100dvh) with 72px side padding desktop, 24px under 640px; slides center their content vertically. Type scale — the stage rule: if it can&#39;t be read from the back row, it&#39;s too small. Title slide title clamp(56px, 9vw, 120px) Bricolage 600; statement slides clamp(44px, 7vw, 96px); bullet leads 34px; agenda items 26px; two-column copy 20px / 1.65; code 20px / 1.7; meta and key hints 13px mono/Inter. Buttons: height 40px, Inter 600 13px; ghost 1px Line border. Focus everywhere: 2px Spotlight outline, 3px offset.
+- Radius: 8px on code panels and tiles; 999px for key-hint chips and the counter pill.
+- Motion: Easing: --ease-out cubic-bezier(0.22, 0.61, 0.36, 1). Projector-calm: one move per action.
+- Motion: Slide transitions as specified: fade-in-place 320ms; bullets and agenda rows stagger 60ms within their slide on entry; the statement slide&#39;s word underline draws once (400ms).
+- Motion: Code focus: the Spotlight underline moves between lines with a 160ms ease; non-focused lines dim 180ms.
+- Motion: Overview: the scrim fades 160ms; tiles rise 8px staggered 30ms; the selection ring moves with a 160ms ease.
+- Motion: Notes drawer: slides up 200ms; Escape reverses.
+- Motion: Progress bar: the fill width follows the slide index with a 260ms ease; the counter crossfades on change.
+- Motion: prefers-reduced-motion: reduce — instant slide swaps, no staggers, no ring easing (it jumps), no underlines drawing; everything readable and fully usable. Use CSS @media in index.css plus Motion&#39;s useReducedMotion.
+- Imagery: Zero images: the deck is type on black with the Spotlight accent; code colors come from the palette (strings Good, keywords Spotlight Mist-tinted, numbers Mist-bright, comments Mist-dim). Icons: lucide-react only, stroke width 1.75. The favicon is drawn SVG. No photos, no logos, no sponsor bars.
+
+## Pages &amp; Sections
+### Deck (`index.html`)
+1. **Content file and copy rules** — All copy below is written for the defaults ([SPEAKER] = Elena Marsh, [TALK] = Ship Small, Sleep Well). Put every string and note in src/content.ts and render from it. If any variable differs, rewrite all nine slides so they present that talk believably, keeping the same structure and slide-type sequence. Slides: 1 TITLE — the talk title huge, &#39;[SPEAKER]&#39; and the venue line &#39;SampleConf · Main stage (sample)&#39; in Mist; 2 AGENDA — &#39;Three honest failures&#39; with three items (&#39;A launch that hurt&#39;, &#39;The rewrite that didn&#39;t&#39;, &#39;What I ship now&#39;); 3 STATEMENT — &#39;Small ships sleep well.&#39;; 4 BULLETS — &#39;What small actually means&#39; with four leads (&#39;One screen&#39;, &#39;One dependency less&#39;, &#39;One honest promise&#39;, &#39;One rollback plan&#39;) each with a one-line sub; 5 CODE — &#39;The whole check, honestly&#39; with a 12-line TypeScript snippet (a tiny deployCheck function with strings, numbers, comments) and the point &#39;If it fits on a slide, it fits in your head&#39;; 6 TWO-COL — &#39;The launch that hurt&#39; (left: 3 short paragraphs; right: a mono &#39;postmortem, abridged&#39; list of 4 lines); 7 STATEMENT — &#39;Boring is a feature you ship.&#39;; 8 BULLETS — &#39;Monday, at your desk&#39; with three actions (&#39;Delete one thing&#39;, &#39;Write the rollback first&#39;, &#39;Tell one user the truth&#39;); 9 CLOSING — &#39;Thank you.&#39; + &#39;[SPEAKER]&#39; + &#39;Slides stay at this link (sample)&#39; + the thanks dot. Every slide carries a 1–2 sentence speaker note (sample: slide 3&#39;s note &#39;Pause here. Let it sit for three seconds.&#39;). All conference names and outcomes are invented sample content; jokes land on slides 2, 6 and 9.
+   Layout: n/a
+   Motion: n/a
+2. **Deck chrome** — SlideFrame wraps every slide: a 2px progress bar (Line track, Spotlight fill) fixed top; bottom-left the counter pill (&#39;3 / 9&#39; mono); bottom-right KeyHints (&#39;← → move · G grid · S notes&#39; with mono chips) and the Print handout ghost button. The chrome hides during print.
+   Layout: Fixed chrome; the slide content area centers within.
+3. **Overlays** — OverviewGrid (G): a 3-column grid of scaled MiniSlides with titles and numbers; the Spotlight ring selects via arrows; Enter jumps; Escape closes. NotesDrawer (S): the current slide&#39;s note, prev/next mirrors, and the caption &#39;Notes are yours, not the audience&#39;s.&#39;
+   Layout: Overview: full-viewport scrim (Stage at 88%); notes: bottom drawer 240px with Line top border.
+
+## Assets
+- image: No images at all: the deck is type, code and accent color drawn in code. Do not fetch or hotlink anything.
+- image: Write ASSETS.md at the project root listing the code-drawn assets (progress bar, key-hint chips, code highlighting, favicon — &#39;drawn in code, original&#39;) and the npm packages: @fontsource-variable/bricolage-grotesque, @fontsource-variable/inter, @fontsource/jetbrains-mono (OFL-1.1) and lucide-react (ISC).
+- icon: lucide-react only: ArrowLeft, ArrowRight, Grid3x3, NotebookPen, Printer, X. Stroke width 1.75, 14–18px, color inherits. public/favicon.svg: viewBox 0 0 32 32, a 32x32 rounded square filled #0C0D10 with a 1.5px #E8B44A border, a #E8B44A right-pointing chevron centered. No brand logos.
+- font: Install @fontsource-variable/bricolage-grotesque, @fontsource-variable/inter and @fontsource/jetbrains-mono and import them in src/fonts.ts as listed in Setup. Vite bundles the woff2 files into dist/.
+
+## Don&#39;ts
+- No backend, no form submission, no fetch to API, no keyboard-shortcut libraries: one window keydown handler does everything; the hash is the only persistence.
+- Every internal link is the deck itself (./index.html#/4) — never a bare directory; opening without a hash shows slide 1.
+- No real conferences, talks, speakers or their slides; the talk, venue line and outcomes are invented sample content.
+- No reveal.js, Spectacle or any slide library; no highlighter library — highlighting is the hand-rolled tokenizer with no dangerouslySetInnerHTML.
+- No images, photos, logos or sponsor bars; everything is code-drawn type and color.
+- No dates or years; the venue line is static sample text.
+- Self-host everything: fonts through Fontsource, icons as npm packages or inline SVG. No CDN &lt;script&gt; or &lt;link&gt; tags, no Google Fonts, no analytics.
+- Production build: minified, no source maps, no src/ copied into dist/, single command npm run build, output in dist/ under 3 MB.
+- Never mention VibeFather inside the site except a tiny chrome caption &#39;Built with a VibeFather template&#39; linking https://vibefather.ai in the closing slide&#39;s corner.
+- Respect prefers-reduced-motion: instant swaps, no staggers; the deck remains fully keyboard-driven.
+- The deck must work at 1440x900 desktop and 390x844 mobile (touch: left/right halves of the screen tap-advance; key hints mention both) with zero console errors; every keyboard path works, focus rings are visible on all chrome buttons, and Space never scrolls the page.
+- Accessibility: slides are real regions with aria-labels; the counter and progress update aria-live politely; overview tiles are buttons with slide titles.
+
+---
+— Prompt by VibeFather · https://vibefather.ai/t/conference-talk-slide-deck · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

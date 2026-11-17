@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driving School Website | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Driving School Website</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Driving School Website
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+Build a clear, upbeat one-page site for [BRAND], an invented driving school in [CITY] serving [AUDIENCE]. The identity is road-sign yellow on warm white with navy accents, rounded confident type, and code-drawn road-marking motifs (dashed center lines, route dots, curve arrows). The page anchors on a friendly car photograph, lays out four lesson packages with per-lesson sample pricing, runs a five-question practice theory quiz with instant feedback and a score readout, introduces three fictional instructors with generated portraits, then adds test-prep tips, service-area chips, and a lesson-booking sample saved locally.
+
+- Audience: [AUDIENCE] — and the parents who usually pay for the packages. Also freelancers and local academies adapting the layout for any coached-session business with packages and a practice test.
+- Goal: Get a nervous visitor smiling and booked: win them with the car and the promise in one screen, let the quiz prove the teaching tone in ninety seconds, price the packages plainly, and let them hold a lesson slot in the browser without any signup.
+- Tone: Plain, warm, and lightly funny — a patient instructor on a quiet street. Short lines, real prices, no jargon, no fear tactics. Confident about safety basics without lecturing, and honest that the quiz is practice, not the official test.
+
+## Stack
+- Framework: Vite 6 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: react (MIT), react-dom (MIT), vite (MIT), typescript (Apache-2.0), tailwindcss (MIT), motion (MIT), lucide-react (ISC), @fontsource/fredoka (OFL-1.1), @fontsource/figtree (OFL-1.1)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Create a Vite 6 + React 18 + TypeScript project with base &#39;./&#39;, build.outDir &#39;dist&#39;, and build.sourcemap: false. No router, no backend, no server code.
+  - Install Tailwind CSS 3.4 with PostCSS and Autrefixer. Extend the theme with the exact palette below and fontFamily.display &#39;Fredoka&#39; and fontFamily.body &#39;Figtree&#39;.
+  - Self-host Fredoka weights 500 and 600 and Figtree weights 400, 600, and 700 through @fontsource/fredoka and @fontsource/figtree, imported in src/main.tsx. Never load fonts from a CDN.
+  - Use Motion from &#39;motion/react&#39; (motion, AnimatePresence, useReducedMotion) for quiz feedback, chip pops, and reveals; gate every animation on useReducedMotion().
+  - Keep all copy and data in src/content.ts: brand strings, the promise line, packages, quiz questions with options, correct indexes and explanations, instructors, tips, service areas, booking day and slot chips, FAQ. When variable values change, rewrite the dependent copy there and derive storage keys and slugs from [BRAND] so no default-brand remnants remain.
+  - Implement the quiz as an explicit state machine: intro, question (locked after answering), results. Store per-question answers in React state only; &#39;Retake quiz&#39; resets everything.
+  - Draw the road-marking motifs in code as reusable inline SVG components: a dashed center-line divider (26px dashes, 34px gaps) and a route-dot line for the tips list. Never photograph them.
+  - Persist the booking request to localStorage with the key [BRAND_SLUG] + &#39;-lesson-request&#39;; validate restored JSON and recover silently from malformed data.
+  - Use only these lucide-react icons: Car, Star, Check, X, ChevronDown, MapPin, RotateCcw, ArrowRight, CalendarCheck, Award, Clock, Users.
+  - Download the six generated photos to the exact public paths listed in Assets before building. Create ASSETS.md at the project root listing every file&#39;s path, source URL, author or generator, and license.
+  - A plain &lt;title&gt; of [BRAND] and a favicon (a yellow circle with a navy Car glyph) are enough; no meta descriptions, Open Graph tags, JSON-LD, or sitemaps.
+
+## Variables
+- [BRAND] — Brand (default: &quot;Greenlight Driving School&quot;). Invented school name; a road-sign logomark is derived from it in code.
+- [CITY] — City (default: &quot;Riverbend&quot;). The town the school serves; appears in the hero badge, tips, service areas, and footer.
+- [AUDIENCE] — Audience (default: &quot;first-time teen drivers and adults getting back behind the wheel&quot;). A plain-language phrase for who the lessons are for.
+- [PROMISE] — Promise (default: &quot;Patient instructors, calm cars, no yelling. Ever.&quot;). The school&#39;s one-line pledge; appears as its own sentence in the hero and again in the footer.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/driving-school-website in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+## Design
+### Colors
+- Warm white `#FFFCF4` — Page ground
+- Card white `#FFFFFF` — Cards, quiz panel, booking form
+- Sign yellow `#FFC72C` — Primary accent: CTAs, selected chips, check icons, popular card
+- Soft yellow `#FFF4D3` — Bands, badges, and tint chips
+- Navy `#1E3A6E` — Buttons, links, logomark ring, footers
+- Ink navy `#17294D` — Headings and body text
+- Slate `#3B4358` — Secondary text and meta
+- Dash gray `#CDD3E0` — Hairlines, dashes, and idle borders
+- Quiz green `#2F9E63` — Correct-answer fill and recap dots
+- Quiz red `#D94848` — Wrong-answer fill and error text
+
+### Typography
+- Display: headlines, package names, quiz headings: Fredoka (OFL), weights 500/600
+- Body: paragraphs, answers, chips, forms: Figtree (OFL), weights 400/600/700
+
+### Layout &amp; motion
+- Spacing: 8px base grid. Content shell max-width 1120px with 32px desktop and 20px mobile side padding. Header 72px. Desktop sections 96px vertical padding, mobile 64px. Package grid gap 24px. Prose max 62 characters per line.
+- Radius: Everything friendly: 999px pills for buttons, chips, and badges; 20px for cards, photos, and the quiz panel; 12px for inputs. Road-marking SVG dividers are square 3px lines with 26px dashes and 34px gaps.
+- Motion: Quiz: a chosen answer settles with a 160ms scale pop; a wrong pick shakes 6px twice over 240ms; the explanation panel slides up 180ms; the results score fills a small drawn dial over 600ms.
+- Motion: Road-marking dividers drift slowly left on an 8px-per-second loop — decorative only, and fully static under prefers-reduced-motion.
+- Motion: Cards lift 4px on hover (180ms); chips pop to 1.06 on selection; sections reveal once on scroll with a 14px rise and a 420ms ease-out fade, staggered 60ms.
+- Motion: With prefers-reduced-motion: reduce, every animation above becomes a 100ms opacity change at most and every interaction stays fully functional. No page parallax, no cursor effects, no autoplay.
+- Imagery: One photographic set in a consistent warm-morning grade: a cheerful unbranded yellow compact car on quiet suburban streets — a front three-quarter hero view, a cockpit detail, a curb-side drop-off — plus three studio-quality fictional instructor portraits taken outdoors in the same soft light, varying age and ethnicity, depicting no real people. Cars carry no visible badges or readable plates; no bystanders. Road markings, sign-shaped chips, and route doodles are drawn in SVG, never photographed.
+
+## Pages &amp; Sections
+### [BRAND] — Driving lessons in [CITY] (`index.html`)
+1. **Header and hero** — Header (72px, warm white at 92% with backdrop blur): code-drawn logomark — a yellow circle with a 3px navy ring holding a navy Lucide Car glyph — beside [BRAND] in Fredoka 600; nav anchors Packages, Practice quiz, Instructors, Tips, Areas; right-aligned navy pill &#39;Book a lesson&#39;. Hero: soft-yellow badge pill &#39;Now serving all of [CITY]&#39;; H1 &#39;Green lights ahead.&#39;; paragraph &#39;We teach [AUDIENCE]. [PROMISE] Pick a package, meet your coach, and roll out of the parking lot on day one.&#39;; primary yellow pill &#39;Book your first lesson&#39; (navy text) and a navy-outline pill &#39;Try the 5-question quiz&#39;. Proof row beneath: &#39;4.9 stars · 620 learners taught · 92% first-try road-test pass*&#39; with a 12px slate footnote &#39;*sample figures for this demo&#39;. Right: the hero car photograph in a 20px-radius frame, with a drawn dashed road-line SVG trailing from beneath the photo toward the left edge, ending in a small curve arrow.
+   Layout: 12-column grid: copy in columns 1–6, photo in columns 7–12 at 16:9 with object-cover. H1 in Fredoka at clamp(44px, 5vw, 68px), ink navy. The proof row uses yellow Star icons and slate text on one line, wrapping to two on mobile. The road-line SVG is absolutely positioned under the photo&#39;s bottom edge, cropped by the section. Mobile: copy stacks first, photo full-width below at 16:9; every tap target at least 44px.
+   Motion: The photo settles from scale 1.03 over 600ms; the badge, H1, paragraph, buttons, and proof line rise 14px in an 80ms stagger; the dashed road line draws in over 900ms (a stroke-dashoffset transition), static under reduced motion.
+2. **Lesson packages** — A full-width road-marking divider sits above this section: a 3px dash-gray dashed center line on soft yellow, with the dashes drifting slowly. Eyebrow &#39;LESSON PACKAGES&#39;; title &#39;Pick a lane.&#39; Four cards: &#39;First-Timer&#39; — &#39;$480 · 6 lessons&#39; — &#39;$80 a lesson — controls, parking lots, and your first quiet street.&#39; features &#39;Six 60-minute lessons&#39;, &#39;Pickup anywhere in the service area&#39;, &#39;A syllabus card for parents&#39;; &#39;Confident Commuter&#39; with a navy &#39;Most popular&#39; tag — &#39;$730 · 10 lessons&#39; — &#39;$73 a lesson — traffic, merges, and the school-run route.&#39; features &#39;Ten 60-minute lessons&#39;, &#39;Two evening lessons in real traffic&#39;, &#39;Free re-test briefing&#39;; &#39;Road-Test Ready&#39; — &#39;$980 · 14 lessons&#39; — &#39;Fourteen lessons plus a mock test on the real test routes.&#39; features &#39;Fourteen lessons&#39;, &#39;Mock road test&#39;, &#39;School car on test day&#39;; &#39;Refresher&#39; — &#39;$225 · 3 lessons&#39; — &#39;For licensed drivers rebuilding calm after a break.&#39; features &#39;Three 60-minute lessons&#39;, &#39;Highway module&#39;, &#39;Written progress note&#39;. Each card footer is a &#39;Book this package&#39; link that sets that package in the booking form&#39;s select and scrolls to the booking section.
+   Layout: 4-column grid on desktop, 2-by-2 on tablet, single column on mobile. Cards are white (20px radius, 1px dash-gray border) with a yellow Check icon per feature; the popular card fills sign yellow with ink-navy text, carries the tag pill at its top, and sits 8px higher than its neighbors. Price line in Fredoka 600; the per-lesson breakdown in slate. Footer links use an ArrowRight.
+   Motion: Cards reveal in a 60ms stagger; hover lifts 4px; the popular card&#39;s tag pops in after the reveal. The divider dashes drift left on the slow decorative loop.
+3. **Practice theory quiz** — Band on soft yellow. Eyebrow &#39;PRACTICE THEORY&#39;; title &#39;Five questions. No grades, no pressure.&#39;; intro &#39;Sample questions written by our instructors — a warm-up, not the official test bank.&#39; The quiz card: a progress dot row plus &#39;Question X of 5&#39;, the question, four answer buttons, and instant feedback — a correct pick fills quiz green with a Check and &#39;Right! {explanation}&#39;; a wrong pick fills the chosen button quiz red with an X, outlines the correct button green, and shows &#39;Not quite — {explanation}&#39;. A &#39;Next question&#39; button appears once answered. Questions: (1) &#39;A solid yellow line on your side of the road means:&#39; A &#39;Pass only when the lane is clear&#39; B &#39;Do not cross it to pass&#39; C &#39;The lane ends ahead&#39; D &#39;Parking is allowed after dark&#39; — correct B — &#39;Solid yellow on your side means no passing — wait for a broken line on your side.&#39; (2) &#39;You reach a stop sign and the intersection is empty. You:&#39; A &#39;Roll through slowly&#39; B &#39;Stop only if another car appears&#39; C &#39;Come to a complete stop before the line&#39; D &#39;Tap the horn and proceed&#39; — correct C — &#39;A full stop behind the line, every time — even for empty streets.&#39; (3) &#39;A safe following distance in clear daylight is at least:&#39; A &#39;Half a second&#39; B &#39;One second&#39; C &#39;Three seconds&#39; D &#39;Ten seconds&#39; — correct C — &#39;Count three seconds from the moment the car ahead passes a landmark.&#39; (4) &#39;A pedestrian steps into an unmarked crosswalk. You:&#39; A &#39;Honk and keep moving&#39; B &#39;Stop and let them cross&#39; C &#39;Slow only if they look at you&#39; D &#39;Drive around behind them&#39; — correct B — &#39;Marked or not, a crosswalk belongs to the person in it.&#39; (5) &#39;The car starts to hydroplane. You:&#39; A &#39;Brake hard&#39; B &#39;Ease off the accelerator and steer straight&#39; C &#39;Accelerate to regain grip&#39; D &#39;Turn sharply toward the shoulder&#39; — correct B — &#39;Ease off, hold the wheel steady, and let the tires find the road again.&#39; Results screen: &#39;You scored {n} / 5&#39; with tier copy — 5 &#39;Perfect run — you&#39;re road-ready!&#39;; 4 &#39;Strong cruise — peek at the one that got away.&#39;; 2–3 &#39;Cruising — a couple more rounds will lock it in.&#39;; 0–1 &#39;Green light soon — add a theory session to any package.&#39; A five-dot recap (green per right, red per wrong) and a RotateCcw &#39;Retake quiz&#39; button.
+   Layout: Centered quiz card 640px wide on white (20px radius, 1px dash-gray border). Answer buttons are full-width 56px pills with an A–D letter disc; states: idle white with navy border, hover soft yellow, correct green with white text and Check, wrong red with white text and X, and the revealed correct answer outlined green. Progress dots sit top-left, the counter top-right. Buttons disable after answering; the feedback panel is aria-live=&#39;polite&#39; and the quiz is fully keyboard-operable. Mobile: the card keeps 20px padding, buttons stay 56px.
+   Motion: A chosen answer settles with a 160ms scale pop; a wrong pick shakes 6px twice over 240ms; the explanation slides up 180ms; the score dial fills over 600ms on the results screen; retake resets with a 200ms crossfade.
+4. **Instructor profiles** — Eyebrow &#39;YOUR COACHES&#39;; title &#39;Three people you&#39;ll genuinely like.&#39; Cards with portrait, name, role, one-liner, and a years chip: &#39;Maya Okafor — Lead instructor&#39; — &#39;Parallel parks on the first try. Teaches you to.&#39; — &#39;12 years teaching&#39;; &#39;Daniel Reyes — Highway specialist&#39; — &#39;Ex-long-haul trucker. Merges and interstates are his happy place; after him, nothing will rattle you.&#39; — &#39;23 years driving&#39;; &#39;Ingrid Halvorsen — Returning-adult specialist&#39; — &#39;Took her own license at 34. Specializes in drivers starting again at any age.&#39; — &#39;9 years teaching&#39;. Footnote under the grid: &#39;Portraits are fictional, generated for this demo — friendly placeholders you can swap for your own team.&#39;
+   Layout: 3-column grid of white cards (20px radius, 1px dash-gray border): 3:4 portrait at 20px radius on top, name in Fredoka 600, role in slate, one-liner, and a soft-yellow years chip. Mobile: single column with the portrait capped at 320px wide and centered.
+   Motion: One-time staggered reveal (14px rise, 60ms stagger); no hover animation beyond the standard 4px card lift.
+5. **Test-prep tips and service areas** — White section, two parts. Left: eyebrow &#39;TEST-PREP TIPS&#39;; title &#39;The calm checklist.&#39; Six numbered tips on a drawn route line: &#39;01 Book the test for a quiet weekday morning if you can — less traffic to think about.&#39;; &#39;02 Do one mock test on the actual test routes around downtown [CITY].&#39;; &#39;03 Practice the three-point turn in the empty lot on Fern Street until it&#39;s boring.&#39;; &#39;04 Say your mirror-signal-shoulder check out loud; examiners hear confidence.&#39;; &#39;05 Pack your permit, glasses, and a water bottle the night before.&#39;; &#39;06 Book a final lesson in the same week as the test — warm hands, warm habits.&#39; Right: a service-area card with eyebrow &#39;WHERE WE PICK UP&#39; and a MapPin: chips &#39;Downtown [CITY]&#39;, &#39;Northgate&#39;, &#39;Fair Oaks&#39;, &#39;Cedar Flats&#39;, &#39;Brookfield&#39;, &#39;Mill Race&#39;, and the line &#39;We pick you up anywhere inside the loop — home, school, or work.&#39;
+   Layout: Left 7 columns: tips as rows on a vertical dashed SVG route line, each tip a yellow circle numeral in navy text with the copy beside it. Right 5 columns: a soft-yellow card with wrapped chips (999px, navy border at 30%). Mobile: the tips stack with the route line along the left edge; the area card follows.
+   Motion: The route line draws in over 800ms as the section reveals; numerals pop in sequence at 70ms intervals; reduced motion shows everything instantly.
+6. **Lesson booking** — Navy band with warm-white text. Eyebrow &#39;BOOK A LESSON&#39;; title &#39;Hold your slot — it takes a minute.&#39;; copy &#39;Pick a weekday, a time, and your package. We meet students at home, school, or anywhere in the service area.&#39; Inside a white card: day chips Monday–Saturday; slot chips 9:00, 11:00, 14:00, 16:30; a package select with the four package names plus &#39;Not sure yet&#39;; name and email inputs (local only); submit pill &#39;Hold this slot&#39;. Confirmation panel: &#39;Slot held — {day} at {time} · {package}. A live site would confirm by text; this demo keeps it in your browser.&#39; with a &#39;Change my request&#39; link that restores the form filled in. Note under the form: &#39;Every first lesson starts in a quiet lot — no traffic until you ask for it.&#39;
+   Layout: White card 720px wide (20px radius) centered on the navy band. Chips are 44px pills; selected day chips fill sign yellow with navy text, selected slot chips fill navy with white text. The package select is a 12px-radius pill-shaped select. Validate locally: name required, email must match a simple pattern; errors are inline quiz-red text, never alerts. Persist the request to localStorage keyed from [BRAND_SLUG] and restore it on reload; the confirmation is aria-live=&#39;polite&#39;. Mobile: the card keeps 20px padding and chips wrap.
+   Motion: Chips pop to 1.06 on selection (180ms); the confirmation crossfades in 240ms; reduced motion makes each change instant.
+7. **FAQ and footer** — FAQ &#39;Asked at every kitchen table.&#39; as five details/summary items: &#39;Do you pick me up?&#39; — &#39;Yes — anywhere in the service area: home, school, or work. Your lesson starts from your driveway.&#39;; &#39;Can I use the school car for my test?&#39; — &#39;The Road-Test Ready package includes the car and a warm-up hour that morning.&#39;; &#39;How many lessons will I need?&#39; — &#39;Most learners take eight to twelve. We&#39;ll tell you honestly at lesson three, not lesson eleven.&#39;; &#39;Are the quiz questions the real test?&#39; — &#39;No — they&#39;re samples our instructors wrote for practice. The official test bank belongs to the licensing office, not us.&#39;; &#39;What if I&#39;m really nervous?&#39; — &#39;Then you&#39;re our favorite student. Ingrid built our first-lesson plan around quiet streets and zero pressure.&#39; Footer on ink navy with warm-white text: logomark and [BRAND], the [PROMISE] line, anchor nav (Packages, Quiz, Instructors, Tips, Book), the service-area line &#39;Serving [CITY] and the neighborhoods inside the loop&#39;, the note &#39;This school, its instructors, and its figures are fictional samples for a website template.&#39;, and the optional [CREDIT] link.
+   Layout: FAQ in a single column of max-width 760px with 1px dash-gray dividers, 22px vertical padding per item, and a rotating ChevronDown. Footer: two rows on desktop — brand block with the promise line left and nav right; the service-area line, fictional note, and [CREDIT] on a second row in muted warm white; stacked on mobile. No social icons, no newsletter form.
+   Motion: A 160ms chevron rotation on toggle with no height animation that could clip text; the footer is static.
+
+## Assets
+- image: Hero car photograph. Download https://media.vibefather.ai/assets/dee53dc0-575e-42c1-9ef2-04100f205a61/hero-car.webp to public/images/hero-car.webp. Alt: &#39;A cheerful yellow compact car parked on a quiet tree-lined street in morning light.&#39; Used as the hero&#39;s visual anchor. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Cockpit detail. Download https://media.vibefather.ai/assets/dee53dc0-575e-42c1-9ef2-04100f205a61/cockpit.webp to public/images/cockpit.webp. Alt: &#39;The driver&#39;s seat and steering wheel of the school car in warm daylight.&#39; Used beside the lesson packages as a small supporting visual. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Curb-side pickup. Download https://media.vibefather.ai/assets/dee53dc0-575e-42c1-9ef2-04100f205a61/curb-side.webp to public/images/curb-side.webp. Alt: &#39;The yellow school car waiting at a curb outside pastel houses.&#39; Used as a small accent in the service-areas card or booking band. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Instructor portrait one. Download https://media.vibefather.ai/assets/dee53dc0-575e-42c1-9ef2-04100f205a61/coach-maya.webp to public/images/coach-maya.webp. Alt: &#39;Fictional portrait of Maya Okafor, lead instructor.&#39; Used on the Maya Okafor instructor card. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Instructor portrait two. Download https://media.vibefather.ai/assets/dee53dc0-575e-42c1-9ef2-04100f205a61/coach-daniel.webp to public/images/coach-daniel.webp. Alt: &#39;Fictional portrait of Daniel Reyes, highway specialist.&#39; Used on the Daniel Reyes instructor card. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Instructor portrait three. Download https://media.vibefather.ai/assets/dee53dc0-575e-42c1-9ef2-04100f205a61/coach-ingrid.webp to public/images/coach-ingrid.webp. Alt: &#39;Fictional portrait of Ingrid Halvorsen, returning-adult specialist.&#39; Used on the Ingrid Halvorsen instructor card. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Draw every road-marking motif in code as reusable inline SVG components: a dashed center-line divider (3px dash-gray line, 26px dashes, 34px gaps) used between sections, and a route-dot line (yellow circles, navy numerals) for the tips list. No generated or stock image is used for these motifs.
+- icon: Install lucide-react and use only Car, Star, Check, X, ChevronDown, MapPin, RotateCcw, ArrowRight, CalendarCheck, Award, Clock, and Users. ISC license. Draw no brand logos and no traffic-sign replicas; the logomark is original code around the Car glyph. Record the package and license in ASSETS.md.
+- font: Self-host Fredoka weights 500 and 600 through @fontsource/fredoka (OFL-1.1). Record the package and license in ASSETS.md; do not use a font CDN.
+- font: Self-host Figtree weights 400, 600, and 700 through @fontsource/figtree (OFL-1.1). Record the package and license in ASSETS.md; do not use a font CDN.
+
+## Don&#39;ts
+- No real driving schools, DMVs, licensing bodies, or official test banks. The school, instructors, routes, rates, pass figures, and stats are invented samples, and the footer says so.
+- Instructor portraits must be AI-generated fictional people who do not resemble any real individual: vary age and ethnicity across the three, never imitate a celebrity or public figure, and keep consistent lighting and quality across the set.
+- The quiz questions are invented practice samples: never claim they come from, match, or are endorsed by any official test, and never imply a passing score guarantees a license.
+- Photos must show no visible car badges, no readable license plates or signs, no storefronts with branding, and no identifiable bystanders; the three instructor portraits are the only people in the set.
+- Booking is local-only: no form submits, no APIs, no email or SMS services, no analytics. Persist to localStorage only and validate restored data.
+- No dates tied to the real clock: weekday chips and static sample slots only; never render today&#39;s date, a countdown, or time-of-day logic against the visitor&#39;s clock.
+- No backend, server code, databases, auth, or third-party scripts. Static output in dist/ from the single build command.
+- Self-host fonts through the listed Fontsource packages only; never load Google Fonts, Adobe Fonts, or any CDN stylesheet or script.
+- No source maps in production, no src/ copied into dist/, keep dist/ under 20 MB, and keep Vite&#39;s base relative.
+- No Unsplash, Pexels, Pixabay, Google Images, placeholder-image services, or hotlinked files; use only the six generated photos and original code-drawn SVG/CSS art.
+- No SEO work: no meta descriptions, Open Graph tags, JSON-LD, sitemaps, or keyword-stuffed headings. A plain title with [BRAND] and a favicon are enough.
+- Do not let the quiz double-fire on rapid taps (lock after answering), trap keyboard focus, or animate in a way that ignores prefers-reduced-motion; keep the drifting road dashes purely decorative.
+- No scroll-jacking, custom cursor, autoplay audio, or page parallax.
+- Keep all copy in US English and build brand-derived strings (storage keys, slugs, alt text) from [BRAND] and [BRAND_SLUG] so alternate variable values never leave default-brand remnants.
+- Every internal link is a file name or in-page anchor, never a bare directory; the site must render at 1440×900 and 390×844 with zero console errors.
+
+---
+— Prompt by VibeFather · https://vibefather.ai/t/driving-school-website · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

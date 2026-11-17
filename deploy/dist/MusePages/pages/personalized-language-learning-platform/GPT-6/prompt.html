@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personalized language learning platform | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Personalized language learning platform</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>Create a responsive online personalized language learning platform using Django for the backend and React for the frontend.
+
+## User Authentication and Security
+- Implement user authentication and authorization using Django Allauth for secure access.
+- Ensure data protection with SSL encryption and secure password storage.
+
+## User Interface Design
+- Design an engaging UI using Bootstrap 5 to create a modern and user-friendly experience.
+- Use responsive design principles to ensure compatibility across devices (desktop, tablet, mobile).
+
+## Core Features
+
+### User Profile System
+- Create customizable user profiles that include language preferences, current proficiency levels, and learning goals.
+- Allow users to set specific needs or concerns regarding their language learning journey (e.g., conversational skills, grammar focus).
+
+### Personalized Learning Paths
+- Implement an interactive tool that generates personalized learning paths based on user profiles, preferences, and proficiency levels.
+- Provide options for users to choose specific areas of focus (e.g., vocabulary, pronunciation, listening comprehension).
+
+### Interactive Lessons
+- Develop a library of interactive lessons that include multimedia resources such as videos, audio clips, and quizzes.
+- Allow users to filter lessons based on difficulty level, topic, or skill type (reading, writing, speaking).
+
+### Progress Tracking Dashboard
+- Design a dashboard where users can track their learning progress over time, including metrics such as completed lessons, quiz scores, and language proficiency improvements.
+- Include visual graphs and statistics to help users visualize their achievements.
+
+## Community Features
+
+### Language Exchange Forum
+- Establish a community forum where users can connect with each other for language exchange partnerships, share learning tips, and provide support.
+- Create categories for different languages and proficiency levels.
+
+### Success Stories Gallery
+- Design an inspiration gallery showcasing user success stories with testimonials about their language learning experiences.
+- Allow users to submit their stories for inclusion in the gallery.
+
+## Notifications and Alerts
+- Create personalized notifications for upcoming lessons, reminders for practice sessions, and motivational messages based on user preferences.
+
+## Educational Resources
+
+### FAQ Section
+- Design an FAQ section addressing common questions about language learning methods, platform features, and usage tips.
+
+### Blog Section
+- Create a blog featuring expert advice on language learning strategies, cultural insights, study tips, and success stories from users who have benefited from the service.
+
+## Referral Program
+- Implement a referral program that rewards users for inviting friends to join the platform or participate in language exchange activities.
+
+## Interactive Tools
+
+### Vocabulary Builder
+- Develop an interactive vocabulary builder tool that helps users learn new words through flashcards and spaced repetition techniques.
+
+### Language Challenges
+- Allow users to participate in weekly or monthly language challenges to encourage consistent practice and engagement.
+
+## Data Analytics
+- Implement data analytics to personalize recommendations based on user behavior and preferences in language learning.
+
+## API Integration
+- Design a custom API for third-party developers to integrate with the platform (e.g., translation services or educational apps).
+
+## Event Calendar
+- Create an event calendar highlighting local language meetups, workshops, or cultural events that users can participate in or attend.
+
+## Gamification Elements
+- Incorporate gamification elements such as badges for completing lessons or achieving milestones in their language learning journey. 
+
+This online personalized language learning platform would provide valuable resources for individuals looking to enhance their language skills while fostering a supportive community of learners.
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

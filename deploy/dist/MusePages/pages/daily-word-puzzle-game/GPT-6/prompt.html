@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Word Puzzle Game | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Daily Word Puzzle Game</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Daily Word Puzzle Game
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+A single-page word game called [GAME]: guess the hidden five-letter word in six tries. Tile flips, a state-mirroring keyboard, stats in localStorage, a copyable original-format results row, a help modal, and the next puzzle served from an original curated list themed around [FLAVOR] per completed round. One page, index.html; everything runs in the browser.
+
+- Audience: People with four minutes and a keyboard: commuters, queue-standers, and the &#39;one more word&#39; crowd. They want crisp feedback and zero friction.
+- Goal: Play, win, share. Within ten seconds a first guess is typed; within a round the player has opened stats or copied their result.
+- Tone: Warm-arcade: short, kind, lightly teasing on a loss. One dry line in the help modal.
+
+## Stack
+- Framework: Vite 5 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: react (MIT), react-dom (MIT), motion (motion.dev, import from &#39;motion/react&#39;) (MIT), lucide-react (ISC), tailwindcss (MIT), postcss (MIT), autoprefixer (MIT), vite (MIT), @vitejs/plugin-react (MIT), typescript (Apache-2.0), @fontsource-variable/bricolage-grotesque (OFL-1.1), @fontsource-variable/inter (OFL-1.1)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Scaffold with npm create vite@latest using the react-ts template (pin the version if the latest template targets newer majors), then keep one real HTML page: index.html (entry src/main.tsx).
+  - vite.config.ts: base &#39;./&#39;, plugins [react()], build { outDir &#39;dist&#39;, sourcemap false, assetsInlineLimit 0 }. Do not copy src/ into dist/.
+  - Tailwind 3.4 through PostCSS, content [&#39;./index.html&#39;, &#39;./src/**/*.{ts,tsx}&#39;]. In tailwind.config.ts add every color under Design to theme.extend.colors with kebab-case keys (cream, panel, card, line, ink, softink, marigold, marigold-deep, marigold-mist, hit, near, miss, slateink, good) and fontFamily display [&#39;Bricolage Grotesque Variable&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;], sans [&#39;Inter Variable&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;]. Set borderRadius DEFAULT to 12px and add maxWidth { shell: &#39;560px&#39; }.
+  - In src/fonts.ts import &#39;@fontsource-variable/bricolage-grotesque&#39; and &#39;@fontsource-variable/inter&#39;; import src/fonts.ts and src/index.css from the entry file.
+  - File layout: src/content.ts (game name, help copy, stats labels, every string, and two word lists — answers: 40 curated five-letter words themed around [FLAVOR]; accepted: the answers plus 80 more common five-letter words; both lists plain string arrays), src/lib/brand.ts (gameSlug = [GAME] lowercased with every run of non-alphanumeric characters replaced by &#39;-&#39;, storageKey = gameSlug + &#39;:stats&#39;), src/lib/game.ts (pure logic: pickAnswer(index), judge(guess, answer) → five letter-states resolving duplicate letters correctly, isValid(word)), src/lib/share.ts (buildResultRow(statesByRow) → an original multi-line text format using unicode box-drawing characters like ▉ ◪ ▢ plus a header &#39;[GAME] — solved in 4/6 (sample puzzle)&#39;, never colored-square emoji).
+  - State: src/store/game.ts is a tiny external store (useSyncExternalStore) holding { rowIndex, rows: string[] (committed guesses), current: string (in-progress letters), status: &#39;playing&#39;|&#39;won&#39;|&#39;lost&#39;, answerIndex, shakeAt } plus stats { played, wins, streak, best, distribution: number[6] } persisted to localStorage under storageKey.
+  - Components in src/components/: TopBar.tsx (Wordmark, HelpButton, StatsButton), Board.tsx (TileRow.tsx, Tile.tsx), Keyboard.tsx (Key.tsx), ResultPanel.tsx (StatsBlock.tsx with DistributionRow.tsx, ShareRow.tsx), HelpModal.tsx (ExampleTile.tsx), Toast.tsx. src/pages/Game.tsx composes them.
+  - Input: one window keydown listener — letters a–z append (max 5), Enter commits (invalid → shakeAt bump + toast &#39;Not in the word list&#39;), Backspace removes; the on-screen Keyboard mirrors the same actions. Physical input works whether or not the Keyboard is focused; every Key is a real button for touch.
+  - Tile flip: on commit, each tile of the row flips (rotateX 0→90→0, 520ms total) with a 110ms per-tile stagger, revealing its state color at the 90° midpoint; the Keyboard&#39;s matching keys update as each tile lands. Invalid shake: the row translates ±6px three times (300ms). Reduced motion: states swap instantly, no shake translation (a toast still explains invalidity).
+  - End state: after the flip completes, ResultPanel slides up in-sheet (not a modal): the answer in display type, &#39;solved in N/6&#39; or &#39;the word was …&#39;, StatsBlock (played, win %, current streak, best streak, and a six-bar distribution with the winning bar in Marigold), ShareRow (&#39;Copy result&#39; → clipboard + toast &#39;Copied — paste it anywhere&#39;), and &#39;Next puzzle&#39; serving pickAnswer(next) with the quiet label &#39;Sample rotation · puzzle 7 of 40 (no dates here)&#39;.
+  - Keyboard: QWERTY rows plus Enter/Backspace keys; key letter-states: hit (Marigold fill, Slate Ink text), near (Cocoa outline + dot), miss (Miss gray, text at 40%). Physical keyboards get the same feedback only through the board; the Keyboard is stateless to typing.
+  - HelpModal: rules in four lines with a worked ExampleTile trio (one hit, one near, one miss with one-line explanations), the dry line (&#39;No letters are reused in scoring unless the word reuses them — fairness beats cleverness.&#39;), and a close X. Focus-trapped, Escape closes.
+  - Stats persist across rounds; Reset stats lives inside StatsBlock as a quiet &#39;reset&#39; link with a confirm popover.
+  - public/favicon.svg as described under Assets. index.html: lang en, &lt;meta name=&#39;theme-color&#39; content=&#39;#FBF3E4&#39;&gt;, &lt;link rel=&#39;icon&#39; href=&#39;./favicon.svg&#39; type=&#39;image/svg+xml&#39;&gt;, &lt;title&gt;[GAME] — a five-letter puzzle&lt;/title&gt;.
+  - Write ASSETS.md at the project root as described under Assets.
+  - dist/ holds index.html, hashed JS/CSS, the woff2 fonts and favicon.svg. Keep it under 3 MB.
+
+## Variables
+- [GAME] — Game name (default: &quot;Larkspur&quot;). The invented game&#39;s name, one word. Used in the wordmark, title, share text and localStorage key. Never a real game.
+- [FLAVOR] — Word theme (default: &quot;everyday English words&quot;). One lowercase phrase naming the answer list&#39;s flavor. Rewrites the 40 answers (and the help copy) so the list fits. Keep words common and five letters exactly.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/daily-word-puzzle-game in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+## Design
+### Colors
+- Cream `#FBF3E4` — Page background — warm arcade daylight.
+- Panel `#FFFBF0` — Result panel, help modal.
+- Card `#FFFFFF` — Tiles before commit, keys, toasts.
+- Line `#E5D9C0` — 2px tile and key borders (1px on panels).
+- Ink `#241F16` — Tile letters pre-commit, headings, body.
+- Soft Ink `#6E6552` — Hints, stats labels, the sample-rotation line.
+- Marigold `#E8A33C` — The one accent: hit tiles, primary buttons, winning distribution bar, focus ring, wordmark dot.
+- Marigold Deep `#C4842A` — Hover/pressed primary.
+- Marigold Mist `#F8E8CB` — Toast fills, selected states.
+- Hit `#E8A33C` — Correct-letter tile fill (same as the accent — the game owns it).
+- Near `#F3D9A4` — Present-elsewhere tile fill: a paler marigold with a Cocoa 2px border so it never reads as the hit color.
+- Miss `#D8CFBC` — Absent-letter tile fill and disabled keys.
+- Slate Ink `#241F16` — Text on marigold fills (kept dark for warmth).
+- Good `#5E8C4A` — Streak ticks, copied confirmation.
+
+### Typography
+- Display: wordmark, result headings, big answer reveal — Bricolage Grotesque: Bricolage Grotesque (OFL), weights 400/600
+- Text and UI: tiles, keys, stats, help — Inter; tabular numerals for stats: Inter (OFL), weights 400/500/700
+
+### Layout &amp; motion
+- Spacing: 8px base unit. Shell max-width 560px centered; board 350px wide (tiles 62px, gap 8px; scales to 92vw with tiles at min(62px, 16vw)); keyboard full shell width, keys 40px tall with 6px gaps. Top bar 56px. Type scale: wordmark 22px Bricolage 600; tile letters Inter 700 26px uppercase; key letters Inter 600 14px uppercase; result heading 24px Bricolage 600; stats numerals Inter 700 22px tabular; body and help 14.5px / 1.6; toasts 13px. Buttons: height 44px, Inter 600 13.5px; primary Marigold fill with Slate Ink text, ghost 1px Line border. Focus everywhere: 2px Marigold outline, 3px offset.
+- Radius: 12px on tiles and primary buttons; 10px on keys; 8px on panels and modals; 999px for toasts and pills.
+- Motion: Easing: --ease-io cubic-bezier(0.65, 0, 0.35, 1) for flips; a spring (stiffness 420, damping 26) for the result panel. Arcade-crisp, never sluggish.
+- Motion: Tile typing: each letter pops in (scale 0.9→1, 90ms) as it&#39;s typed.
+- Motion: Tile flip: the row&#39;s five tiles flip in sequence (110ms stagger, 520ms each: rotateX 0→90→0) revealing state colors at midpoint; keys recolor as each lands.
+- Motion: Invalid shake: row ±6px, three cycles, 300ms total, then rest.
+- Motion: Win: the completed row&#39;s tiles bounce once in sequence (translateY -8px, 80ms each, staggered) — small joy, no confetti.
+- Motion: ResultPanel: slides up in-sheet with the spring; distribution bars grow from 0 over 400ms staggered 40ms; the winning bar carries a Marigold fill.
+- Motion: Help modal: scrim 160ms, panel scale 0.96→1 with the spring.
+- Motion: Toast: rises 6px, 160ms, auto-dismiss 2.2s.
+- Motion: prefers-reduced-motion: reduce — states swap instantly (no flips, no shake translation, no bounce), bars render at full width, panel fades only; the game stays fully playable. Use CSS @media in index.css plus Motion&#39;s useReducedMotion.
+- Imagery: No images at all: tiles, keys, chips, the distribution chart and the favicon are drawn in code. The share format uses unicode box characters in plain text — never colored-square emoji. Icons: lucide-react only, stroke width 1.75.
+
+## Pages &amp; Sections
+### Game (`index.html`)
+1. **Content file and copy rules** — All copy below is written for the defaults ([GAME] = Larkspur, [FLAVOR] = everyday English words). Put every string and both word lists in src/content.ts and render from it. If any variable differs, rewrite the 40 answers and 80 accepted extras so they fit [FLAVOR] (all exactly five letters, common, US spellings), and adjust the help copy&#39;s example words. Help copy: &#39;Guess the word in six tries.&#39; / &#39;Each guess must be a five-letter word we know (the list is kind, not huge).&#39; / &#39;After each guess, the tiles show how close you are.&#39; / Examples: &#39;STARE — the S is in the word and in place (a full marigold tile)&#39;; &#39;CRANE — the R is in the word, wrong spot (pale tile with a border)&#39;; &#39;PLUMB — the U isn&#39;t in the word at all (gray tile).&#39; / Dry line: &#39;No letters are double-counted unless the word doubles them — fairness beats cleverness.&#39; / Loss line: &#39;The word was {answer}. Tomorrow&#39;s word forgives everything. (There&#39;s no tomorrow — just press next.)&#39; Sample answers list (40, write them all in content.ts): CRANE, PLANT, BRICK, MOUSE, DRIFT, SPARK, GLOVE, TIDAL, MARCH, QUITE, FROST, GRAPE, SWORD, HONEY, PEARL, CLOUD, SHINE, BREAD, RIVER, STONE, LEAFY, MIRTH, VOCAL, WIDEN, ZESTY, BLAZE, CHARM, DWELL, EAGER, FLINT, GRASP, HABIT, IVORY, JOUST, KNEEL, LUNAR, MEDAL, NOBLE, ORBIT, PIQUE. Accepted extras (80 more; write plausible common five-letter words in the same voice). Stats labels: &#39;Played&#39;, &#39;Win %&#39;, &#39;Streak&#39;, &#39;Best&#39;; distribution heading &#39;Guesses it took&#39;; sample-rotation line &#39;Sample rotation · puzzle {n} of 40 · no dates here&#39;.
+   Layout: n/a
+   Motion: n/a
+2. **Top bar** — Left: the wordmark &#39;[GAME]&#39; (Bricolage 600 22px) with a Marigold dot. Right: two icon buttons — HelpButton (CircleHelp) and StatsButton (ChartNoAxesColumn) opening HelpModal and (between rounds) the ResultPanel&#39;s stats respectively. Under 400px the wordmark shrinks, buttons persist.
+   Layout: 56px row, Cream background, Line bottom border; sticky.
+3. **Board** — Six TileRows of five Tiles. Empty tiles: Card fill, 2px Line border, no letter. Typing fills the current row&#39;s tiles letter by letter (pop-in). Committed rows keep their letters with state fills (hit Marigold / near pale-with-border / miss gray) and Ink-to-white text contrast per state. The current row sits at rest. Below the board, one quiet status line while playing: &#39;Puzzle {n} · six tries&#39; (Soft Ink, 12.5px).
+   Layout: Centered; board width min(350px, 92vw); 28px above the keyboard.
+4. **Keyboard** — Three rows: QWERTYUIOP / ASDFGHJKL / (Enter) ZXCVBNM (Backspace). Keys are real buttons; state fills per Design; Enter primary-wide (70px), Backspace with Delete icon. Hover lifts 1px; active presses 1px.
+   Layout: Full shell width at bottom; keys height 44px (52px on the Enter row), 6px gaps; margin-bottom safe-area aware.
+5. **Result panel and help modal** — ResultPanel (in-sheet, replaces the keyboard area after a round ends): heading &#39;Solved in {n}/6&#39; or &#39;Out of tries&#39;; the answer in Bricolage 600 26px; StatsBlock (four numerals + distribution); ShareRow (&#39;Copy result&#39; primary + quiet &#39;Next puzzle&#39; ghost with the sample-rotation line); a &#39;reset stats&#39; link opening a confirm popover (&#39;Reset your stats? The tiles forget faster than you will.&#39;). HelpModal: rules, three ExampleTile lines, the dry line, close X; opens from HelpButton and auto-opens on a visitor&#39;s very first game (a localStorage flag).
+   Layout: ResultPanel max-width 420px centered; modal 420px centered over a scrim.
+
+## Assets
+- image: No images at all: every visual is drawn in code. Do not fetch or hotlink anything.
+- image: Write ASSETS.md at the project root listing the code-drawn assets (tiles, keys, distribution bars, favicon — &#39;drawn in code, original&#39;) and the npm packages: @fontsource-variable/bricolage-grotesque and @fontsource-variable/inter (OFL-1.1) and lucide-react (ISC). State that word lists are original curated lists.
+- icon: lucide-react only: ChartNoAxesColumn, Check, CircleHelp, Copy, Delete, X. Stroke width 1.75, 16–20px, color inherits. public/favicon.svg: viewBox 0 0 32 32, a 32x32 rounded square filled #241F16, a marigold (#E8A33C) five-tile row glyph (five small rounded squares, the middle one filled marigold, the rest outlined). No brand logos.
+- font: Install @fontsource-variable/bricolage-grotesque and @fontsource-variable/inter and import them in src/fonts.ts as listed in Setup. Vite bundles the woff2 files into dist/.
+
+## Don&#39;ts
+- No backend, no form submission, no fetch to API, no network: stats and state persist to localStorage only; the share row copies to clipboard.
+- Every internal link is the game itself (./index.html) — never to a bare directory; there is exactly one page.
+- No resemblance to Wordle or any real word game: different name, colors, tile shape, share format (unicode box characters, never colored-square emoji), and original word lists — no scraped dictionaries.
+- No daily lockout or real dates: puzzles rotate per completed round with an honest &#39;sample rotation&#39; label; nothing prints today&#39;s date or years.
+- No images, photos or logos; everything is code-drawn.
+- Self-host everything: fonts through Fontsource, icons as npm packages or inline SVG. No CDN &lt;script&gt; or &lt;link&gt; tags, no Google Fonts, no analytics.
+- Production build: minified, no source maps, no src/ copied into dist/, single command npm run build, output in dist/ under 3 MB.
+- Never mention VibeFather inside the game except a footer-corner credit line &#39;Built with a VibeFather template&#39; linking https://vibefather.ai under the keyboard, one quiet row.
+- Respect prefers-reduced-motion: instant state swaps, no shake/bounce; the game stays fully playable by keyboard and touch.
+- The game must work at 1440x900 desktop and 390x844 mobile with zero console errors; physical and on-screen keyboards both play; help modal, stats and copy buttons work with keyboard only and visible focus rings.
+- Accessibility: tiles carry aria-labels describing letter and state; status changes announce via aria-live politely; the keyboard is real buttons; color never carries meaning alone (near tiles get a border + dot).
+
+---
+— Prompt by VibeFather · https://vibefather.ai/t/daily-word-puzzle-game · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

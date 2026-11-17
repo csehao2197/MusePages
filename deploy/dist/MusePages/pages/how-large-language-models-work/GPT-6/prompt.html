@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Large Language Models Work | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>How Large Language Models Work</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># How Large Language Models Work
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+A single long-scroll interactive explainer for [BRAND] titled &quot;[TOPIC]&quot;. One unfinished example sentence, [EXAMPLE_SENTENCE], travels through a pinned SVG stage in eight steps while short caption cards scroll past: the sentence splits into token chips, the chips get numeric ids, the chips fly onto a 2D meaning map with labeled regions, curved attention arcs connect each word to the earlier words it relies on, a bar chart shows the top eight candidate next words, and a temperature slider with a seeded dice roll samples an ending the reader can re-roll. It closes with a five-icon recap strip, a glossary, a short FAQ and a footer. No model runs in the browser: every number is invented, illustrative and stored in one content file.
+
+- Audience: [AUDIENCE]: people who use AI writing tools or hear about them at work and want an honest, visual picture of what happens inside, without math or code.
+- Goal: By the end of the page the reader can explain in their own words the five stages (split, embed, attend, predict, sample) and has played with temperature long enough to see why the same prompt can give different answers.
+- Tone: Calm, precise and friendly, like a good science magazine. Short sentences, one idea per card, an everyday analogy for each idea, no hype, no jargon without an inline definition. Never names real AI products, labs or people; always says &quot;a language model&quot;.
+
+## Stack
+- Framework: Vite 5 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: react, react-dom 18 (MIT), vite 5, @vitejs/plugin-react (MIT), typescript 5 (Apache-2.0), tailwindcss 3.4, postcss, autoprefixer (MIT), gsap 3 (core + ScrollTrigger) (GSAP Standard License (free, commercial use allowed)), lucide-react (ISC), @fontsource-variable/fraunces (OFL-1.1), @fontsource-variable/inter (OFL-1.1), @fontsource-variable/jetbrains-mono (OFL-1.1)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Scaffold with the Vite react-ts template; single entry index.html with &lt;title&gt;[BRAND] · [TOPIC]&lt;/title&gt; and &lt;link rel=&quot;icon&quot; href=&quot;./favicon.svg&quot;&gt;.
+  - vite.config.ts: base &#39;./&#39;, build.sourcemap false, build.outDir &#39;dist&#39;, default minification.
+  - Import the three Fontsource variable packages once in src/main.tsx; register gsap ScrollTrigger once there with gsap.registerPlugin(ScrollTrigger).
+  - Define all colors as space-separated RGB CSS variables in src/index.css under :root (light) and [data-theme=&quot;dark&quot;] (dark); map them in tailwind.config.ts theme.extend.colors as rgb(var(--x) / &lt;alpha-value&gt;). Tailwind darkMode: [&#39;selector&#39;, &#39;[data-theme=&quot;dark&quot;]&#39;].
+  - tailwind.config.ts fontFamily: display [&#39;Fraunces Variable&#39;, &#39;Georgia&#39;, &#39;serif&#39;], sans [&#39;Inter Variable&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;], mono [&#39;JetBrains Mono Variable&#39;, &#39;ui-monospace&#39;, &#39;monospace&#39;].
+  - Keep every piece of copy and data in src/content.ts: hero text, the eight step captions with analogies and glossary terms, the tokens array (text, id, category, mapX, mapY), ghost words, regions, attention rows, candidates (word, probability, continuation), recap labels, glossary, FAQ and footer text. Components only read from it. When the variable values change, rewrite the copy and regenerate all data in this file to fit the new example; keep the same shapes and counts.
+  - Put the sampler in src/lib/sampler.ts: mulberry32(seed) PRNG, applyTemperature(probs, T) computing softmax(ln(p_i) / T), and sample(probs, r) returning the index where the cumulative sum first exceeds r.
+  - Components: Header, Hero, Scrolly (StepCard list + Stage), Stage layers TokenLayer, MapLayer, AttentionLayer, BarsLayer, TemperatureControls, then Recap, Glossary, Faq, Footer. One useReducedMotion hook reading matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).
+  - Stage animation model: React state activeStep (0-7) set by one ScrollTrigger per StepCard (start &#39;top 60%&#39;, end &#39;bottom 60%&#39;, onToggle when isActive). Each step change runs a GSAP timeline that tweens SVG attributes and transforms from the current state to that step&#39;s target state (overwrite: &#39;auto&#39;), so scrolling backwards works the same as forwards.
+  - Theme: on load read localStorage key &#39;theme&#39; inside try/catch, fall back to prefers-color-scheme; set data-theme on &lt;html&gt;; the header toggle writes it back inside try/catch.
+
+## Variables
+- [BRAND] — Publication or series name (default: &quot;Lantern Guides&quot;). The invented publisher of the explainer, shown in the header wordmark, hero kicker and footer.
+- [TOPIC] — Explainer headline (default: &quot;How a language model picks the next word&quot;). The question the page answers; used as the hero headline and in the &lt;title&gt;.
+- [EXAMPLE_SENTENCE] — Unfinished example sentence (default: &quot;After a rainy walk, the sleepy dog curled up by the&quot;). The input that travels through every step. Pick one that splits into 12-16 tokens, contains at least one word that breaks into two pieces, and has an obvious but not certain next word.
+- [AUDIENCE] — Who the page is for (default: &quot;curious readers with no engineering background&quot;). Sets the vocabulary and analogies of every caption.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/how-large-language-models-work in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+---
+**This is the public part of a VibeFather Pro prompt.** The page sections, layout, motion and asset instructions that make the live demo look the way it does are for Pro members: https://vibefather.ai/templates/how-large-language-models-work?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=awesome-vibe-coding-websites&amp;utm_content=pro-prompt
+— Prompt by VibeFather · https://vibefather.ai/t/how-large-language-models-work · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surf School Website | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Surf School Website</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Surf School Website
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+A single-page marketing site for a surf school: a sun-bleached film-grain identity (faded ocean blues, sandy neutrals, a warm grain overlay over everything), a full-bleed faded wave hero, a five-day sample forecast strip drawn in SVG, three lesson levels, camps and packages as editorial rows, coach cards with candid from-behind shots, a client-side booking form and a stylized coastline map strip.
+
+- Audience: Surf, kite, SUP and other beach schools, and the designers who build sites for them.
+- Goal: Sell the feeling first — haze, warm grain, empty waves — then make booking feel easy: understand the levels, trust the coaches, check the sample forecast, and leave a saved booking request.
+- Tone: Laid-back and warm with dry humor; short sentences that sound like they were said squinting into the sun; competence shown through specifics, not adjectives.
+
+## Stack
+- Framework: Vite 5 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: tailwindcss (MIT), motion (MIT), lucide-react (ISC), @fontsource/bricolage-grotesque (OFL), @fontsource/archivo (OFL), @fontsource/space-mono (OFL)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Scaffold with npm create vite@latest surf-school-website -- --template react-ts; add tailwindcss@3.4, postcss and autoprefixer as dev dependencies; add motion, lucide-react, @fontsource/bricolage-grotesque, @fontsource/archivo and @fontsource/space-mono as dependencies.
+  - vite.config.ts: base &#39;./&#39;, build.sourcemap false, build output dist/.
+  - tailwind.config.js: extend colors sand #F4EDE3, dune #E7DCCC, driftwood #B9A88F, fadedblue #8FB4C2, deeptide #3E6474, ink #2E3438, fog #6E7A78, sunbleach #DFA95C; fontFamily display &#39;Bricolage Grotesque&#39;, sans &#39;Archivo&#39;, mono &#39;Space Mono&#39;.
+  - postcss.config.js: tailwindcss + autoprefixer.
+  - Film grain overlay: in src/index.css define .grain-overlay as a fixed, inset-0, pointer-events-none layer with opacity 0.06, mix-blend-mode multiply and a repeating background-image built from an inline SVG data URI (feTurbulence type fractalNoise, baseFrequency 0.9, 300px tile); render it once in App above every page and photo — this warm grain is the signature of the whole site.
+  - src/components/forecast.tsx: three pure SVG pieces taking values from content.ts — WaveArc (a smooth arc path whose amplitude scales with wave height), WindArrow (a line with an arrowhead rotated to the wind direction) and TideCurve (a sine path with a positioned dot); src/components/BeachMap.tsx: a stylized coastline map drawn in code — fadedblue sea, dune-shaped sand polygons, a jetty line, one sunbleach pin.
+  - src/lib/motion.ts: shared Motion variants — fadeUp (opacity 0→1, y 20→0, 600ms ease-out, 80ms stagger, whileInView once), hoverLift (y -2px, 200ms) — with useReducedMotion falling back to plain 200ms opacity fades.
+  - Keep every user-facing string (brand, beach, prices, forecast sample rows, levels, camps, coaches, booking copy, address, hours) in src/content.ts; sections read from it so values swap in one place.
+  - index.html: &lt;title&gt;[BRAND] — Surf School at [BEACH]&lt;/title&gt; plus a drawn-in-code favicon.svg (a single fadedblue wave arc on a sand ground); no other meta work.
+
+## Variables
+- [BRAND] — School name (default: &quot;Driftline&quot;). Invented name used for the wordmark, page title, contact email (hello@driftline.surf, from content.ts) and every mention in the copy.
+- [BEACH] — Beach name (default: &quot;Sanderling Bay&quot;). The invented home spot: hero label, forecast intro, map pin caption and the &#39;find us&#39; directions.
+- [PRICE_LESSON] — Entry lesson price (default: &quot;$55&quot;). The first-timer level price (&#39;from [PRICE_LESSON]&#39;) and any &#39;lessons from&#39; copy.
+- [CLASS_SIZE] — Max group size (default: &quot;6&quot;). Small-group promise in the hero sub-line and the booking form&#39;s party-size maximum.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/surf-school-website in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+## Design
+### Colors
+- Sand `#F4EDE3` — Page ground everywhere; the hero photo melts into it with a bottom gradient.
+- Dune `#E7DCCC` — Raised surfaces: level cards, coach cards, forecast cells, footer band.
+- Driftwood `#B9A88F` — Hairlines, card borders, rules; darkens on hover.
+- Faded blue `#8FB4C2` — Primary faded ocean accent: links, active chips, wave arcs, forecast highlights, the map&#39;s sea.
+- Deep tide `#3E6474` — Strong accent: primary buttons, level card headings, the map pin outline.
+- Ink `#2E3438` — Primary text — soft near-black with a blue undertone, never pure #000.
+- Fog `#6E7A78` — Secondary text: intros, meta lines, captions, sample-data label.
+- Sunbleach `#DFA95C` — The one warm highlight: the map pin fill, underline accents, the tide dot — used sparingly.
+
+### Typography
+- Display — headlines, camp names, coach names (laid-back, slightly quirky): Bricolage Grotesque (OFL), weights 600/700/800
+- Text — body copy, lists, form labels: Archivo (OFL), weights 400/500/600
+- Mono — forecast readouts, small uppercase labels, prices: Space Mono (OFL), weights 400/700
+
+### Layout &amp; motion
+- Spacing: Loose and unhurried: sections py-28 (112px) desktop / py-20 (80px) mobile; content max-w-6xl px-6/px-10; cards breathe with 28px padding; hairlines (1px driftwood) carry structure instead of shadows.
+- Radius: Soft but not pill: 12px on cards and photos, 8px on buttons and inputs, 999px only on tiny chips; nothing sharper, nothing perfectly round.
+- Motion: Reveals: sections and cards fade up (y 20→0, 600ms ease-out) with 80ms stagger via Motion whileInView, firing once.
+- Motion: Hero: the wave photo scales 1.05→1 over 3s on load and parallaxes at 0.1 of scroll; the headline rises 120ms after the photo settles; the sand gradient at the bottom keeps the melt into the page static.
+- Motion: Forecast strip: each wave arc drifts (translateY ±3px) on a 4s ease-in-out loop, staggered 200ms per cell; wind arrows ease from 0° to their rotation on reveal (400ms).
+- Motion: Card and row hovers lift 2px and darken the driftwood hairline to fadedblue (200ms); chips fill dune and the label shifts to Space Mono 700.
+- Motion: The beach map pin pops in (scale 0→1, 300ms spring) when the section enters; the map itself is static.
+- Motion: The grain overlay never animates — it is the constant of the page.
+- Motion: prefers-reduced-motion: parallax, load zoom and all loops off; reveals become plain 200ms opacity fades; hover effects become color changes only.
+- Imagery: One roll of film: 35mm photographs on sun-bleached color negative stock — faded ocean blues and sandy neutrals, warm visible grain, hazy soft highlights, slightly lifted blacks. Empty waves, boards on sand, and people only small in frame or from behind with faces not identifiable. No text in frame, no logos, no recognizable breaks or landmarks. The six photographs are generated by VibeFather, downloaded into public/images, with the site-wide warm grain overlay sitting on top of them too.
+
+## Pages &amp; Sections
+### [BRAND] — Surf School at [BEACH] (`index.html`)
+1. **Header** — Fixed top bar, 72px, transparent over the hero. Left: the [BRAND] wordmark in Bricolage Grotesque 700, 24px, lowercase (&#39;driftline&#39; feel), ink on sand after scroll / sand over the photo before. Right (desktop): anchor links &#39;Lessons&#39;, &#39;Camps&#39;, &#39;Coaches&#39;, &#39;Find us&#39; in Archivo 15px; then a quiet button &#39;Book a lesson&#39; (deep tide ground, sand text, 8px radius). Mobile: wordmark + button + lucide menu/x toggle opening a sand panel with the four links stacked.
+   Layout: position fixed, z-40; after 80px of scroll the bar gains the sand ground at 94% opacity, a 1px driftwood bottom hairline and a slight backdrop blur (300ms).
+   Motion: Ground and hairline fade in at the 80px threshold; mobile panel slides down 250ms; links underline with sunbleach on hover.
+2. **Hero** — Full-bleed faded wave photograph (public/images/hero-wave.webp) under the grain overlay. Label above the headline in Space Mono 12px uppercase, sunbleach: &#39;SURF SCHOOL AT [BEACH]&#39;. Headline in Bricolage Grotesque 700, clamp(3rem, 7vw, 5.5rem), line-height 1.05, sand #F4EDE3: &#39;The ocean sets the schedule.&#39; Sub-line, Archivo 400 18px, sand at 92%, max-w 48ch: &#39;Surf lessons, weekend camps and private coaching at [BEACH] — soft boards, groups of [CLASS_SIZE] max, and coaches who grew up on this sand.&#39; CTAs: &#39;Book a lesson&#39; (deep tide ground, sand text) → #book; &#39;See the levels&#39; (ghost, sand text, sunbleach underline) → #lessons.
+   Layout: min-h 92vh, relative; photo absolute inset-0 object-cover object-center; a bottom gradient from transparent sand to solid #F4EDE3 over the last 180px so the photo melts into the page; text block bottom-left on the 12-column grid (columns 1–8, padding-bottom 120px).
+   Motion: Photo scales 1.05→1 over 3s on load and parallaxes at 0.1 of scroll; label, headline, sub and CTAs fade up in sequence (80ms stagger, starting 400ms); reduced motion: static photo, single 200ms fade.
+3. **Forecast strip** — Small heading row: &#39;The mood out back&#39; in Bricolage 600 20px ink, plus a Space Mono 11px uppercase chip in dune with fog text: &#39;SAMPLE FORECAST&#39;. Five weekday cells (Mon–Fri, static sample rows from content.ts): each cell shows the weekday in Space Mono 12px fog, a WaveArc sized to the swell with the height in Space Mono 14px ink (&#39;2 ft&#39;), a WindArrow with direction label (&#39;Offshore 6 kn&#39; in Archivo 13px fog), and a TideCurve with a sunbleach dot and label (&#39;low tide morning&#39;). Sample rows: Mon 2 ft Offshore 6 kn low tide morning · Tue 3 ft Offshore 8 kn high tide midday · Wed 4 ft Cross-shore 11 kn low tide morning · Thu 3 ft Offshore 9 kn high tide midday · Fri 2 ft Glassy 4 kn low tide evening. Footnote, Archivo 13px fog: &#39;Sample forecast for the demo — the real one is chalked on the shop door every morning.&#39;
+   Layout: A single dune band directly under the hero (py-10): five cells in an equal grid with 1px driftwood hairline separators; cells stack on mobile with hairlines between.
+   Motion: Wave arcs drift ±3px on a 4s loop staggered 200ms per cell; wind arrows rotate in on reveal; the sample chip never animates. Reduced motion: everything static.
+4. **Lessons — three levels** — id=lessons. Heading Bricolage 700 clamp(2rem, 4vw, 3.25rem) ink: &#39;Three levels, one beach.&#39; Intro Archivo fog max-w 52ch: &#39;Nobody gets thrown in the deep end. You start where the water is kind and move out when you&#39;re ready.&#39; Three level cards on dune, 28px padding, 12px radius, driftwood hairline: Card 1 &#39;First timer&#39; — tag line &#39;Waist-deep white water&#39; (Space Mono 12px fadedblue) — You&#39;ll learn: &#39;Beach safety, and where not to paddle&#39;; &#39;The pop-up — on the sand first, always&#39;; &#39;Riding broken waves all the way back to the sand&#39;. Meta row Space Mono 13px fog: &#39;90 MIN · GEAR INCLUDED · FROM [PRICE_LESSON]&#39;. Card 2 &#39;Improver&#39; — &#39;Out the back&#39; — &#39;Paddling through the impact zone without drama&#39;; &#39;Catching unbroken green waves&#39;; &#39;Trimming along the wave face&#39;. &#39;2 HRS · SMALL GROUPS · $75&#39;. Card 3 &#39;Advanced&#39; — &#39;The whole line-up&#39; — &#39;Bottom turns that hold their line&#39;; &#39;Cutbacks that use the whole wave&#39;; &#39;Positioning when it&#39;s crowded&#39;. &#39;2 HRS · VIDEO FEEDBACK · $95&#39;. Each card ends with a text link &#39;Book this level →&#39; (deep tide) to #book.
+   Layout: 3-column grid (1 column on mobile, stacked) with 28px gaps; cards top-aligned, tags above the names.
+   Motion: Cards fade up with 100ms stagger; hover lifts 2px and turns the hairline fadedblue; the arrows nudge 2px on link hover.
+5. **Camps and packages** — Heading: &#39;Stay longer, surf better.&#39; Three editorial rows separated by 1px driftwood hairlines (not cards): Row 1 &#39;Weekend Camp&#39; — &#39;Two days, four sessions, one very good tired.&#39; Includes (Archivo 15px, dot-separated): &#39;4 lessons · board &amp; wetsuit hire · breakfast at the surf house · Sunday video debrief&#39; — price Space Mono 700 20px &#39;$290&#39;. Row 2 &#39;Surf &amp; Stay Week&#39; — &#39;Seven mornings in the water, evenings on the deck.&#39; — &#39;10 sessions · 7 nights at the surf house · daily forecast briefing · airport pickup&#39; — &#39;$1,150&#39;. Row 3 &#39;Private Coaching&#39; — &#39;One coach, one surfer, one focus.&#39; — &#39;1:1 session · video analysis · a drill plan to take home&#39; — &#39;$140 / session&#39;. Each row ends with &#39;Book this →&#39; to #book. Beside the rows (desktop), surfer-small.webp as a tall mood photo: a lone surfer tiny in the frame paddling out at dawn.
+   Layout: 12-column grid: rows in columns 1–8 (each row a 2-column inner grid: name+line left, includes+price+link right), photo in columns 9–12 (full section height, object-cover, 12px radius, 3:4 crop). Mobile: photo first (280px), then rows stacked.
+   Motion: Rows fade up on scroll with 100ms stagger; photo gets a gentle 0.06 parallax; prices slide in 80ms after their row.
+6. **Coaches** — Heading: &#39;Coached by locals.&#39; Intro: &#39;Between them: forty seasons on this beach, two ex-lifeguards, and one judge who will take your takeoff apart frame by frame.&#39; Three coach cards: photo (3:4, from behind, no identifiable faces), name in Bricolage 700 20px ink, role in Space Mono 12px fadedblue, one line in Archivo fog, one specialty chip (dune pill, Space Mono 11px). Mara Quinn — Head coach — &#39;Twelve seasons on this sand; reads the rip like a paperback.&#39; — chip &#39;Whitewater&#39;. Tomas Ferreira — Improver lead — &#39;Ex-lifeguard, endlessly patient, allergic to egos.&#39; — chip &#39;Green waves&#39;. Jun Park — Advanced coach — &#39;Contest judge by winter; breaks your takeoff down frame by frame.&#39; — chip &#39;Video analysis&#39;. Captions under photos in Archivo 12px fog: &#39;Watching the line-up&#39;, &#39;First push into the white water&#39;, &#39;Off to check the point&#39;.
+   Layout: 3-column grid, 28px gaps; photos 3:4 with 12px radius and the grain overlay over them; cards have no border — the photo anchors each card.
+   Motion: Cards fade up staggered 120ms; photos get a slow 1.02→1 zoom-out over 1s once on reveal; hover lifts the specialty chip&#39;s underline.
+7. **Book a lesson** — id=book. Heading: &#39;Book a lesson.&#39; Intro: &#39;Tell us what fits and we&#39;ll hold a slot — or just come by the shop.&#39; Left column, contact block on dune (12px radius): lucide map-pin &#39;12 Dock Road, [BEACH]&#39;; clock &#39;Shop daily 8:00–17:00 · lessons dawn to mid-morning&#39;; phone &#39;(555) 014-8890&#39;; mail &#39;hello@driftline.surf&#39; (from content.ts, changes with [BRAND]). Right column, the form (labels Archivo 600 13px ink, inputs sand ground, driftwood border, 8px radius): name, email, level chips (First timer / Improver / Advanced, single select), when chips (&#39;Weekday dawn&#39;, &#39;Weekday mid-morning&#39;, &#39;Weekend mornings&#39;, single select), surfers stepper 1–[CLASS_SIZE] (minus/plus buttons and a Space Mono count). Button &#39;Save my request&#39; (deep tide). On click: save the selection to localStorage key &#39;bookingRequest&#39; and show an inline note (dune panel, 300ms fade): &#39;Saved on this device only — this demo form sends nothing. Call or email us to confirm.&#39; Nothing submits anywhere.
+   Layout: 12-column grid: contact columns 1–4, form columns 6–12; mobile stacks contact above the form.
+   Motion: Chips toggle to deep tide ground with sand text (200ms); the stepper count ticks with a small y-bounce; the saved note fades in; reduced motion keeps color-only transitions.
+8. **Find us — map strip** — Heading: &#39;Find us.&#39; A full-width stylized coastline map drawn in code (BeachMap.tsx): fadedblue sea with two subtle wave-arc lines, dune-colored land shapes, a jetty line reaching into the water, and one sunbleach pin with a deep tide outline at the northern end. Beside/below the map: Archivo 16px ink &#39;Northern end of [BEACH], beside the old jetty. Park on Dock Road — the shop is the blue container with the boards out front.&#39; and boards-sand.webp as a 3:4 photo (boards standing in the sand) with caption &#39;The fleet, ready for the morning session.&#39;
+   Layout: Map strip 320px tall, full-bleed width (SVG scales, viewBox 0 0 1440 320); text and photo in a 2-column row beneath (photo columns 1–4 at 3:4, text columns 6–12 self-center).
+   Motion: The pin pops in (scale 0→1, 300ms spring) when the section enters; the map and photo are otherwise static; photo fades up.
+9. **Footer** — Dune band with a driftwood top hairline. Left: the [BRAND] wordmark and one line Archivo fog &#39;See you at dawn.&#39; Right: anchor links &#39;Lessons · Camps · Coaches · Book&#39; in ink; contact &#39;hello@driftline.surf · (555) 014-8890&#39;. Optional [CREDIT] link in fog. No dates, no social row.
+   Layout: py-12, max-w-6xl, flex row wrapping to column on mobile.
+   Motion: None.
+
+## Assets
+- image: Download https://media.vibefather.ai/assets/57a81e6a-056a-40ad-9286-45f1c8694f6a/hero-wave.webp to public/images/hero-wave.webp. Alt: &#39;An empty wave peeling down a sandy point at soft morning light.&#39; Used full-bleed as the hero anchor (16:9). Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template.
+- image: Download https://media.vibefather.ai/assets/57a81e6a-056a-40ad-9286-45f1c8694f6a/surfer-small.webp to public/images/surfer-small.webp. Alt: &#39;A lone surfer, tiny in the frame, paddling out over glassy water at dawn.&#39; Used as the camps mood photo (3:4 crop). Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template.
+- image: Download https://media.vibefather.ai/assets/57a81e6a-056a-40ad-9286-45f1c8694f6a/coach-lineup.webp to public/images/coach-lineup.webp. Alt: &#39;A coach in a wetsuit seen from behind, standing in waist-deep water and watching the line-up.&#39; Coach card 1 (3:4). Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template.
+- image: Download https://media.vibefather.ai/assets/57a81e6a-056a-40ad-9286-45f1c8694f6a/coach-push.webp to public/images/coach-push.webp. Alt: &#39;From behind, a coach steadying a beginner&#39;s board into the white water.&#39; Coach card 2 (3:4). Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template.
+- image: Download https://media.vibefather.ai/assets/57a81e6a-056a-40ad-9286-45f1c8694f6a/coach-walk.webp to public/images/coach-walk.webp. Alt: &#39;A coach walking away down the beach with a surfboard under one arm, seen from behind.&#39; Coach card 3 (3:4). Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template.
+- image: Download https://media.vibefather.ai/assets/57a81e6a-056a-40ad-9286-45f1c8694f6a/boards-sand.webp to public/images/boards-sand.webp. Alt: &#39;Plain soft-top surfboards standing upright in the sand.&#39; Used in the &#39;Find us&#39; strip (3:4). Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template.
+- icon: lucide-react (ISC) via npm — arrow-right in links and CTAs, map-pin, clock, phone and mail in the contact block, plus and minus in the party-size stepper, menu and x for the mobile header. No other iconography: no emoji, no wave logos, no brand marks.
+- font: @fontsource/bricolage-grotesque (OFL, weights 600, 700, 800), @fontsource/archivo (OFL, weights 400, 500, 600) and @fontsource/space-mono (OFL, weights 400, 700), imported in src/main.tsx; never loaded from fonts.googleapis.com or any CDN. List all three families and the six photographs in ASSETS.md at the project root: path, source, generator or author, license.
+
+## Don&#39;ts
+- No backend, no network calls, no analytics, no weather API: the forecast strip is invented sample data from src/content.ts with its visible SAMPLE FORECAST label, and the booking form saves to localStorage only with an inline note saying so — no form ever submits.
+- No CDN anything: fonts ship through Fontsource packages, icons from lucide-react, photographs from public/images; never hotlink, never use Unsplash/Pexels/Pixabay or placeholder-image services.
+- Production build: single command, minified, no source maps, no src/ in the output, relative paths (Vite base &#39;./&#39;); keep dist/ under 20 MB by compressing each photograph to ≤ 350 KB WebP.
+- Single page with anchor navigation only; must render cleanly at 1440×900 and 390×844 with zero console errors, and respect prefers-reduced-motion (parallax, zoom and forecast loops off; fades only).
+- No real surf schools, surf brands, board logos or recognizable breaks: the school, coaches, spot and streets are invented, and [BRAND] is used everywhere a name appears.
+- Photographs carry no readable text or logos, and any person is small in frame, from behind, or otherwise not identifiable — never a portrait-style face shot; if a generated image ever shows a face or writing, replace it.
+- No dates from the real clock: the forecast is a static Mon–Fri sample, session times are weekday patterns, and no publish dates or years appear anywhere.
+- Keep the sun-bleached direction locked: sand and dune grounds, faded ocean blue, deep tide and one warm sunbleach highlight, soft ink text, and the warm grain overlay over the entire page including photos; no saturated cyan, no neon, no dark mode, no glassmorphism.
+- All copy, labels, sample data and alt text in US English, living in src/content.ts; when [BRAND], [BEACH], [PRICE_LESSON] or [CLASS_SIZE] change, rewrite coach names, spot details and sport-specific lines to fit the new school instead of leaving surf copy under another sport&#39;s brand.
+- List every third-party file (three Fontsource families, lucide icons, six photographs) in ASSETS.md at the project root: path, source, license.
+
+---
+— Prompt by VibeFather · https://vibefather.ai/t/surf-school-website · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V Vortex — The next wave | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>V Vortex — The next wave</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>Build a single-page creative studio portfolio landing page for &quot;V Vortex&quot; -- the studio of Sarah Vortex, a former Apple designer. Use React + TypeScript + Vite + Tailwind CSS. Use lucide-react for icons. No other UI libraries.
+
+FONTS:
+
+Body: &quot;PP Neue Montreal&quot; loaded via @font-face from these URLs:
+Book (400): https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9bb43e36419997ecfe_PPNeueMontreal-Book.otf
+Medium (500): https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9b39c5673e51a86f5a_PPNeueMontreal-Medium.otf
+Display/Serif accent: &quot;PP Mondwest&quot; loaded from a local /PPMondwest-Regular.woff2 file. Applied inline via style={{ fontFamily: &quot;&#39;PP Mondwest&#39;, serif&quot; }} on accent words like &quot;next wave&quot;, &quot;bold way&quot;, &quot;builders&quot;, etc.
+Set body font-family to: &#39;PP Neue Montreal&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, sans-serif
+
+COLOR PALETTE:
+
+Primary dark: #051A24
+Dark: #0D212C
+Muted dark: #273C46
+Light text: #F6FCFF
+Light muted: #E0EBF0
+Background: white
+No purple, indigo, or violet hues anywhere.
+
+GLOBAL ANIMATIONS (in index.css):
+
+marquee keyframe: translateX(0) to translateX(-50%), 30s linear infinite on desktop, 10s on mobile (max-width: 767px).
+fadeInUp keyframe: from opacity: 0; translateY(30px) to opacity: 1; translateY(0), 0.8s ease-out forwards. Class: .animate-fade-in-up with initial opacity: 0.
+
+CUSTOM HOOK: useInViewAnimation
+
+IntersectionObserver-based hook. Returns { ref, isInView }. isInView flips to true once when the element enters viewport (threshold 0.1). Never resets. Used on every section for staggered animate-fade-in-up entrance animations with incremental animationDelay (0.1s, 0.2s, 0.3s, etc.).
+
+REUSABLE BUTTON COMPONENT:
+
+Three variants -- primary, secondary, tertiary. All use: px-7 py-3 rounded-full font-medium text-sm transition-colors whitespace-nowrap.
+
+primary: bg-[#051A24] text-white hover:bg-[#0D212C] with multi-layer shadow
+secondary: bg-white text-[#051A24] with shadow
+tertiary: Same as secondary but adds inset shadow
+Renders as &lt;a&gt; if href is provided, otherwise &lt;button&gt;.
+
+PAGE SECTIONS (top to bottom):
+
+1. HERO SECTION (max-width 440px, centered, px-6, pt-12 md:pt-16)
+Logo: &quot;V Vortex&quot; in PP Mondwest, text-[32px] md:text-[40px] lg:text-[44px], font-semibold, color #051A24
+Tagline: &quot;The creative studio of Sarah Vortex&quot; -- font-mono, text-xs md:text-sm, color #051A24
+Heading: &quot;Build the next wave, the bold way.&quot; with &quot;next wave&quot; and &quot;bold way.&quot; in PP Mondwest serif.
+Description: Three paragraphs about Apple background, studio philosophy, and &quot;$25,000/month&quot; pricing.
+Two buttons: &quot;Start a chat&quot; (primary) and &quot;View projects&quot; (secondary).
+
+2. INFINITE IMAGE MARQUEE (full width, mt-16 md:mt-20, mb-16)
+Uses 8 GIF URLs from motionsites.ai, duplicated for seamless looping.
+Each image: h-[280px] md:h-[500px] object-cover mx-3 rounded-2xl shadow-lg
+
+3. TESTIMONIAL QUOTE SECTION (centered, max-w-2xl)
+Large quote with &quot;Apple&quot; in PP Mondwest serif.
+Author: &quot;Sarah Vortex&quot; in italic.
+Three brand names and a parallax-scrolling image.
+
+4. PRICING SECTION (max-w-7xl, cards right-aligned)
+Two cards: Monthly Partnership (dark) and Custom Project (white), both $25,000.
+
+5. TESTIMONIAL CAROUSEL (max-w-7xl, auto-scrolling every 3s)
+5 testimonial cards with avatars from Pexels.
+Navigation arrows below carousel.
+
+6. PROJECTS SECTION (max-w-[1200px])
+3 project cards with GIF previews from motionsites.ai.
+
+7. PARTNER CTA SECTION with mouse trail effect spawning preview images.
+
+8. FOOTER with links and copyright bar.
+
+9. FIXED BOTTOM NAV floating pill with &quot;V&quot; logo and &quot;Start a chat&quot; button.
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>University Admissions Website | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>University Admissions Website</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># University Admissions Website
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+Build a confident one-page admissions site for the invented [BRAND] in [LOCATION], aimed at [AUDIENCE]. The university&#39;s identity is a strong crest-free wordmark set in an editorial serif — no seals, crests, shields, mascots, or logo-like marks anywhere. The page anchors on a golden-hour campus quad photograph, then delivers a program finder with level, area, and format filters over eleven invented programs, a campus-life photo strip, an apply-review-decide timeline with round deadline labels, a two-slider cost-and-aid estimator with clearly invented sample figures, and a visit-day sign-up saved locally.
+
+- Audience: [AUDIENCE] — prospective students and the people who help them decide — plus the admissions and marketing teams adapting this structure for a college, conservatory, or training institute.
+- Goal: Take a visitor from the quad photograph to a shortlisted program and a held visit-day slot: filter programs to their interests in one interaction, make cost legible with a transparent sample estimator, and leave a visit request saved in the browser with no dead ends.
+- Tone: Warm, assured, and specific — the voice of a place that knows its worth without boasting. Editorial headlines, plain supporting sentences, believable invented numbers. Never pompous, never a sales pitch, never a real institution.
+
+## Stack
+- Framework: Vite 6 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: react (MIT), react-dom (MIT), vite (MIT), typescript (Apache-2.0), tailwindcss (MIT), motion (MIT), lucide-react (ISC), @fontsource/fraunces (OFL-1.1), @fontsource/source-sans-3 (OFL-1.1)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Create a Vite 6 + React 18 + TypeScript project with base &#39;./&#39;, build.outDir &#39;dist&#39;, and build.sourcemap: false. No router, no backend, no server code.
+  - Install Tailwind CSS 3.4 with PostCSS and Autrefixer. Extend the theme with the exact palette below and fontFamily.display &#39;Fraunces&#39; and fontFamily.body &#39;Source Sans 3&#39;.
+  - Self-host Fraunces weights 600 and 700 and Source Sans 3 weights 400, 600, and 700 through @fontsource/fraunces and @fontsource/source-sans-3, imported in src/main.tsx. Never load fonts from a CDN.
+  - Use Motion from &#39;motion/react&#39; (motion, AnimatePresence, useReducedMotion) for filter transitions, reveals, and the estimator tween; gate every animation on useReducedMotion().
+  - Keep all copy and data in src/content.ts: brand strings, the wordmark split, hero copy, the eleven program records (level, area, format, one-liner), filter vocabularies, timeline copy, estimator constants and formula, visit-day chips, address, and footer note. When variable values change, rewrite the dependent copy there and derive the wordmark, storage keys, and slugs from [BRAND] so no default-brand remnants remain.
+  - Build the crest-free wordmark in code: [BRAND] split so the final word sits on a second line in letterspaced caps (default: &#39;STONEWATER&#39; large above &#39;UNIVERSITY&#39; at 0.35em tracking, brass color); never add a crest, seal, shield, or emblem.
+  - Persist the shortlist and the visit-day request to localStorage with keys namespaced as [BRAND_SLUG] + &#39;-shortlist&#39; and [BRAND_SLUG] + &#39;-visit-request&#39;; validate restored JSON and recover silently from malformed data.
+  - Use only these lucide-react icons: GraduationCap, Bookmark, RotateCcw, MapPin, ArrowRight, ChevronDown, Users, Clock, CalendarCheck, Check.
+  - Download the six generated photos to the exact public paths listed in Assets before building. Create ASSETS.md at the project root listing every file&#39;s path, source URL, author or generator, and license.
+  - A plain &lt;title&gt; of [BRAND] and a favicon (a navy square with the first letter of [BRAND] in Fraunces) are enough; no meta descriptions, Open Graph tags, JSON-LD, or sitemaps.
+
+## Variables
+- [BRAND] — University name (default: &quot;Stonewater University&quot;). Invented institution name; the crest-free wordmark and storage keys derive from it.
+- [LOCATION] — Location (default: &quot;Millhaven, Vermont&quot;). Town and state the campus sits in; used in copy, address, and alt text.
+- [AUDIENCE] — Audience (default: &quot;first-year, transfer, and graduate applicants&quot;). Who the admissions page speaks to.
+- [SIGNATURE_STRENGTH] — Signature strength (default: &quot;freshwater science and sustainability studies&quot;). What the university is known for; shapes hero copy, program lines, and campus captions.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/university-admissions-website in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+## Design
+### Colors
+- Collegiate blue `#1E3A5C` — Primary: buttons, hero scrim, footer band
+- Ink navy `#14273E` — Headings and body text
+- Warm stone `#F5F0E5` — Page ground and section bands
+- Deep stone `#E7DECC` — Rails, chips, and hairline borders
+- Parchment `#FDFBF5` — Cards and panels on stone
+- Brass `#B08A4F` — Accent: rules, active filters, timeline nodes, slider thumbs
+- Slate blue `#4A5871` — Secondary text and meta rows
+
+### Typography
+- Display: headlines, wordmark, program names, net-cost figure: Fraunces (OFL), weights 600/700
+- Body: paragraphs, filters, meta, forms: Source Sans 3 (OFL), weights 400/600/700
+
+### Layout &amp; motion
+- Spacing: 8px base grid. Content shell max-width 1200px with 32px desktop and 20px mobile side padding. Header 84px. Desktop sections 104px vertical padding, mobile 64px. Program grid gap 20px. Prose max 64 characters per line.
+- Radius: Editorial and nearly square: 2px on cards, inputs, and photos; 999px full pills only for filter chips and level tags. Photos sit on a 1px deep-stone border with an 8px brass top rule on hover or featured cards.
+- Motion: Hero: the quad photograph settles from scale 1.06 to 1 over 900ms under a navy scrim that fades from 55% to its resting gradient; headline lines rise 18px with a 90ms stagger.
+- Motion: Program finder: filtered cards exit and enter with 200ms fade-and-slide via AnimatePresence; the results count crossfades 160ms; the Bookmark toggle pops to 1.12 and fills brass over 180ms.
+- Motion: Estimator: the net-cost number tweens over 320ms while the stacked cost bar re-partitions with 320ms width transitions; slider thumbs carry a 2px brass focus ring.
+- Motion: Sections reveal once on scroll: 16px rise with a 480ms ease-out fade, sibling cards staggered 60ms.
+- Motion: With prefers-reduced-motion: reduce, every transition above becomes a 100ms opacity change. No parallax, no scroll-jacking, no custom cursor, no autoplay media.
+- Imagery: One photographic set, one golden-hour shoot: campus stone architecture, a riverwalk, studios, and green quads in a single warm grade — honeyed highlights, long shadows, soft haze, deep blue shadows, 35mm lens. Students appear only distant and from behind; no identifiable faces, no readable signage, no real landmarks. The wordmark, filter UI, timeline, and estimator are code-drawn; no crest, seal, or emblem is ever drawn.
+
+## Pages &amp; Sections
+### [BRAND] — Admissions (`index.html`)
+1. **Header and hero** — Header (84px, parchment at 92% with backdrop blur, 1px deep-stone bottom rule): the crest-free wordmark — [BRAND] set in Fraunces 700 caps with the final word on a second line in 0.35em brass letterspacing (default &#39;STONEWATER&#39; over &#39;UNIVERSITY&#39;); nav anchors Programs, Campus life, Admissions, Cost &amp; aid; right-aligned collegiate-blue pill &#39;Sign up for a visit&#39;. Hero: full-bleed 16:9 golden-hour quad photograph under a navy scrim deepening to 65% at the left; eyebrow &#39;ADMISSIONS · [LOCATION]&#39;; H1 &#39;Study where the river bends.&#39;; paragraph &#39;[BRAND] is a university of 11,400 students built on small seminars, [SIGNATURE_STRENGTH], and quads that actually get used. Filter our programs, sketch a sample net cost, and come walk the riverwalk yourself.&#39;; buttons &#39;Explore programs&#39; (brass fill, ink-navy text) and &#39;Sign up for a visit day&#39; (white outline, white text). Stat strip under the buttons: &#39;11,400 students · 140+ programs · 15 : 1 student–faculty ratio · 86% receive aid&#39;.
+   Layout: Full-height hero (minimum 640px): the photo is absolutely positioned with object-cover; content sits in the shell, bottom-left aligned, max-width 640px. H1 in Fraunces at clamp(44px, 5.2vw, 72px), line-height 1.04, white. The stat strip is a glass band (white at 12%) with brass hairline dividers between four stats. Mobile: the photo becomes a fixed 16:9 block with a heavier scrim, the H1 drops to clamp(34px, 9vw, 44px), and stats wrap into a 2-by-2 grid; all tap targets at least 44px.
+   Motion: Photo settles from 1.06 over 900ms; the eyebrow, H1, paragraph, buttons, and stats rise 18px with a 90ms stagger; the scrim fades in first over 400ms.
+2. **Program finder** — Warm-stone section. Eyebrow &#39;FIND YOUR FIT&#39;; title &#39;Programs, filtered your way.&#39;; intro line &#39;Eleven of our most-asked-about programs below — the full catalog lists 140+. Shortlist the ones you like.&#39; Filters, each single-select: Level [All, Undergraduate, Graduate]; Area [All, Arts &amp; Humanities, Business, Computing, Science &amp; Engineering, Health &amp; Education]; Format [All, On campus, Hybrid, Online]. A &#39;Reset filters&#39; text button with a RotateCcw icon appears whenever any filter is active. Results header &#39;Showing 11 of 11 programs&#39; updates live. The eleven program records (level · area · format · one-liner): &#39;B.A. Environmental Humanities&#39; (Undergraduate · Arts &amp; Humanities · On campus) &#39;Literature, ethics, and the living world, taught beside the river.&#39;; &#39;B.S. Computer Science&#39; (Undergraduate · Computing · On campus) &#39;Systems and software craft, capped by a build for a regional partner.&#39;; &#39;B.B.A. Sustainable Business&#39; (Undergraduate · Business · Hybrid) &#39;Markets and supply chains with the long view built in.&#39;; &#39;B.S. Freshwater Science&#39; (Undergraduate · Science &amp; Engineering · On campus) &#39;Rivers, lakes, and fieldwork from week one — our signature program.&#39;; &#39;B.S. Nursing&#39; (Undergraduate · Health &amp; Education · On campus) &#39;Simulation labs first, community clinics from the start.&#39;; &#39;B.A. Digital Media Design&#39; (Undergraduate · Arts &amp; Humanities · Hybrid) &#39;Interfaces, motion, and storytelling in studio cohorts.&#39;; &#39;M.S. Data Engineering&#39; (Graduate · Computing · Online) &#39;Pipelines and platforms on a part-time calendar.&#39;; &#39;M.F.A. Creative Writing&#39; (Graduate · Arts &amp; Humanities · Hybrid) &#39;Short campus residencies between online workshop terms.&#39;; &#39;M.B.A. for Working Professionals&#39; (Graduate · Business · Hybrid) &#39;Evening seminars that respect your day job.&#39;; &#39;M.S. Environmental Policy&#39; (Graduate · Science &amp; Engineering · Online) &#39;Policy craft for water, land, and climate work.&#39;; &#39;M.Ed. Learning Design&#39; (Graduate · Health &amp; Education · Online) &#39;Curriculum and technology for working educators.&#39; Each card: level pill, program name, one-liner, meta row &#39;area · format&#39;, and a Bookmark toggle &#39;Shortlist&#39;. Empty state: &#39;No programs match those filters — try clearing one.&#39; with the Reset button. The shortlist persists in localStorage.
+   Layout: Desktop: a 280px sticky filter rail on the left with three labeled pill groups; results on the right as a 2-column grid of parchment cards (2px radius, 1px deep-stone border) with uniform heights; the count line sits above the grid in slate blue with a live &#39;Shortlist (N)&#39; bookmark count beside it. Mobile: the rail becomes three horizontally scrollable chip rows above the grid. Cards get an 8px brass top rule on hover; the Bookmark icon fills brass when active with aria-pressed. The empty state replaces the grid entirely and never dead-ends.
+   Motion: Filter changes animate cards with a 200ms fade-and-slide via AnimatePresence; the count crossfades 160ms; the bookmark pop is 180ms; the whole grid reveals once on scroll with a 60ms stagger.
+3. **Campus life strip** — Parchment section. Eyebrow &#39;CAMPUS LIFE&#39;; title &#39;Stone halls, green quads, a working river.&#39; Four photos with caption cards: &#39;The main quad at golden hour — where seminars spill outside.&#39;; &#39;The riverwalk between the library and the boathouse.&#39;; &#39;Fabrication studios, open late for cohort projects.&#39;; &#39;Pick-up games on the lower green, most Thursdays.&#39; Supporting line under the strip: &#39;Eleven hundred acres of it, ten minutes from downtown [LOCATION] by the foot ferry.&#39;
+   Layout: Four columns of 4:3 photos with square corners and 1px deep-stone borders; each caption sits in a small parchment card overlapping its photo&#39;s bottom edge by 12px (translateY). Tablet 2-by-2; mobile one column with captions still overlapping. Photos use object-cover at a uniform 280px height on desktop.
+   Motion: One-time reveal: the four frames rise 16px staggered 70ms; no hover zoom on this strip.
+4. **Admissions timeline** — Warm-stone band. Eyebrow &#39;HOW TO APPLY&#39;; title &#39;Three steps, two rounds, zero application-fee games.&#39; Vertical timeline: &#39;01 Apply — One essay, one recommendation, your transcripts. Choose the Early round (decisions sooner, no binding promise) or the Regular round.&#39;; &#39;02 Review — Admissions readers reply in four to six weeks. Every application is read twice, by humans.&#39;; &#39;03 Decide — Celebrate, compare, and claim your spot by the national reply window in spring.&#39; Side column: the lecture-hall photograph (4:3) above a &#39;Which round fits you?&#39; card: &#39;Early — decisions arrive first, typically within four weeks. Best when [BRAND] is your clear first choice.&#39; and &#39;Regular — one cycle, six weeks at most. Best when you want to compare offers.&#39; Round labels only; no calendar dates anywhere.
+   Layout: Two columns: the timeline occupies 60% as three brass nodes on a 2px deep-stone vertical line, each step a 64px numeral in Fraunces, a title, and two lines of copy; the right 40% holds the photo and the round-compare card (parchment, 2px radius). Mobile: the timeline stacks with the line along the left edge, then the photo, then the compare card.
+   Motion: Nodes draw in with a 300ms brass fill as the section reveals, staggered 120ms; the rest is a one-time 16px rise.
+5. **Cost and aid estimator** — Deep-stone band. Eyebrow &#39;COST &amp; AID&#39;; title &#39;A sample net price, in two sliders.&#39; Slider 1 &#39;Family contribution per year&#39;: $0–$60,000, step $2,500, default $15,000. Slider 2 &#39;Living arrangement&#39;, three stops: &#39;On campus&#39;, &#39;Off campus in [LOCATION]&#39;, &#39;With family&#39;. The math, fixed for the sample undergraduate year: tuition &amp; fees $34,800; housing &amp; meals — on campus $12,400, off campus $10,900, with family $4,200; books &amp; supplies $1,100; [BRAND] Grant = max(0, min(28000, round((50000 − contribution) × 0.6 / 100) × 100)). Output card: line items for tuition, housing, and books; a stacked horizontal bar (collegiate blue tuition, slate-blue housing, brass books) with the grant shown as a hatched overlay spanning its share of the total; the big figure &#39;Sample net cost: $27,300 / year&#39; (default values); and the note &#39;Invented sample figures for this demo — not a financial aid offer or a promise of aid.&#39; A ghost button &#39;Ask about aid on a visit&#39; anchors to the visit section.
+   Layout: Two columns: sliders left (each with its label, a live value in Fraunces 600, a 44px track, and a brass thumb), output right as a parchment card with the line items, the 18px stacked bar at full card width, and the net figure at Fraunces 600 40px in ink navy. Both controls are native range inputs restyled and fully keyboard-operable, with aria-valuetext like &#39;$15,000 per year&#39; and &#39;Living on campus&#39;. All currency formatted with thousands separators. Mobile: sliders stack above the output card.
+   Motion: The net figure tweens 320ms between values; the stacked bar segments transition width over 320ms; the hatched grant overlay fades in 200ms after the bar settles.
+6. **Visit-day sign-up** — Collegiate-blue band with parchment text. Eyebrow &#39;VISIT&#39;; title &#39;Come see the golden hour yourself.&#39;; copy &#39;Pick a weekday and a morning or afternoon slot. Tours leave from Founders Gate, deep-dives start in the program halls, and aid walkthroughs happen in the welcome center — every visit ends on the quad.&#39; Day chips Monday–Saturday; slot chips 9:30, 11:00, 14:00; a three-option segmented control for visit type: &#39;Campus tour&#39;, &#39;Program deep-dive&#39;, &#39;Aid &amp; cost walkthrough&#39;; name and email inputs (local only); submit pill &#39;Save my visit-day request&#39;. Confirmation panel: &#39;Request saved — {day} at {time} · {type}. This demo stores your request in this browser; a live site would send it to the visit office.&#39; with a &#39;Change my request&#39; link that restores the form filled in. Under the form: &#39;Prefer a virtual session? Choose any weekday slot and say so in the confirmation step.&#39;
+   Layout: A parchment card 760px wide (2px radius) centered on the blue band. Chips are 44px pills; selected day chips fill collegiate blue with parchment text, selected slot chips fill brass with ink-navy text; the segmented control slides a brass thumb. Validate locally: name required, email must match a simple pattern; errors are inline red text. Persist the request to localStorage keyed from [BRAND_SLUG] and restore it on reload. The confirmation is aria-live=&#39;polite&#39;. Mobile: the card keeps 20px padding and chips wrap.
+   Motion: Chips pop to 1.06 on selection (180ms); the segmented thumb slides 200ms; the confirmation crossfades in 240ms. Reduced motion makes each change instant.
+7. **Footer** — Ink-navy footer. Left: the wordmark repeated small; address line &#39;12 Riverwalk Terrace, [LOCATION]&#39;. Middle: anchor nav Programs, Campus life, Admissions, Cost &amp; aid, Sign up for a visit. Right: the note &#39;This is a fictional university created for a website template — programs, rates, and figures are invented samples.&#39; plus the optional [CREDIT] link. A 2px brass rule sits above the footer content.
+   Layout: Three-part flex row on desktop (wordmark block, nav, note), stacked on mobile with 24px gaps. Parchment text on ink navy; the note in slate blue at 13px. No social icons, no newsletter form, no social-proof numbers.
+   Motion: Static; no footer animation.
+
+## Assets
+- image: Hero quad photograph. Download https://media.vibefather.ai/assets/73548a67-9db2-4f00-b518-6ccf6caddb7e/quad-golden-hour.webp to public/images/quad-golden-hour.webp. Alt: &#39;A campus quad with stone halls in golden-hour light.&#39; Used as the full-bleed hero anchor under the navy scrim. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Library arcade. Download https://media.vibefather.ai/assets/73548a67-9db2-4f00-b518-6ccf6caddb7e/library-arches.webp to public/images/library-arches.webp. Alt: &#39;A stone library arcade in warm evening light.&#39; Used in the campus-life strip. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Riverwalk. Download https://media.vibefather.ai/assets/73548a67-9db2-4f00-b518-6ccf6caddb7e/riverwalk.webp to public/images/riverwalk.webp. Alt: &#39;A riverside path on campus with low sun on the water.&#39; Used in the campus-life strip. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Fabrication studio. Download https://media.vibefather.ai/assets/73548a67-9db2-4f00-b518-6ccf6caddb7e/studio-lab.webp to public/images/studio-lab.webp. Alt: &#39;A bright fabrication studio with workbenches in late-afternoon light.&#39; Used in the campus-life strip. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Lecture hall. Download https://media.vibefather.ai/assets/73548a67-9db2-4f00-b518-6ccf6caddb7e/lecture-hall.webp to public/images/lecture-hall.webp. Alt: &#39;A warm wooden lecture hall with tall windows and empty seats.&#39; Used beside the admissions timeline. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Lower green. Download https://media.vibefather.ai/assets/73548a67-9db2-4f00-b518-6ccf6caddb7e/lower-green.webp to public/images/lower-green.webp. Alt: &#39;Distant students playing on a green lawn at golden hour, seen from behind.&#39; Used in the campus-life strip. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- icon: Install lucide-react and use only GraduationCap, Bookmark, RotateCcw, MapPin, ArrowRight, ChevronDown, Users, Clock, CalendarCheck, and Check. ISC license. Draw no crests, seals, mascots, or brand logos; the identity is the typographic wordmark alone. Record the package and license in ASSETS.md.
+- font: Self-host Fraunces weights 600 and 700 through @fontsource/fraunces (OFL-1.1). Record the package and license in ASSETS.md; do not use a font CDN.
+- font: Self-host Source Sans 3 weights 400, 600, and 700 through @fontsource/source-sans-3 (OFL-1.1). Record the package and license in ASSETS.md; do not use a font CDN.
+
+## Don&#39;ts
+- No real universities, colleges, mascots, seals, crests, coats of arms, shields, monograms, or logo-like marks anywhere. The identity is the typographic wordmark derived from [BRAND] only.
+- Photos must show architecture, landscapes, and student life from behind or at a distance — no identifiable faces, no readable signage, no real campuses or landmarks presented as this university.
+- Cost figures are invented samples: implement the estimator math exactly as specified, keep every output labeled &#39;sample&#39;, and keep the &#39;not a financial aid offer&#39; note visible next to the net figure.
+- Deadlines use round labels (Early / Regular) and relative copy only — never real calendar dates, countdowns, or anything computed from the visitor&#39;s clock.
+- All programs, stats, buildings, staff, and aid numbers are invented; never reference accreditation bodies, rankings, athletic conferences, or real institutions.
+- Forms are local-only: no submissions, APIs, email, or calendar services anywhere; persist the shortlist and visit request to localStorage only and validate restored data.
+- No backend, server code, databases, auth, or analytics. Static output in dist/ from the single build command.
+- Self-host fonts through the listed Fontsource packages only; never load Google Fonts, Adobe Fonts, or any CDN stylesheet or script.
+- No source maps in production, no src/ copied into dist/, keep dist/ under 20 MB, and keep Vite&#39;s base relative.
+- No Unsplash, Pexels, Pixabay, Google Images, placeholder-image services, or hotlinked files; use only the six generated photos and original code-drawn UI.
+- No SEO work: no meta descriptions, Open Graph tags, JSON-LD, sitemaps, or keyword-stuffed headings. A plain title with [BRAND] and a favicon are enough.
+- A filtered program view must never dead-end: always show the empty state with a working Reset, and every internal link is a file name or in-page anchor, never a bare directory.
+- Respect prefers-reduced-motion everywhere; no scroll-jacking, parallax, custom cursor, or autoplay media.
+- Keep all copy in US English and build brand-derived strings (wordmark, storage keys, slugs, alt text) from [BRAND] and [BRAND_SLUG] so alternate variable values never leave default-brand remnants.
+- The site must render at 1440×900 and 390×844 with zero console errors.
+
+---
+— Prompt by VibeFather · https://vibefather.ai/t/university-admissions-website · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

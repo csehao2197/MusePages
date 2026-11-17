@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martial Arts Dojo Website | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Martial Arts Dojo Website</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Martial Arts Dojo Website
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+Build a one-page site for [BRAND], the martial arts school led by head instructor [FOUNDER] in [CITY], [EXPERIENCE] of teaching behind it. The page is disciplined — black, crimson, rice-paper white, brush strokes drawn in code — with three program tracks, an animating belt progression path, a day-filterable schedule, two instructor bios, family pricing, an anti-bullying section for parents and a free trial booking. Photography is moody training-hall work with students in plain uniforms from behind. All rank timings, prices and reviews are invented sample data.
+
+- Audience: Primary: parents of kids 6–15 (the anti-bullying and confidence angle) and adults 16+ who keep meaning to start. Secondary: grappling and fitness schools re-pointing programs and ranks.
+- Goal: Move a visitor from &#39;maybe for my kid&#39; to a booked free trial: show the path (belts), the schedule (fits our week), the people (instructors), the price (family math), then make the trial form the shortest step on the page.
+- Tone: Calm, respectful dojo English — short sentences, earned confidence, zero machismo. The school sounds like a place that teaches restraint first.
+
+## Stack
+- Framework: Vite 6 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: react (MIT), react-dom (MIT), vite (MIT), typescript (Apache-2.0), tailwindcss (MIT), motion (MIT), lucide-react (ISC), @fontsource/big-shoulders-display (OFL-1.1), @fontsource/figtree (OFL-1.1)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Create a Vite 6 + React 18 + TypeScript project with base &#39;./&#39;, build.outDir &#39;dist&#39;, build.sourcemap: false. No router, no backend, no server code.
+  - Install Tailwind CSS 3.4 with PostCSS and Autoprefixer. Extend the theme with the exact palette below, fontFamily.display &#39;Big Shoulders Display&#39; and fontFamily.body &#39;Figtree&#39;.
+  - Self-host Big Shoulders Display weights 600 and 700 and Figtree weights 400, 500, 600, 700 through @fontsource/big-shoulders-display and @fontsource/figtree, imported in src/main.tsx. Never load fonts from a CDN.
+  - Use Motion from &#39;motion/react&#39; (motion, useScroll, useTransform, useInView, useReducedMotion) for the belt-path scroll fill and reveals; gate every animation on useReducedMotion().
+  - Keep all copy and data in src/content.ts: brand strings, hero copy, programs, the six ranks with typical months and requirements, the weekly schedule (day, time, program, level), instructors, pricing, anti-bullying points, reviews, trial form options. When variable values change, rewrite the dependent copy there and derive storage keys and the tel: link from [BRAND] and [PHONE] so no default-brand remnants remain.
+  - The belt path, exactly six ranks on an SVG path that climbs left-to-right across the section (each node a wrapped-belt glyph drawn in code in its color): White — 0 months — &#39;shows up, bows in&#39;; Yellow — 3–5 months — &#39;stances hold, first form learned&#39;; Green — 8–12 months — &#39;controlled partner drills&#39;; Blue — 14–20 months — &#39;sparring with control&#39;; Brown — 24–30 months — &#39;assists in kids&#39; classes&#39;; Black — 36–48 months — &#39;teaches a class, lives the courtesy&#39;. The path stroke fills with scroll progress via useScroll + useTransform (a crimson stroke drawing over a hairline track); each node&#39;s card fades in as the stroke reaches it; under prefers-reduced-motion the full path renders instantly with all cards visible. A footnote reads &#39;Typical times, not promises — the path adjusts to the student.&#39;
+  - The schedule is a data-driven table: rows = time slots, columns = days Mon–Sat; filters = day chips (All + each day) and program chips (All / Kids / Teens / Adults / Family); matching cells highlight crimson-tint while others dim to 40% (never hide, so the week stays legible); each cell shows time, program, level (&#39;Beginner friendly&#39; / &#39;All levels&#39; / &#39;Advanced&#39;).
+  - Draw brush-stroke accents as inline SVG in code: one horizontal stroke under each section title (single crimson path with slight taper and rough edge via 2–3 overlapping paths), and a large translucent stroke behind the hero title. No calligraphy fonts, no third-party art.
+  - Use only these lucide-react icons: Phone, Users, CalendarCheck, Clock, Shield, Heart, Star, MapPin, ChevronRight, ArrowRight, Menu, X, CheckCircle2, GraduationCap, Hand, Eye, Footprints, Medal.
+  - Persist the schedule filter choice and the trial booking to localStorage, namespaced with [BRAND_SLUG]; validate restored JSON and recover silently from malformed data.
+  - Download the six generated photos to the exact public paths listed in Assets before building. Create ASSETS.md at the project root listing every file&#39;s path, source URL, author or generator, and license.
+  - A plain &lt;title&gt; of [BRAND] and a favicon (the ink square with a crimson belt knot) are enough; no meta descriptions, Open Graph tags, JSON-LD, or sitemaps.
+
+## Variables
+- [BRAND] — School name (default: &quot;Blackpine Martial Academy&quot;). Invented school name; a belt-knot logomark is derived from it in code.
+- [CITY] — City (default: &quot;Eastgate&quot;). Where the dojo is; appears in hero, schedule and footer.
+- [FOUNDER] — Head instructor (default: &quot;Marcus Ito&quot;). Invented head instructor, named in hero and the first bio card.
+- [PHONE] — Phone (default: &quot;(555) 913-7742&quot;). School line; links as tel: with digits only.
+- [EXPERIENCE] — Years teaching (default: &quot;18 years&quot;). Plain phrase like &#39;18 years&#39;; used in hero and instructor copy.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/martial-arts-dojo-website in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+## Design
+### Colors
+- Ink `#14151A` — Hero ground, dark bands, headings on light
+- Ink deep `#0D0E12` — Footer ground and darkest panels
+- Crimson `#C8102E` — The single accent: CTAs, belt path stroke, schedule highlights
+- Crimson tint `#F9E4E7` — Highlight chips and note panels on light
+- Rice paper `#F5F1E8` — Page ground
+- White `#FFFFFF` — Cards on paper
+- Steel `#5D5F66` — Secondary text on light; #9BA0AB on dark
+- Hairline `#E4DFD4` — Hairline rules and card borders
+- Belt white `#FFFFFF` — Belt glyph fills where needed (outlined on paper)
+
+### Typography
+- Display: headlines, rank names, prices: Big Shoulders Display (OFL), weights 600/700
+- Body: paragraphs, schedule cells, forms: Figtree (OFL), weights 400/500/600/700
+
+### Layout &amp; motion
+- Spacing: Sections separated by 88px desktop / 60px mobile; section headers sit over a code-drawn crimson brush stroke with a 13px letter-spaced crimson eyebrow and a Big Shoulders Display 700 title at clamp(30px, 3.4vw, 48px); cards 24px padding, 20px gaps.
+- Radius: Restrained: 4px cards and chips, 0 on buttons — the discipline is in square edges; photos 4px with a 1px ink border.
+- Motion: Fade-rise reveals (12px, 450ms, 50ms stagger) via useInView, once — quick and settled.
+- Motion: The belt path stroke fills with scroll progress (useScroll + useTransform on the section); rank cards fade in as the stroke reaches them.
+- Motion: Schedule filter changes crossfade cell opacity 150ms; the trial success check pops 1.15×.
+- Motion: All motion disables instantly under prefers-reduced-motion (the belt path renders complete); no parallax beyond the path, no scroll-jacking, no autoplay media.
+- Imagery: Moody training-hall photography from one shoot: wide shots of students in plain white uniforms seen from behind under warm spots, a kids&#39; class lined up, adults drilling, a still life of colored belts hanging on a rack, and two plain-uniform instructor portraits — no close-up faces, no crests or emblems, no readable text.
+
+## Pages &amp; Sections
+### [BRAND] — Martial arts in [CITY] (`index.html`)
+1. **Header and hero** — Header (ink at 94% with backdrop blur, 68px, sticky): belt-knot logomark (ink square with a crimson knot glyph) + [BRAND] in Big Shoulders Display 700 uppercase rice-white 17px; nav anchors Programs, The path, Schedule, Pricing, Free trial; right: phone chip Phone icon + [PHONE] (tel:) in rice-white and a crimson pill &#39;Book a free trial&#39;. At 390px: logomark + name, phone icon button, menu button on one line; anchors in an ink dropdown. Hero: full-bleed training-hall photo (wide shot, students from behind under warm spots, 82vh desktop / 560px mobile) with a bottom-up ink gradient 95%→transparent and a large translucent crimson brush stroke behind the title; content bottom-left: eyebrow crimson &#39;MARTIAL ARTS — KIDS · TEENS · ADULTS&#39;; H1 Big Shoulders Display 700 uppercase rice-white &#39;COURTESY FIRST. TECHNIQUE SECOND.&#39;; paragraph &#39;#C9CCC4&#39; &#39;Head instructor [FOUNDER] has taught [CITY] for [EXPERIENCE] — a blended striking-and-grappling foundation taught the traditional way: quiet bows, patient drills, no shortcuts.&#39;; crimson pill &#39;Two weeks, $29, uniform included&#39; (anchor to trial) and rice-outline pill &#39;See the schedule&#39; (anchor); chips in 12px rice-white on translucent ink: &#39;Free trial week for families&#39; · &#39;6 days a week&#39; · &#39;Parents watch every class&#39;.
+   Layout: Copy columns 1–7; chips wrap two rows max at 390px; scrim guarantees AA contrast.
+   Motion: Photo scales 1.04→1 over 800ms; copy rises 12px staggered 60ms.
+2. **Programs** — Rice-paper band. Eyebrow &#39;PROGRAMS&#39; (crimson); title &#39;Three tracks, one standard.&#39; Three cards (white, hairline, 4px radius): &#39;Kids · 6–9&#39; — &#39;Focus games, falling safely, and the two words parents love: yes, instructor. Stranger-awareness folded into every unit.&#39;; &#39;Teens · 10–15&#39; — &#39;Real technique with real partners: striking, clinch, ground — plus the leadership ladder of assisting lower belts.&#39;; &#39;Adults · 16+&#39; — &#39;Beginner-friendly fundamentals through advanced sparring. The 7 p.m. class is the quietest hour of your week.&#39; Each card: age chip, the class photo for kids/adults respectively, a &#39;first class is free&#39; line, and a crimson link &#39;Try this track →&#39; anchoring the trial with the program preselected.
+   Layout: Three cards in a row (1-column under 900px); photos 4:3 tops.
+   Motion: Cards rise 12px staggered 70ms.
+3. **The belt path** — Ink band, the signature section. Eyebrow &#39;THE PATH&#39; (crimson); title &#39;White to black, drawn honestly.&#39; The SVG path climbs left-to-right across the section — a hairline rice-white track with a crimson stroke filling by scroll progress — through six nodes, each a wrapped-belt glyph drawn in code in the rank color (white outlined, yellow, green, blue, brown, black) with a rank card: rank name in Big Shoulders Display 700, typical time in Figtree 600, requirement line in #9BA0AB — White &#39;0 months · shows up, bows in&#39;; Yellow &#39;3–5 months · stances hold, first form learned&#39;; Green &#39;8–12 months · controlled partner drills&#39;; Blue &#39;14–20 months · sparring with control&#39;; Brown &#39;24–30 months · assists in kids&#39; classes&#39;; Black &#39;36–48 months · teaches a class, lives the courtesy&#39;. Footnote 12px &#39;#9BA0AB&#39;: &#39;Typical times, not promises — the path adjusts to the student.&#39; The belts-rack photo sits as a quiet 4:3 panel at the band&#39;s right edge.
+   Layout: Path spans full width (min-height 420px), rank cards alternate above/below the line (all below on mobile in a vertical path); photo absolute-right on desktop, hidden-band-bottom on mobile.
+   Motion: Stroke fills with scroll; cards fade in as the stroke reaches them; reduced-motion renders the complete path instantly.
+4. **Schedule** — Rice-paper band. Eyebrow &#39;SCHEDULE&#39; (crimson); title &#39;Six days, filtered your way.&#39; Filter chips: days (All, Mon–Sat) and programs (All / Kids / Teens / Adults / Family); matching cells highlight crimson-tint with ink text, non-matching dim to 40% opacity (never hidden). Table (white panel, hairline grid; columns Mon–Sat): Mon — 4:00 Kids beginner · 5:15 Teens all levels · 7:00 Adults beginner; Tue — 4:00 Kids all · 6:30 Adults advanced sparring; Wed — 4:00 Kids beginner · 5:15 Teens advanced · 7:00 Adults all; Thu — 5:15 Family class · 6:30 Adults beginner; Fri — 4:00 Kids all · 6:30 Teens all; Sat — 9:00 Family class · 10:15 Adults all levels. Each cell: time Figtree 700, program, level chip (&#39;Beginner friendly&#39; / &#39;All levels&#39; / &#39;Advanced&#39;). Filter choice persists. Note 12px steel: &#39;Sample weekly rhythm — holiday schedules post at the door.&#39;
+   Layout: Table scrolls horizontally under 800px with the time column sticky-left; chips scroll horizontally on mobile.
+   Motion: Cell opacity crossfades 150ms on filter change.
+5. **Instructors** — White band. Eyebrow &#39;INSTRUCTORS&#39; (crimson); title &#39;Two teachers, zero egos.&#39; Two cards with 3:4 portraits (plain white uniforms, no crests): &#39;[FOUNDER] — Head instructor&#39; — &#39;[EXPERIENCE] teaching; rank held quietly&#39; — &#39;Teaches the way he was taught: small class, sharp eye, patient hands.&#39; — line: &#39;The best students ask the boring questions.&#39;; &#39;Sena Okafor — Senior instructor&#39; — &#39;Runs the teens and family classes&#39; — &#39;A former reluctant kid who stayed 14 years; she remembers exactly why.&#39; — line: &#39;Confidence is a skill, not a mood.&#39; Ranks appear as plain text only.
+   Layout: Two cards side by side (1-column under 800px); portraits crop 3:4.
+   Motion: Cards rise 12px staggered 80ms.
+6. **Family pricing** — Rice-paper band. Eyebrow &#39;PRICING&#39; (crimson); title &#39;The family math, published.&#39; Three cards: &#39;Trial — two weeks&#39; — &#39;$29&#39; — &#39;unlimited classes in your track, uniform included&#39; tagged &#39;START HERE&#39; crimson chip; &#39;Individual&#39; — &#39;$129 / mo&#39; — &#39;one member, all classes in their track, belt testing included&#39;; &#39;Family Path&#39; — &#39;$229 / mo&#39; — &#39;up to three household members, each additional $39, family classes included&#39; tagged &#39;MOST CHOSEN&#39;. Note panel (crimson tint, 13px): &#39;A family of three on Family Path pays $76 per member — and the 6 p.m. drives home together. Sample prices; no contracts, month to month.&#39;
+   Layout: Three cards in a row (1-column under 900px); middle card lifts 12px.
+   Motion: Cards rise 12px staggered 70ms; tags pop 1.1×.
+7. **For parents: anti-bullying** — Ink band. Eyebrow &#39;FOR PARENTS&#39; (crimson); title &#39;What we actually teach about bullies.&#39; Four cards on translucent panels: &#39;Posture before punches&#39; — Eye icon — &#39;How a child carries themselves changes who gets picked. We drill it like technique, because it is.&#39;; &#39;The voice&#39; — Hand icon — &#39;A loud, calm &#39;stop&#39; practiced until it&#39;s automatic — most situations end right there.&#39;; &#39;When to walk&#39; — Footprints icon — &#39;Leaving is a skill with a name in our curriculum, not a retreat.&#39;; &#39;When to tell&#39; — Shield icon — &#39;Adults are told every time. Our rule: the physical answer is the last resort, and it&#39;s taught as one.&#39; Footer line &#39;#9BA0AB&#39;: &#39;No child is taught to solve words with fists. Parents sit ringside whenever they like.&#39;
+   Layout: Four cards 2×2 (1-column under 800px); icons in crimson circles.
+   Motion: Cards rise 12px staggered 80ms.
+8. **Reviews** — Rice-paper band. Eyebrow &#39;FROM FAMILIES&#39;; title &#39;The quiet confidence reviews.&#39; Three cards (white, crimson quote mark): five crimson stars; 16px ink quote; 13px steel footer. &#39;Six months in, my daughter walks into rooms differently. The belts matter to her; the posture matters to us.&#39; — Rosa M., parent, kids track. &#39;I&#39;m 44 and terrified of gyms. The 7 p.m. adults class meets you exactly where you are. I&#39;ve made the walk every Tuesday.&#39; — Gerald T., adults track. &#39;Two kids on Family Path, one car, one schedule. The family class is the best hour of our week.&#39; — the Okonjo family. Disclaimer 12px steel: &#39;Sample reviews for this template demo.&#39;
+   Layout: Three cards in a row (1-column under 900px); middle lifts 12px.
+   Motion: Cards rise 12px staggered 80ms.
+9. **Free trial booking** — White band. Eyebrow &#39;FREE TRIAL&#39; (crimson); title &#39;Two weeks. Bring water.&#39; Form (ink panel, max-width 720px, rice-white fields): track select (Kids 6–9 / Teens 10–15 / Adults 16+ / Family); student name (required; &#39;your name if the trial is yours&#39;); age (required); guardian name + phone (required, &#39;we text the confirmation&#39;); preferred start chips (This week / Next week / Just asking first). Crimson pill submit &#39;Reserve the trial&#39;. Validation inline (2px crimson borders, 13px notes), no native popups. Success: CheckCircle2 crimson, &#39;Welcome in, [student].&#39; Big Shoulders Display 700 rice-white, &#39;We text your first-class time within a day — uniform waits at the desk. This demo stores the booking in this browser only.&#39; and an outline pill &#39;Book another&#39;. Persists to localStorage.
+   Layout: Two-column field rows desktop, 1-column mobile with 96px bottom padding clear of the sticky bar.
+   Motion: Success crossfades with a 12px rise; check pops 1.15×.
+10. **Footer** — Ink-deep band. Column 1: knot logomark + [BRAND] Big Shoulders Display 700 uppercase rice-white; 13px #9BA0AB lines &#39;88 Forge Street, Second Floor, [CITY]&#39;, &#39;[PHONE] (tel:)&#39;, &#39;Mon–Sat, mornings and evenings&#39;. Column 2 &#39;School&#39;: anchors Programs, The path, Schedule, Pricing. Column 3 &#39;Small print&#39;: &#39;Sample site for a template — ranks, times, prices and reviews invented&#39;, &#39;Curriculum described generically; no lineage claimed&#39;, optional [CREDIT] link in crimson. Mobile sticky bar (under 768px): fixed bottom ink 96% + blur; crimson pill &#39;Call&#39; (tel:) and rice-outline pill &#39;Free trial&#39; (anchor), safe-area padding.
+   Layout: Footer grid 4/4/4 to 1-column mobile; body padding-bottom 80px under 768px.
+   Motion: None.
+
+## Assets
+- image: Training hall hero. Download https://media.vibefather.ai/assets/bf5a81ed-bcd2-45cd-8456-5a9ad2172f1c/hero-dojo.webp to public/images/hero-dojo.webp. Alt: &#39;A wide shot of students in plain white uniforms training under warm spots.&#39; The hero anchor. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Kids class. Download https://media.vibefather.ai/assets/bf5a81ed-bcd2-45cd-8456-5a9ad2172f1c/class-kids.webp to public/images/class-kids.webp. Alt: &#39;A kids&#39; class lined up on the mat, seen from behind.&#39; The kids program card. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Adults class. Download https://media.vibefather.ai/assets/bf5a81ed-bcd2-45cd-8456-5a9ad2172f1c/class-adults.webp to public/images/class-adults.webp. Alt: &#39;Adults drilling technique in a dim hall, seen from behind.&#39; The adults program card. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Belts rack. Download https://media.vibefather.ai/assets/bf5a81ed-bcd2-45cd-8456-5a9ad2172f1c/belts-rack.webp to public/images/belts-rack.webp. Alt: &#39;Colored martial-arts belts hanging on a wooden rack.&#39; The belt-path band&#39;s quiet panel. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Instructor portrait one. Download https://media.vibefather.ai/assets/bf5a81ed-bcd2-45cd-8456-5a9ad2172f1c/instructor-1.webp to public/images/instructor-1.webp. Alt: &#39;Portrait of a fictional head instructor in a plain white uniform.&#39; The [FOUNDER] card. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- image: Instructor portrait two. Download https://media.vibefather.ai/assets/bf5a81ed-bcd2-45cd-8456-5a9ad2172f1c/instructor-2.webp to public/images/instructor-2.webp. Alt: &#39;Portrait of a fictional senior instructor in a plain white uniform.&#39; The Sena Okafor card. Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template; record that exact credit in ASSETS.md.
+- icon: Lucide (ISC) via the lucide-react package, restricted to the icon list in setup, plus original code-drawn brush-stroke SVGs, belt glyphs and the knot logomark. No other icon source.
+- font: Big Shoulders Display (OFL) and Figtree (OFL) self-hosted through @fontsource/big-shoulders-display and @fontsource/figtree; no CDN font loading.
+
+## Don&#39;ts
+- No real martial-arts organizations, federations, lineage claims, style trademarks, crests or emblems; the curriculum is described generically as a blended foundation and ranks are plain text.
+- No real dojos, instructors or tournament records; [BRAND], ranks, times, prices and reviews are invented sample data.
+- No close-up faces anywhere: photos show students from behind, in wide shots, or still-life halls — instructor portraits are composed but not dramatic.
+- Anti-bullying copy stays calm and practical: posture, voice, walking away, telling adults; the physical answer is explicitly the last resort, and no self-defense outcome is promised.
+- No machismo or fear-based marketing: no &#39;fight like a champion&#39;, no scare copy about streets or predators.
+- Rank timings are &#39;typical, not promises&#39; and labeled so; no guaranteed-black-belt language.
+- No dates tied to the real clock: the schedule is a weekly rhythm on weekday anchors, no calendar dates, no copyright year.
+- Forms are local-only samples: no submit to any server, no APIs, no analytics. Persist to localStorage only and validate restored data.
+- No backend, server code, databases or auth. Static output in dist/ from the single build command, under 20 MB, with Vite&#39;s base relative.
+- Self-host fonts through the Fontsource packages only; never load Google Fonts, Adobe Fonts or any CDN stylesheet or script.
+- No source maps in production and no src/ copied into dist/.
+- No Unsplash, Pexels, Pixabay, Google Images, placeholder-image services or hotlinked files; use only the six generated photos and code-drawn SVG art.
+- No SEO work: no meta descriptions, Open Graph tags, JSON-LD, sitemaps or keyword-stuffed headings. A plain title with [BRAND] and a favicon are enough.
+- Schedule filters dim rather than hide non-matching cells, so the week is always legible.
+- No scroll-jacking: the belt path fills with scroll but never traps or hijacks it; motion limited to the specified reveals, the path fill, crossfades and pops, all respecting prefers-reduced-motion.
+- Keep the mobile header on one line at 390px and never let the sticky bottom bar cover the trial form&#39;s submit button.
+- Build brand-derived strings (storage keys, tel: link) from [BRAND] and [PHONE] so alternate variable values never leave default-brand remnants.
+- Every internal link is a file name or in-page anchor, never a bare directory; the site stays one index.html.
+
+---
+— Prompt by VibeFather · https://vibefather.ai/t/martial-arts-dojo-website · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

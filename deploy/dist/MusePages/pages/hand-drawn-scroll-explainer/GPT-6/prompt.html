@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hand-Drawn Scroll Explainer | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Hand-Drawn Scroll Explainer</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Hand-Drawn Scroll Explainer
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+A single-page, scroll-driven explainer for [BRAND] that teaches how [TOPIC] works in six hand-drawn scenes plus a recap. An original stick-figure narrator called [NARRATOR_NAME] stands beside an index card taped to ruled paper. Scroll progress draws every SVG stroke (stroke-dashoffset scrubbed by GSAP ScrollTrigger). It draws the scene&#39;s doodle, a highlighter scribble fill, labels with curved arrows, and a speech bubble that writes itself letter by letter. The six scenes follow the six [KEY_PARTS] in order. A closing recap brings all six doodles together into one flow diagram with a hand-drawn CTA. Everything is drawn in code. There are no bitmaps.
+
+- Audience: [AUDIENCE]. The visitor arrives curious and wants to understand a process in about three minutes without reading a textbook.
+- Goal: Make the visitor understand [TOPIC] step by step, one idea per scene, and leave with the recap diagram in their head. The CTA invites them to replay the page or print the recap.
+- Tone: Warm, playful and plain-spoken, like a friendly older sibling doodling in a notebook. Short sentences, one gentle joke per scene, no jargon unless a label explains it. All copy below is written for the default values. If any variable differs from its default, rewrite every headline, note, bubble, label and recap line to fit the new values, keeping the same lengths and structure. Keep all copy in src/content.ts.
+
+## Stack
+- Framework: Vite 5 + TypeScript (vanilla)
+- Styling: Vanilla CSS
+- Libraries: gsap (core + ScrollTrigger) (GSAP Standard License (free, commercial use allowed)), @fontsource/caveat-brush (OFL-1.1), @fontsource/patrick-hand (OFL-1.1), @fontsource/atkinson-hyperlegible (OFL-1.1), vite (MIT), typescript (Apache-2.0)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Scaffold with: npm create vite@5 . -- --template vanilla-ts, then delete the starter counter.ts, the starter CSS and the starter SVGs.
+  - Install: npm i gsap@3 @fontsource/caveat-brush @fontsource/patrick-hand @fontsource/atkinson-hyperlegible.
+  - vite.config.ts: export defineConfig({ base: &#39;./&#39;, build: { outDir: &#39;dist&#39;, sourcemap: false, minify: true, assetsInlineLimit: 0 } }).
+  - File layout: src/content.ts (variables + every piece of copy + the scenes array), src/glyphs.ts (the 12-glyph doodle library), src/narrator.ts (stick figure SVG + pose path data), src/draw.ts (stroke-draw helpers), src/scenes.ts (builds scene DOM and timelines), src/progress.ts (progress trail), src/recap.ts, src/main.ts, src/styles.css.
+  - src/content.ts exports VARS = { BRAND, TOPIC, AUDIENCE, KEY_PARTS, NARRATOR_NAME } and a typed scenes array: { id: 1-6, part: string, glyph: GlyphKey, glyphText?: string[], accent: string, title: string, note: string, bubble: string, labels: [{ text, corner: &#39;tl&#39;|&#39;tr&#39;|&#39;bl&#39;|&#39;br&#39; }, { text, corner }], pose: PoseKey }, plus intro, recap, cheatSheet and footer copy objects. The DOM is built from this file at startup. No copy is hard-coded in index.html.
+  - In src/main.ts import &#39;@fontsource/caveat-brush/400.css&#39;, &#39;@fontsource/patrick-hand/400.css&#39;, &#39;@fontsource/atkinson-hyperlegible/400.css&#39; and &#39;@fontsource/atkinson-hyperlegible/700.css&#39;, then import &#39;./styles.css&#39;.
+  - gsap.registerPlugin(ScrollTrigger). Use gsap.matchMedia() with three conditions: desktop &#39;(min-width: 900px) and (prefers-reduced-motion: no-preference)&#39;, mobile &#39;(max-width: 899px) and (prefers-reduced-motion: no-preference)&#39;, reduce &#39;(prefers-reduced-motion: reduce)&#39;.
+  - draw.ts: prepStroke(path) reads path.getTotalLength(), sets style.strokeDasharray = length and style.strokeDashoffset = length. drawTo(tl, paths, start, dur) adds a tween of strokeDashoffset to 0 with ease &#39;none&#39;, staggered evenly across the paths. Never use the DrawSVG plugin.
+  - Call ScrollTrigger.refresh() after document.fonts.ready resolves, and again on a debounced (200 ms) resize.
+  - All CSS custom properties (colours, fonts, spacing) live in :root in src/styles.css. All CSS @keyframes (scroll-cue wiggle, wave, blink fallback) also live at the bottom of src/styles.css.
+  - index.html: &lt;title&gt;[BRAND] — How [TOPIC] works&lt;/title&gt;, &lt;link rel=&#39;icon&#39; href=&#39;./favicon.svg&#39;&gt;. public/favicon.svg is a 32×32 ink circle scribble with a yellow #FFD84D dot inside.
+  - Add a print stylesheet (@media print) that hides the top bar, progress trail, intro and scenes 1–6 and prints only the recap and cheat sheet on white.
+  - Write ASSETS.md at the project root listing the three Fontsource font packages (OFL-1.1, source npm) and stating that every illustration is original inline SVG drawn in code.
+
+## Variables
+- [BRAND] — Brand / publisher name (default: &quot;Scrawlhouse&quot;). Invented studio or product that publishes the explainer
+- [TOPIC] — Process being explained (default: &quot;Photosynthesis&quot;). Any process that splits cleanly into six steps
+- [AUDIENCE] — Who it&#39;s for (default: &quot;curious kids aged 9–13 and the grown-ups who get asked “but how?”&quot;)
+- [KEY_PARTS] — Six key parts, in scene order (default: &quot;Sunlight, Leaf, Water, Carbon dioxide, Glucose, Oxygen&quot;). Exactly six, comma-separated. Each becomes one scene. Pick a glyph for each from the glyph library.
+- [NARRATOR_NAME] — Narrator&#39;s name (default: &quot;Pip&quot;)
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/hand-drawn-scroll-explainer in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+---
+**This is the public part of a VibeFather Pro prompt.** The page sections, layout, motion and asset instructions that make the live demo look the way it does are for Pro members: https://vibefather.ai/templates/hand-drawn-scroll-explainer?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=awesome-vibe-coding-websites&amp;utm_content=pro-prompt
+— Prompt by VibeFather · https://vibefather.ai/t/hand-drawn-scroll-explainer · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

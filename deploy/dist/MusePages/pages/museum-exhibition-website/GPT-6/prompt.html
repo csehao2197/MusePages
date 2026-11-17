@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museum Exhibition Website | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Museum Exhibition Website</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Museum Exhibition Website
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+A one-page site for an invented museum exhibition: a hero anchored by one striking object photograph under an oversized serif show title, six zoomable object highlights (click to inspect — scale and pan with local CSS transforms), a quiet visit block, a timed-ticket picker that saves locally, a four-event sample programme and a code-drawn shop teaser — gallery white with one museum blue accent.
+
+- Audience: Weekend visitors planning a timed slot, members, students and design-minded tourists who browse exhibitions before booking.
+- Goal: Slow the visitor down over the objects, then turn that interest into a saved timed-entry pick or an event plan.
+- Tone: Calm catalog voice: exact materials, short captions, unhurried sentences; the objects do the talking.
+
+## Stack
+- Framework: Vite 5 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: motion (MIT), lucide-react (ISC), @fontsource/fraunces (MIT), @fontsource/inter (MIT), @fontsource/ibm-plex-mono (MIT)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - vite.config.ts: base &#39;./&#39;, build.sourcemap false, nothing from src/ copied into dist/.
+  - tailwind.config.js: extend colors gallery #FAF8F3, ink #17181C, museum #2545C8, stone #F1EEE7, line #E4E0D6, plate #DEDBD4; fontFamily display &#39;Fraunces&#39;, body &#39;Inter&#39;, mono &#39;IBM Plex Mono&#39;.
+  - All copy, objects, captions, events, ticket data and shop items live in src/content.ts as typed objects; components never hard-code copy.
+  - Zoom inspector: src/components/ObjectImage.tsx renders a figure with a fixed-aspect frame and the img inside; inspection state (scale 1–3, pan x/y) is applied as one inline CSS transform; pointerdown/move/up handle drag, wheel and buttons clamp the scale; Escape and a reset button return to 1x. No tile service, no network calls.
+  - The ticket pick persists to localStorage under the key [BRAND_SLUG]-slot, where [BRAND_SLUG] is [BRAND] lowercased with hyphens.
+
+## Variables
+- [BRAND] — Museum name (default: &quot;The Meridian House&quot;). Wordmark, hero caption, footer and the localStorage key via [BRAND_SLUG].
+- [CITY] — City (default: &quot;Ashport&quot;). Hero eyebrow, address and directions copy.
+- [SHOW_NAME] — Exhibition title (default: &quot;Measure of Days&quot;). The oversized serif hero headline and page copy.
+- [TICKET_PRICE] — Adult ticket (default: &quot;$18&quot;). Adult timed-entry price used by the picker and total line.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/museum-exhibition-website in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+## Design
+### Colors
+- gallery `#FAF8F3` — Warm white page ground
+- ink `#17181C` — Near-black text and rules
+- museum `#2545C8` — The single accent: links, buttons, active chips, column top rules, inspector frame
+- stone `#F1EEE7` — Alternating quiet band tint (intro, visit)
+- line `#E4E0D6` — Hairlines, image borders, table rules
+- plate `#DEDBD4` — Neutral gray photo backdrop referenced in captions and imagery
+
+### Typography
+- Display / oversized serif: Fraunces (OFL), weights 300/400/600
+- Body: Inter (OFL), weights 400/500
+- Mono / labels, times, captions: IBM Plex Mono (OFL), weights 400/500
+
+### Layout &amp; motion
+- Spacing: Airy editorial: sections py-28 desktop / py-20 mobile; hero py-32; container max-w-[1200px] px-6; object rows gap-16; hairline rules between sections.
+- Radius: Almost none: 2px on chips, buttons and time slots; images keep square corners with a 1px line border; the only pill is the small &#39;LOOK CLOSER&#39; chip (999px).
+- Motion: Gentle reveals: sections fade up 16px over 500ms with a 60ms stagger (Motion whileInView, once) — slower and quieter than a product page.
+- Motion: Hero: the show title&#39;s words rise 12px in a 600ms stagger; the hero photograph settles from scale 1.02 to 1 over 700ms.
+- Motion: Zoom inspector: entering inspection scales the image from 1 to 2.4 over 300ms ease-out; drag pans with the pointer (cursor grab/grabbing); wheel zoom clamps 1–3x; plus, minus and reset buttons animate the same transform; a 1px museum frame appears around the active image and the &#39;LOOK CLOSER&#39; chip fades out.
+- Motion: Chips and steppers press to scale 0.97 with a 150ms ease; the ticket confirmation panel fades and slides 12px.
+- Motion: prefers-reduced-motion: reveals appear instantly; the zoom still works (it is user-initiated) but enters without the scale animation.
+- Imagery: Museum studio photography on a seamless neutral gray (#DEDBD4) backdrop: one invented artifact per frame, centered, generous margin, soft diffused light from the upper left with one gentle long shadow — like catalog plates. Invented artifacts only; no real artworks, no identifiable cultural items, no people, no hands, no text in frame.
+
+## Pages &amp; Sections
+### [BRAND] — [SHOW_NAME] (`index.html`)
+1. **Site header** — Sticky 72px header on gallery; a 1px line bottom appears once scrolled. Left: wordmark [BRAND] in Fraunces 600 20px ink. Center nav: Exhibition, Objects, Visit, Events — Inter 500 14px ink/70, hover ink with a 2px museum underline. Right: text link &#39;Timed tickets&#39; in Inter 500 museum → #tickets. Mobile: nav collapses behind a lucide menu button opening a full-width drawer with the same links stacked.
+   Layout: Inner container max-w-[1200px]; header transparent over the hero until scroll.
+   Motion: Hairline and a faint gallery tint fade in after 80px of scroll (300ms); the drawer slides down 250ms.
+2. **Hero — one object, one title** — Eyebrow mono 12px museum uppercase: &#39;CURRENT EXHIBITION · [CITY]&#39;. H1 = [SHOW_NAME] in Fraunces 300 at clamp(64px, 11vw, 148px), ink, tight leading, broken onto two lines for the default (&#39;Measure&#39; / &#39;of Days&#39; — break after the first word). Sub Inter 400 18px ink/70 max-w-[52ch]: &#39;Timekeeping before the clock: forty-one objects that measured, counted and marked the day — from spiral water clocks to knotted cords.&#39; Link &#39;Plan a visit ↓&#39; Inter 500 museum → #visit. The hero object photograph public/images/spiral-water-clock.webp (4:3, 1px line border), alt &#39;A cast bronze spiral basin with stepped walls, photographed on a neutral gray backdrop&#39;; caption below the image in mono 12px ink/60: &#39;SPIRAL WATER CLOCK · CAST BRONZE · COLLECTION OF [BRAND]&#39;.
+   Layout: Editorial overlap: lg:grid-cols-[52%_48%]; the photograph sits right and its left edge tucks 40px under the H1&#39;s last line (H1 z-10 over the photo z-0); on mobile the photo follows the sub copy at full width.
+   Motion: The title&#39;s words rise in a 600ms stagger; the photograph settles from 1.02 to 1; nothing else moves.
+3. **Introduction strip** — One paragraph Inter 400 16px ink/80 max-w-[68ch]: &#39;Before mainsprings, people kept time with water, sand, knots and light. [SHOW_NAME] gathers the tools they built — humble, exact and quietly beautiful — across five galleries on the first floor.&#39; Three stat lines in a quiet row (mono 12px ink/60 labels, Fraunces 300 32px ink values): &#39;41 OBJECTS&#39;, &#39;5 GALLERIES&#39;, &#39;40 MIN SLOW VISIT&#39;.
+   Layout: Band on stone; the stats row is grid-cols-3 with hairline dividers in line.
+   Motion: Fades up once, 500ms.
+4. **Object highlights — look closer** — H2 Fraunces 300 &#39;Six objects, held still.&#39; Intro line ink/70: &#39;Click any object to look closer — the image zooms inside its frame; drag to pan.&#39; Six objects as alternating editorial rows, each with an image frame (1px line border, cursor zoom-in, a small pill &#39;LOOK CLOSER&#39; in mono 11px museum at top right on hover) and a caption block (object name Fraunces 400 28px ink, material line mono 12px museum, note Inter 15px ink/70): 1. Spiral water clock — cast bronze — &#39;Water entered at the rim and reached the center in one measured hour; the steps marked the quarters.&#39; — public/images/spiral-water-clock.webp (4:3, reused from the hero), alt &#39;A cast bronze spiral basin with stepped walls on a neutral gray backdrop&#39;. 2. Notched tide bowl — speckled stoneware — &#39;A rim of forty notches; one pebble moved per day kept the household&#39;s count.&#39; — public/images/tide-bowl.webp (1:1), alt &#39;A wide stoneware bowl with a notched rim on a neutral gray backdrop&#39;. 3. Black sand glass — blown glass, black sand — &#39;Turned at the knock of the night watch; runs in four minutes.&#39; — public/images/black-sand-glass.webp (1:1), alt &#39;A two-bulb glass vessel with black sand on a neutral gray backdrop&#39;. 4. Counting cord — flax fiber — &#39;Knots in clusters of days; a year could be held in two hands.&#39; — public/images/counting-cord.webp (1:1), alt &#39;A knotted flax cord coiled into a flat spiral on a neutral gray backdrop&#39;. 5. Ring dial — pierced brass — &#39;Three rings, three holes; aligned to the noon shadow it gave the month.&#39; — public/images/ring-dial.webp (1:1), alt &#39;Three nested pierced brass rings on a neutral gray backdrop&#39;. 6. Day tile — fired clay, white slip — &#39;A pressed grid of thirty dots per face, scratched off at dusk.&#39; — public/images/day-tile.webp (1:1), alt &#39;A square clay tile incised with a grid of dots on a neutral gray backdrop&#39;. Clicking an image opens the inspector in place: the frame locks its size, the image scales to 2.4x over 300ms, cursor becomes grab, drag pans, wheel zooms 1–3x, a small control cluster (plus, minus, reset icon buttons) appears bottom right; reset or Escape returns to 1x. Captions stay in place under the frame. All transforms are local CSS on the img; no tile service, no fetching.
+   Layout: Rows alternate image-left / image-right; image column about 55% width; rows separated by line hairlines; identical on mobile with the image on top.
+   Motion: Per the motion list: staggered row reveals; the inspector entry scale, drag pan, clamped wheel zoom and control-button zoom; museum frame on the active image.
+5. **Visit** — Band on stone. H2 Fraunces &#39;Visit&#39;. Three quiet columns, each opening with a 24px top rule in museum: HOURS — table mono 13px: Tue–Fri 10:00–18:00, Sat 10:00–20:00, Sun 11:00–17:00, Mon closed; note &#39;Last timed entry 60 minutes before close.&#39; FIND US — &#39;3 Quillon Street, [CITY]&#39; and &#39;Two blocks from the Harbor tram stop; the door is under the blue awning.&#39; ADMISSION — &#39;Adults [TICKET_PRICE] · Under 18 free · Pay-what-you-wish after 16:00.&#39;
+   Layout: grid md:grid-cols-3 gap-10 with museum top rules per column.
+   Motion: Columns fade up staggered 80ms.
+6. **Timed tickets** — H2 &#39;Timed tickets&#39;. Left copy Inter 16px ink/70: &#39;Entry is by ninety-minute slot. Pick a day and a time below — the pick saves on this device. It is a sample planner: no payment is taken and tickets are not held.&#39; Steppers: Adults [TICKET_PRICE], Under-18 free, Reduced $12 — minus/plus buttons with mono counts. Right picker card (white, 1px line border): &#39;DAY&#39; chips MON–SUN; &#39;TIME&#39; slot buttons — 10:00 AVAILABLE, 11:30 FEW LEFT (sub-label), 13:00 disabled &#39;SOLD OUT&#39;, 14:30 AVAILABLE, 16:00 &#39;PAY-WHAT-YOU-WISH&#39;; total line mono 13px ink &#39;TOTAL $36&#39; (with defaults: two adults); primary button &#39;Reserve a slot&#39; (museum fill, white text). After saving, an inline panel with a lucide check: &#39;Saved to this device. Sample picker — nothing was charged; tickets are not held.&#39; State persists under [BRAND_SLUG]-slot and rehydrates on load.
+   Layout: lg:grid-cols-2 gap-12; picker card p-8; the confirmation panel replaces the button row.
+   Motion: Chips and steppers press to 0.97; the panel fades and slides 12px.
+7. **Events** — H2 &#39;Events&#39;. Four rows with line hairlines, each: weekday and time mono 13px museum, title Fraunces 400 24px ink, place and tag Inter 14px ink/70 — SAT 11:00, &#39;The Long Noon&#39;, curator&#39;s talk, Gallery II, &#39;Included with a ticket.&#39;; SUN 14:00, &#39;Knot a Counting Cord&#39;, family workshop, Learning Studio, &#39;Materials $6.&#39;; THU 18:00, &#39;Measures at Dusk&#39;, late opening, whole museum, &#39;Bar in the atrium.&#39;; WED 10:00, &#39;Quiet Hour&#39;, low light and low sound, Gallery I, &#39;Sensory-friendly.&#39; Footnote mono 12px ink/50: &#39;Sample programme — a weekly pattern, not a live calendar.&#39;
+   Layout: Rows list max-w-3xl, single column.
+   Motion: Rows fade up staggered 60ms.
+8. **Shop teaser and footer** — H2 &#39;Take the day home.&#39; Three code-drawn product cards (inline SVG on white, 1px line border, square 1:1): CATALOGUE — a drawn book cover: ink rectangle with a museum spine band and a small spiral mark — $34; COUNTING-CORD KIT — a drawn coiled cord: concentric circles with knot dots — $16; BLACK-SAND GLASS — a drawn two-bulb vessel: two circles joined by a narrow waist, lower bulb half-filled black — $48. Labels mono 12px ink/60, prices Fraunces 20px ink; line under the grid, Inter 14px ink/70: &#39;At the museum shop, by the atrium.&#39; (plain text, no link). Footer: wordmark [BRAND], address &#39;3 Quillon Street, [CITY]&#39;, small print 12px ink/50: &#39;Objects, events and prices shown are invented sample content.&#39; plus [CREDIT].
+   Layout: Cards grid md:grid-cols-3 gap-6; footer py-12 with a line hairline top.
+   Motion: Cards fade up staggered; the SVGs are static.
+
+## Assets
+- image: Six generated museum studio photographs, downloaded into public/images/ and used nowhere else: spiral-water-clock.webp (4:3, hero and object 1), tide-bowl.webp (1:1), black-sand-glass.webp (1:1), counting-cord.webp (1:1), ring-dial.webp (1:1), day-tile.webp (1:1) — the object highlights. Each downloads from https://media.vibefather.ai/assets/d6bc3e92-31ba-4d4e-b2ed-0047c7a2cf43/&lt;file&gt;. Alt text for each is written in the object section above. Credit in ASSETS.md: &#39;Generated by VibeFather with qwen-image-3.0-pro, redistributable with this template.&#39;
+- icon: lucide-react npm package (ISC): menu, x, plus, minus, rotateCcw (reset), zoomIn, check, mapPin, clock. No other icon sets, no brand logos.
+- font: Fontsource packages (MIT): @fontsource/fraunces 300/400/600; @fontsource/inter 400/500; @fontsource/ibm-plex-mono 400/500. Imported in main.tsx; no font CDN links.
+
+## Don&#39;ts
+- No real museums, exhibitions, artists or artworks: the show, objects, captions, events and shop items are invented; nothing may imply a real collection or loan.
+- Objects are invented artifacts — generic materials and forms only; no identifiable cultural, religious or national items, no real artworks or replicas.
+- The zoom is a local CSS-transform demo on the delivered image files: no tile servers, no image APIs, no network requests on interaction.
+- Tickets and events are sample weekday patterns labeled as samples; no dates or times computed from the real clock; no JavaScript Date-based logic.
+- No booking or payment: the picker saves to localStorage only and its confirmation says nothing was charged and tickets are not held.
+- Self-host everything: Fontsource fonts, downloaded images, no CDN script or link tags, no Google Fonts, no analytics.
+- Vite base &#39;./&#39; with relative asset paths; internal links point to anchors on index.html or real file names, never to bare directories.
+- Production build minified, no source maps, dist/ under 20 MB.
+- prefers-reduced-motion: reveals appear instantly and the zoom enters without its scale animation (user-initiated zoom and pan still work).
+- Keep the palette disciplined: gallery white, ink, one museum blue; no gradients, no drop shadows on UI (the only shadows are inside the photographs).
+- No SEO scaffolding beyond a plain &lt;title&gt; with [BRAND] and a favicon.
+- No copied code, copy, imagery or fonts from any real museum site or collection.
+
+---
+— Prompt by VibeFather · https://vibefather.ai/t/museum-exhibition-website · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashley — Digital Architect | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Ashley — Digital Architect</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>Act like an award-winning designer and web developer. Create a premium, highly interactive portfolio website for a &quot;Digital Architect&quot; named Ashley. The site must be built with React, TypeScript, Tailwind CSS, Framer Motion, Lenis for smooth scrolling, and Three.js/WebGL for background effects. 
+
+The implementation must achieve a 100% responsive, high-fidelity replication of the following design system, structure, and technical specifications.
+
+### 1. Complete Visual Design System
+
+#### Color Palette
+- **Primary Background**: Pure Black (`#000000`)
+- **Secondary Background (Cards/Panels)**: Dark Gray (`#111111`)
+- **Accent Color**: Vibrant Orange (`#ff4d00`)
+- **Text Colors**: 
+  - Primary Text: White (`#ffffff`)
+  - Secondary Text: Light Gray (`#9ca3af` / Tailwind `gray-400`)
+  - Muted Text: Darker Gray (`#6b7280` / Tailwind `gray-500`)
+- **Borders**: Subtle White transparency (`rgba(255, 255, 255, 0.05)` or `white/5`)
+
+#### Typography
+- **Primary Font**: &#39;Inter&#39;, sans-serif (used globally)
+- **Secondary Font (Hero Heading)**: A Serif font, italicized (e.g., Playfair Display or similar system serif).
+- **Sizes \u0026 Weights**:
+  - Hero Heading: 5xl (mobile) to 8xl (desktop), font-serif, italic, leading-[1.1], tracking-tight.
+  - Section Titles: 5xl, font-bold, leading-[1.1], tracking-tight.
+  - Subheadings/Eyebrows: text-sm, tracking-[0.2em] or tracking-[2px], uppercase, font-bold.
+  - Body Text: text-lg to text-xl, leading-relaxed.
+  - Small Text: text-sm, font-medium.
+
+#### Layout Structure \u0026 Grid
+- **Max Width**: 1440px max-width container (`max-w-[1440px]`) centered via `mx-auto`.
+- **Padding**: Horizontal padding of `px-6` on mobile, `md:px-20` on desktop.
+- **Section Spacing**: Gap of `gap-40` between major sections, with `pb-20` at the bottom.
+- **Z-Index Strategy**:
+  - Background WebGL Canvas: `z-50` (or underneath content layers).
+  - Main Layout Wrapper: `z-[60]` with `pointer-events-none`, while making actionable elements (`a`, `button`, `input`, `textarea`) `pointer-events-auto`.
+
+---
+
+### 2. Section-by-Section Content \u0026 Hierarchy
+
+#### A. Global Background (WebGL Canvas)
+- An absolute positioned container taking up `w-[60vw]` and `h-screen` anchored to the top left.
+- Runs a vanilla Three.js script to generate a fluid, noise-based abstract visualization. 
+
+#### B. Hero Section (`#home`)
+- **Layout**: Full viewport height (`h-screen`), flex column.
+- **Left Column**: Absolute positioning (`left-6 md:left-20`), flex column.
+  - **Logo**: &quot;Ashley&quot; with an orange dot (`&lt;span class=&quot;text-orange-500&quot;&gt;.&lt;/span&gt;`), text-2xl/3xl, font-bold.
+  - **Role**: &quot;Digital Architect&quot;, orange-500, tracking-[0.2em], uppercase, preceded by a 24px/40px orange horizontal line.
+  - **Navigation**: Links for &#39;About&#39;, &#39;Projects&#39;, &#39;Contact&#39; (text-sm, text-gray-500 hover:text-orange-500).
+- **Right Column**: Absolute positioning (`bottom-0 right-6 md:right-20`), aligned right, `w-[calc(100%-3rem)] md:w-[800px]`.
+  - **Main Heading**: &quot;Crafting [transparent text with white stroke] Avant-Garde.&quot; 
+    - Styling for transparent text: `WebkitTextStroke: &#39;2px rgba(255, 255, 255, 0.55)&#39;`.
+  - **Subtext**: &quot;Shattering the grid to craft high-end...&quot; max-w-xl text-gray-400.
+
+#### C. Brands Section
+- **Container**: `bg-[#111111]`, border `white/5`, `rounded-[2rem]`, padding 8 to 12. Flex row layout.
+- **Eyebrow**: &quot;TRUSTED BY BRANDS I&#39;VE HELPED SHAPE&quot; (text-gray-500, text-sm, leading-relaxed).
+- **Logos**: Supa Blox, Hype Blox, Frame Blox, Ultra Blox represented by Lucide React icons (Layers, Hexagon, Circle, Disc) + text.
+
+#### D. About Section (`#about`)
+- **Layout**: CSS Grid, `grid-cols-1 lg:grid-cols-[1.2fr_0.8fr]`, gap 10-16.
+- **Left Side**: 
+  - Eyebrow: &quot;BEHIND THE DESIGNS&quot; + horizontal orange line.
+  - Heading: &quot;Shaping experiences that make life [simpler in orange].&quot;
+  - Stats: 3 columns (8+ Years, 60+ Projects, 25+ Clients) with orange Lucide icons (Sparkles, Users, Award) and 4xl numbers.
+- **Right Side**: 
+  - `pl-16`, left border `white/10`.
+  - Paragraphs of text-gray-400, text-xl.
+  - CTA Button: &quot;Let&#39;s Talk →&quot;, pill shape, border orange/50, hover:bg-orange/10.
+
+#### E. Projects Section (`#projects`)
+- **Layout**: Full width relative container.
+- **Interactive 3D Carousel**:
+  - Container height: 600px, `perspective: 1200px`.
+  - A central `preserve-3d` container that rotates slightly on X and Y axes based on mouse position.
+  - 5 project cards (images from Unsplash). 
+  - The active card is centered, scaled to 1, z-index 10.
+  - Adjacent cards are offset horizontally (`x: ±450px`, `z: -100px`, `rotateY: ±25deg`), scaled to 0.8, opacity 0.8, brightness-50, grayscale.
+  - Outer cards offset further.
+  - Clicking a card makes it active.
+  - Active card reveals a dark information panel sliding out to the right containing Title, Description, and a &quot;Visit Site →&quot; button.
+
+#### F. Contact Section (`#contact`)
+- **Layout**: CSS Grid `grid-cols-1 lg:grid-cols-[1fr_1.2fr]`, gap 10-20.
+- **Left Side**: Contact info (Email, Phone, Location) using Lucide icons inside 48x48 rounded-full borders that hover to orange.
+- **Right Side (Form)**:
+  - Container: `bg-[#111111]`, border `white/5`, `rounded-3xl`, padding 10.
+  - Background effect: An absolute top-right `w-64 h-64 bg-orange-500/5` blurred `80px`, transitioning to `orange-500/10` on hover.
+  - Inputs: Transparent backgrounds, border-bottom `white/10`, focus `border-orange-500`.
+  - Submit Button: Full width, orange background, &quot;Send Message&quot; with an ArrowRight icon that translates X on hover.
+
+#### G. Footer
+- Top border `white/5`, flex row between.
+- Left: Logo text and copyright.
+- Center/Right: Links (Twitter, LinkedIn, Dribbble) with `ArrowUpRight` icons.
+- Far Right: &quot;Back to Top&quot; pill button with smooth scroll fallback.
+
+---
+
+### 3. Animations \u0026 Micro-Interactions
+
+- **Hero Entrance**:
+  - Left column: Fade in and slide right (`x: -30` to `0`), duration 1s, delay 0.2s.
+  - Navigation links: Staggered fade in and scale up (`scale: 0.9` to `1`), duration 0.5s, delay starting at 0.8s.
+  - Right heading: Slide up (`y: 50` to `0`), duration 1.2s, delay 0.5s, custom easing `[0.16, 1, 0.3, 1]`.
+- **Scroll Animations (Framer Motion `whileInView`)**:
+  - Sections slide up (`y: 30` to `0`) and fade in.
+  - Viewport trigger: `once: true`, `margin: &quot;-100px&quot;`.
+  - Duration: ~0.6s to 0.8s.
+- **3D Carousel (Projects)**:
+  - Built using Framer Motion&#39;s `useMotionValue`, `useSpring`, and `useTransform`.
+  - Mouse movement over the container maps to `rotateX` (-15 to 15 deg) and `rotateY` (-15 to 15 deg).
+  - Spring config: `stiffness: 100, damping: 30`.
+  - Card transitions use `type: &quot;spring&quot;, stiffness: 100, damping: 20`.
+- **Hover States**:
+  - Text links transition to `text-orange-500`.
+  - Project active state toggles `brightness-100 grayscale-0` from `brightness-50 grayscale`.
+  - Contact icons trigger container `border-orange-500` and `bg-orange-500/10`.
+  - Input fields focus transitions `border-b` to orange.
+
+---
+
+### 4. Technical Implementation Details
+
+#### Architecture \u0026 File Structure
+- `src/App.tsx`: Layout wrapper, Lenis initialization.
+- `src/components/WebGLCanvas.tsx`: React wrapper for Three.js.
+- `src/components/Hero.tsx`, `Brands.tsx`, `About.tsx`, `Projects.tsx`, `Contact.tsx`, `Footer.tsx`: Modular UI components.
+- `src/index.css`: Tailwind directives + custom utility classes:
+  ```css
+  .preserve-3d { transform-style: preserve-3d; }
+  .perspective-1200 { perspective: 1200px; }
+  ```
+- `tailwind.config.js`: Setup custom colors (`orange: { 500: &#39;#ff4d00&#39; }`, `dark: &#39;#111111&#39;`), and font family (`sans: [&#39;Inter&#39;, &#39;sans-serif&#39;]`).
+
+#### Required Libraries \u0026 Dependencies
+- `react`, `react-dom`
+- `vite`
+- `tailwindcss`, `postcss`, `autoprefixer`
+- `framer-motion` (for all UI animations and 3D transforms)
+- `@studio-freight/lenis` or `lenis` (for smooth wheel/touch scrolling)
+- `lucide-react` (for iconography)
+- `three` (for WebGL background effects)
+
+#### Performance \u0026 SEO
+- **SEO**: Semantic HTML tags (`&lt;main&gt;`, `&lt;section&gt;`, `&lt;nav&gt;`, `&lt;footer&gt;`), descriptive alt text for project images, distinct `&lt;h1&gt;` hierarchy (implied by Hero).
+- **Performance**: 
+  - WebGL canvas unmount logic handles renderer disposal and `cancelAnimationFrame` to prevent memory leaks.
+  - Images should use optimized formats (Unsplash URLs with `\u0026q=80\u0026w=600`).
+  - Pointer events are managed strictly (`pointer-events-none` on wrappers, `pointer-events-auto` on interactables) to prevent scrolling jank over the canvas.
+
+#### Images \u0026 Assets
+- Use Unsplash placeholders for the projects carousel:
+  - `https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format\u0026fit=crop\u0026w=600\u0026q=80`
+  - `https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format\u0026fit=crop\u0026w=600\u0026q=80`
+  - `https://images.unsplash.com/photo-1618761714954-0b8cd0026356?auto=format\u0026fit=crop\u0026w=600\u0026q=80`
+  - `https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format\u0026fit=crop\u0026w=600\u0026q=80`
+  - `https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format\u0026fit=crop\u0026w=600\u0026q=80`
+
+Ensure the final build perfectly merges the vanilla WebGL background with the Framer Motion-driven DOM layers while maintaining buttery smooth 60FPS scrolling via Lenis.
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

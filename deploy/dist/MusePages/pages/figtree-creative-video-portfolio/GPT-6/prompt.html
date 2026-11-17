@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viktor — Motion portfolio | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Viktor — Motion portfolio</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>626f6c742d63632d6167656e74Let me read all the relevant files to compile the full recreation prompt.
+Here&#39;s the full recreation prompt:
+
+---
+
+## Prompt to Recreate This Hero Section
+
+Build a full-screen hero section for a creative portfolio using React, Vite, Tailwind CSS, and the Figtree Google Font. The page has two components: a **Navbar** and a **Hero**. No additional packages beyond `lucide-react` (though it&#39;s not used here). The entire page is black background with white text.
+
+---
+
+### Setup
+
+- **Font:** Figtree (400, 500, 600) from Google Fonts, loaded in `index.html`
+- **Tailwind custom breakpoints (max-width based):**
+- `mobile`: max 809.98px
+- `md-tablet`: min 810px, max 1199.98px
+- **CSS variable:** `--ease-spring: cubic-bezier(0.16, 1, 0.3, 1)`
+
+---
+
+### Video Background
+
+Three full-screen looping videos (muted, autoPlay, playsInline, loop) stacked absolutely with crossfade switching. All three render simultaneously; only the active one has `opacity-100`, the others have `opacity-0` with `transition-opacity duration-[1200ms] ease-in-out`.
+
+**Video URLs (CloudFront):**
+1. `https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260629_030107_874273ea-684a-4e90-bb96-8fdfde48d53d.mp4`
+2. `https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260629_032424_3c9c2a9d-807b-4482-80e6-dd6d9dfd4545.mp4`
+3. `https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260627_094019_4214ea73-b963-46a4-8327-61489192de99.mp4`
+
+**Preloading:** On mount, fetch all videos as blobs and create object URLs for instant playback. Fall back to original URL on failure.
+
+A `bg-black/10` overlay sits above videos at `z-[1]`.
+
+---
+
+### Navbar (absolute positioned, z-10, on top of hero)
+
+- **Layout:** Centered container, max-width 1340px, `py-9 px-[15px]`
+- **Left side:** Navigation items formatted as `01 / Works`, `02 / Services`, `03 / About`, `04 / Contact`
+- Index number: `text-[8px] leading-3 tracking-[-0.08px] font-medium uppercase`
+- Label: `text-xs leading-4 tracking-[-0.12px] font-medium uppercase`
+- Each link has a `.nav-link-underline` effect (underline slides in from right on hover via `scaleX` transform)
+- **Right side (aligned right):** Email `Davies@gmail.com` and live clock showing `CUP HH:MM:SS` (24h format, updates every second using `Intl.DateTimeFormat(&#39;en-GB&#39;)`)
+- **Mobile:** Nav items hidden, replaced by a `Menu`/`Close` toggle button. Mobile panel uses CSS Grid `grid-rows-[0fr]`/`grid-rows-[1fr]` transition (420ms, spring ease) for smooth expand/collapse. Mobile nav links are large: `text-[28px] leading-8 tracking-[-0.84px]`
+
+---
+
+### Hero Content (z-[2], relative)
+
+Container: `max-w-[1340px]`, full height, flex column, `justify-end items-end`, `gap-[150px]`, `pt-[190px] px-[15px]`
+
+**Section 1 - Video Switcher + Availability (upper area):**
+- Left column (`flex-[4]`): Three buttons labeled `01 / WATER WAVE`, `02 / GRIDWAVE`, `03 / LIGHT TUNNEL`. Active button is full opacity, inactive is `opacity-55` with `hover:opacity-75`. On click, sets `activeIndex` to crossfade videos. Each has a `.role-link` class that translates 4px right on hover.
+- Right column (`flex-1`): Pulsing dot + &quot;Available for work&quot; text. Dot is 7px circle with glow shadow and infinite pulse animation (scale 1 to 1.45, opacity 1 to 0.45, 1.6s). On slide 1, dot is `#F598F2` pink with pink glow. On slides 2-3, dot is white with white glow.
+
+**Section 2 - Name + CTA (bottom area, pb-[60px]):**
+- Left column (`flex-[2]`): Giant name &quot;Viktor.&quot; in `text-[200px] leading-[81%] tracking-[-6px] font-medium uppercase`. The period is accent-colored: pink `#F598F2` on slide 1, white on slides 2-3. Animate in with `revealUp` (translateY 80px to 0, 0.9s spring ease).
+- Right column (`flex-1`, `pl-[50px]`): Paragraph text (&quot;I craft bold brands and modern websites with purpose...&quot;) at `text-base leading-6 tracking-[-0.16px] font-medium`. Below it, a &quot;start a project&quot; button (lowercase) with white border. Button has a fill-up hover effect: `::before` pseudo-element with `#F598F2` background that translateY from 101% to 0 on hover, text turns black, border turns pink. Both animate in with `revealRight` (translateX 100px to 0, 0.9s spring ease), button delayed by 0.08s.
+
+**Reveal animations** trigger once via IntersectionObserver at 0.35 threshold.
+
+---
+
+### Responsive Tablet (810px-1199px)
+- Navbar: `py-[30px] px-[18px]`, nav gaps shrink to `gap-4`
+- Hero name: `text-[129.6px] leading-[113.4px] tracking-[-7.7px]`
+- Bottom section: gap 28px, pb 52px, left padding 24px
+
+### Responsive Mobile (&lt;810px)
+- Navbar: `py-6 px-[18px]`, desktop nav hidden, hamburger menu shown
+- Hero content: `justify-end items-start gap-[72px] pt-[140px] px-[18px]`
+- Switcher + availability stack vertically with `gap-7`
+- Bottom section: column layout, `gap-8 pb-11`
+- Name: `text-[clamp(68px,21vw,80px)] leading-[96px] tracking-[-4.8px]`
+- Paragraph: `max-w-[420px]`
+
+---
+
+### Custom CSS Animations
+
+```css
+@keyframes videoFadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes revealUp { from { opacity: 0; transform: translateY(80px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes revealRight { from { opacity: 0; transform: translateX(100px) } to { opacity: 1; transform: translateX(0) } }
+@keyframes dotPulse { 0%,100% { opacity:1; transform:scale(1) } 50% { opacity:0.45; transform:scale(1.45) } }
+```
+
+### Accessibility
+- `prefers-reduced-motion: reduce` disables all animations
+- Semantic landmarks: `&lt;header&gt;`, `&lt;main&gt;`, `&lt;nav&gt;`, `&lt;section&gt;`
+- ARIA labels on navigation regions and status elements
+- Videos are `aria-hidden=&quot;true&quot;`</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

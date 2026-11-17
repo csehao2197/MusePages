@@ -291,8 +291,8 @@ async function synchronize(workspace)
     if (await exists(output)) await directory(output);
     for (const prompt of await directories(path.join(output, "pages")))
     {
+        if (!inputs.has(prompt.toLowerCase())) continue;
         checkName(prompt, "output prompt");
-        if (!inputs.has(prompt.toLowerCase())) throw Error(`No original prompt found for output: ${prompt}`);
         for (const model of await directories(path.join(output, "pages", prompt)))
         {
             checkName(model, "output model");

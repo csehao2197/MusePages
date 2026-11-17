@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Smith — Digital Interactions | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Michael Smith — Digital Interactions</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>Build a single-page dark portfolio landing page using React + Vite + Tailwind CSS + TypeScript + GSAP + Framer Motion + hls.js.
+
+---
+
+## Global Design System
+
+### Fonts
+Google Fonts import: Inter (300–700) and Instrument Serif (italic, 400).
+- --font-body: &#39;Inter&#39;, sans-serif → Tailwind font-body
+- --font-display: &#39;Instrument Serif&#39;, serif → Tailwind font-display
+
+### CSS Custom Properties (HSL, no hsl() wrapper — Tailwind adds it)
+--bg: 0 0% 4%;
+--surface: 0 0% 8%;
+--text: 0 0% 96%;
+--muted: 0 0% 53%;
+--stroke: 0 0% 12%;
+--accent: 0 0% 96%;
+
+### Tailwind Custom Colors
+bg: &quot;hsl(var(--bg))&quot;,
+surface: &quot;hsl(var(--surface))&quot;,
+&quot;text-primary&quot;: &quot;hsl(var(--text))&quot;,
+muted: &quot;hsl(var(--muted))&quot;,
+stroke: &quot;hsl(var(--stroke))&quot;,
+
+### Accent Gradient
+linear-gradient(90deg, #89AACC 0%, #4E85BF 100%) — used on logo ring, hover borders, progress bars. CSS utility class .accent-gradient.
+
+### Custom Animations (in index.css)
+- @keyframes scroll-down — translateY(-100%) → translateY(200%), 1.5s ease-in-out infinite
+- @keyframes role-fade-in — opacity 0 + translateY(8px) → opacity 1 + translateY(0), 0.4s ease-out
+- @keyframes gradient-shift — background-position 0% 50% → 100% 50% → 0% 50%, 6s ease infinite (for animated gradient borders)
+
+### Forced dark theme — no light mode toggle. body gets bg-bg text-text-primary.
+
+---
+
+## Page Structure (Index.tsx)
+
+{isLoading &amp;&amp; &lt;LoadingScreen onComplete={() =&gt; setIsLoading(false)} /&gt;}
+
+---
+
+## Section 1: Loading Screen
+
+Full-screen overlay (fixed inset-0 z-[9999] bg-bg). Uses requestAnimationFrame counter from 000→100 over 2700ms.
+
+- Top-left: &quot;Portfolio&quot; label — text-xs text-muted uppercase tracking-[0.3em]. Animates y:-20→0, opacity 0→1.
+- Center: Rotating words [&quot;Design&quot;, &quot;Create&quot;, &quot;Inspire&quot;] cycling every 900ms. AnimatePresence mode=&quot;wait&quot; with y:20→0→-20 transitions. text-4xl md:text-6xl lg:text-7xl font-display italic text-text-primary/80.
+- Bottom-right: Counter display — text-6xl md:text-8xl lg:text-9xl font-display text-text-primary tabular-nums. Shows String(count).padStart(3, &quot;0&quot;).
+- Bottom progress bar: h-[3px] bg-stroke/50, inner div with .accent-gradient, scaleX(count/100) transform, box-shadow: 0 0 8px rgba(137, 170, 204, 0.35).
+- On complete (count reaches 100): 400ms delay then calls onComplete.
+
+---
+
+## Section 2: Hero
+
+Full-viewport section with background HLS video and centered content.
+
+### Background Video
+- HLS source: https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8
+- Uses hls.js — if Hls.isSupported(), create HLS instance; else if native HLS support, set video.src directly.
+- Video: autoPlay muted loop playsInline, absolutely positioned and centered with min-w-full min-h-full object-cover -translate-x-1/2 -translate-y-1/2.
+- Dark overlay: bg-black/20
+- Bottom fade: h-48 bg-gradient-to-t from-bg to-transparent
+
+### Navbar (fixed, floats at top center)
+fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4.
+
+Inner pill: inline-flex items-center rounded-full backdrop-blur-md border border-white/10 bg-surface px-2 py-2. Gets shadow-md shadow-black/10 when scrollY &gt; 100.
+
+Contents (left to right):
+1. Logo: 9×9 circle with accent gradient border (reverses direction on hover). Inner bg-bg circle with &quot;JA&quot; in font-display italic text-[13px]. Scales 110% on hover.
+2. Divider: w-px h-5 bg-stroke mx-1 (hidden on mobile)
+3. Nav links: [&quot;Home&quot;, &quot;Work&quot;, &quot;Resume&quot;] — text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2. Active: text-text-primary bg-stroke/50. Inactive: text-muted hover:text-text-primary hover:bg-stroke/50.
+4. Divider
+5. &quot;Say hi&quot; button: Same size as nav links. On hover, shows accent gradient border behind (using absolute span with inset: -2px). Inner content wrapped in bg-surface rounded-full backdrop-blur-md. Includes &quot;↗&quot; arrow.
+
+### Hero Content (centered, z-10)
+- Eyebrow: text-xs text-muted uppercase tracking-[0.3em] mb-8 — &quot;COLLECTION &#39;26&quot;. Class blur-in.
+- Name: text-6xl md:text-8xl lg:text-9xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6 — &quot;Michael Smith&quot;. Class name-reveal.
+- Role line: &quot;A {role} lives in Chicago.&quot; — roles cycle every 2s through [&quot;Creative&quot;, &quot;Fullstack&quot;, &quot;Founder&quot;, &quot;Scholar&quot;]. Role word uses font-display italic text-text-primary animate-role-fade-in inline-block with key={roleIndex} for re-triggering animation.
+- Description: text-sm md:text-base text-muted max-w-md mb-12 — &quot;Designing seamless digital interactions by focusing on the unique nuances which bring systems to life.&quot;
+- CTA Buttons (inline-flex gap-4):
+  - &quot;See Works&quot;: Solid button. Default: bg-text-primary text-bg. Hover: bg-bg text-text-primary with accent gradient border ring.
+  - &quot;Reach out...&quot;: Outlined button. Default: border-2 border-stroke bg-bg text-text-primary. Hover: border-transparent with accent gradient border ring.
+  - Both: rounded-full text-sm px-7 py-3.5 hover:scale-105.
+
+### GSAP Entrance
+Timeline with ease: &quot;power3.out&quot;:
+- .name-reveal: opacity 0→1, y 50→0, duration 1.2s, delay 0.1s
+- .blur-in: opacity 0→1, filter blur(10px)→blur(0px), y 20→0, duration 1s, stagger 0.1, delay 0.3s
+
+### Scroll Indicator
+Bottom-center, text-xs text-muted uppercase tracking-[0.2em] &quot;SCROLL&quot; label above a w-px h-10 bg-stroke line with animated highlight using .animate-scroll-down.
+
+---
+
+## Section 3: Selected Works
+
+bg-bg py-12 md:py-16. Inner: max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16.
+
+### Header
+Framer Motion whileInView — opacity 0→1, y 30→0, duration 1s, ease [0.25,0.1,0.25,1], viewport once margin &quot;-100px&quot;.
+- Eyebrow: w-8 h-px bg-stroke + &quot;Selected Work&quot; text-xs text-muted uppercase tracking-[0.3em]
+- Heading: &quot;Featured *projects*&quot; — italic word in font-display italic
+- Subtext: &quot;A selection of projects I&#39;ve worked on, from concept to launch.&quot;
+- &quot;View all work&quot; button (desktop only, hidden md:inline-flex) — rounded-full with gradient hover border ring + right arrow
+
+### Bento Grid
+grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6. Column spans alternate: 7/5/5/7.
+
+4 project cards with titles: Automotive Motion, Urban Architecture, Human Perspective, Brand Identity.
+
+Each card: bg-surface border border-stroke rounded-3xl with aspect ratios. Contains:
+- Background image with object-cover group-hover:scale-105
+- Halftone overlay: radial-gradient(circle, #000 1px, transparent 1px) at 4×4px, opacity-20 mix-blend-multiply
+- Hover: bg-bg/70 opacity-0→1 + backdrop-blur-lg
+- Hover label: pill with animated gradient border, white bg, &quot;View — *Title*&quot; (title in font-display italic)
+
+---
+
+## Section 4: Journal
+
+bg-bg py-16 md:py-24. Same header pattern (eyebrow + &quot;Recent *thoughts*&quot; + subtext + &quot;View all&quot; button).
+
+4 journal entries displayed as horizontal pills (rounded-[40px] sm:rounded-full) with titles, images, read times, and dates.
+
+Each entry: flex items-center gap-6 p-4 bg-surface/30 hover:bg-surface border border-stroke.
+
+---
+
+## Section 5: Explorations (Parallax Gallery)
+
+min-h-[300vh] section for scroll-driven parallax.
+
+### Layer 1: Pinned Center (z-10)
+h-screen div pinned with GSAP ScrollTrigger.create({ pin: contentRef, pinSpacing: false }).
+- Eyebrow: &quot;Explorations&quot;
+- Heading: &quot;Visual *playground*&quot;
+- Subtext + Dribbble button
+
+### Layer 2: Parallax Columns (z-20, absolute)
+grid grid-cols-2 gap-12 md:gap-40 inside max-w-[1400px].
+
+6 items split into 2 columns with GSAP scroll-driven parallax movement.
+Cards: aspect-square max-w-[320px], with rotation and lightbox on click.
+
+---
+
+## Section 6: Stats
+
+bg-bg py-16 md:py-24. 3-column grid with stats: 20+ Years Experience, 95+ Projects Done, 200% Satisfied Clients.
+
+---
+
+## Section 7: Contact / Footer
+
+bg-bg pt-16 md:pt-20 pb-8 md:pb-12 overflow-hidden.
+
+### Background Video
+Same HLS source as hero, but flipped vertically (scale-y-[-1]). Heavier overlay: bg-black/60.
+
+### GSAP Marquee
+&quot;BUILDING THE FUTURE • &quot; repeated 10×. GSAP xPercent: -50, duration 40, ease &quot;none&quot;, repeat -1.
+
+### CTA
+Email button: mailto:hello@michaelsmith.com with gradient hover border ring.
+
+### Footer Bar
+Social links [Twitter, LinkedIn, Dribbble, GitHub] + Green pulsing dot + &quot;Available for projects&quot;
+
+---
+
+## Dependencies
+gsap, framer-motion, hls.js, react-router-dom, tailwindcss-animate
+
+Add smooth scroll nav and page transitions.
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

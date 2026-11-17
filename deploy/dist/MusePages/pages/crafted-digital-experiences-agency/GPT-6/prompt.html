@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arc — Crafted digital experiences | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Arc — Crafted digital experiences</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>## Prompt
+
+Build a single-page React + Vite + TypeScript + Tailwind CSS site with exactly two full-screen sections (Hero and Capabilities). The page is a dark, cinematic web design agency landing page with &quot;liquid glass&quot; morphism UI elements and smooth blur/fade animations using Framer Motion.
+
+---
+
+### Fonts (Google Fonts)
+
+Load via `&lt;link&gt;` in `index.html`:
+- **Instrument Serif** (italic) -- used for all headings (`font-heading`)
+- **Barlow** (weights 300, 400, 500, 600) -- used for body text (`font-body`)
+
+Tailwind config extends `fontFamily`:
+```js
+heading: [&quot;&#39;Instrument Serif&#39;&quot;, &#39;serif&#39;],
+body: [&quot;&#39;Barlow&#39;&quot;, &#39;sans-serif&#39;],
+```
+
+Base CSS: `html, body { background: #000; color: #fff; font-family: &#39;Barlow&#39;, sans-serif; }`
+
+---
+
+### Liquid Glass CSS (in index.css)
+
+Two variants defined as plain CSS classes:
+
+**`.liquid-glass`** (subtle):
+- `background: rgba(255, 255, 255, 0.01)` with `background-blend-mode: luminosity`
+- `backdrop-filter: blur(4px)` / `-webkit-backdrop-filter: blur(4px)`
+- No border; `box-shadow: inset 0 1px 1px rgba(255,255,255,0.1)`
+- `position: relative; overflow: hidden`
+- `::before` pseudo-element creates a gradient stroke border:
+- `position: absolute; inset: 0; border-radius: inherit; padding: 1.4px`
+- `background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%)`
+- Masked with `-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude;`
+- `pointer-events: none`
+
+**`.liquid-glass-strong`** (bolder):
+- Same structure but `backdrop-filter: blur(50px)`
+- `box-shadow: 4px 4px 4px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255,255,255,0.15)`
+- `::before` gradient uses 0.5 alpha at edges, 0.2 at 20%/80%
+
+---
+
+### FadingVideo Component
+
+A reusable `&lt;video&gt;` component accepting `src` (string or string[]), `className`, and `style`. It:
+1. Starts with `opacity: 0`
+2. On `loadeddata`, fades in over 500ms using `requestAnimationFrame`
+3. On `timeupdate`, when remaining time &lt;= 0.55s, fades out over 550ms
+4. On `ended`, if single source: resets `currentTime` to 0, replays, fades back in. If array: advances to next index (cycling).
+5. Video is `autoPlay`, `muted`, `playsInline`, `preload=&quot;auto&quot;`
+
+---
+
+### BlurText Component
+
+A word-by-word staggered blur-in animation component using Framer Motion:
+- Splits `text` prop by spaces
+- Each word is a `motion.span` with `display: inline-block`, `marginRight: 0.28em`
+- Triggers on IntersectionObserver (threshold 0.1)
+- Each word animates: `filter` from `blur(10px)` to `blur(0px)`, `opacity` 0 to 1, `y` from 50 to 0
+- Duration 0.7s per word, stagger delay of 100ms per word index
+- Container uses `display: flex; flexWrap: wrap; justifyContent: center; rowGap: 0.1em`
+
+---
+
+### Section 1: Hero
+
+- Full viewport height (`h-screen`), `overflow-hidden`, `bg-black`
+- **Background video**: Single `&lt;FadingVideo&gt;` with:
+- `src=&quot;https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4&quot;`
+- Positioned: `absolute left-1/2 top-0 -translate-x-1/2 object-cover object-top z-0`
+- Inline style: `width: 120%; height: 120%`
+
+- **Content** (`relative z-10, flex flex-col h-full`):
+
+**Navbar** (fixed, `top-4 left-0 right-0 z-50`, flex between, `px-8 lg:px-16`):
+- Left: `liquid-glass` circle (h-12 w-12 rounded-full) with italic &quot;a&quot; in `font-heading text-2xl`
+- Center (hidden on mobile, `md:flex`): `liquid-glass rounded-full px-1.5 py-1.5` pill containing links [&quot;Work&quot;, &quot;Studio&quot;, &quot;Services&quot;, &quot;Journal&quot;, &quot;Contact&quot;] as `px-3 py-2 text-sm font-medium text-white/90 font-body` + a white CTA button &quot;Start a Project&quot; with ArrowUpRight icon
+- Right: empty `h-12 w-12` spacer div
+
+**Main content** (centered, `flex-1 flex flex-col items-center justify-center pt-24 px-4 text-center`):
+- **Badge** (motion.div, delay 0.4): `liquid-glass rounded-full` pill with a white &quot;New&quot; badge inside + text &quot;Booking Q3 2026 engagements -- limited capacity&quot;
+- **Headline** (mt-6, max-w-3xl): `&lt;BlurText&gt;` with text &quot;Crafted Digital Experiences Built to Outlast Trends&quot;, classes: `text-6xl md:text-7xl lg:text-[5.5rem] font-heading italic text-white leading-[0.8] tracking-[-4px]`
+- **Subtext** (motion.p, delay 0.8, mt-4): &quot;We are a small studio of designers and engineers shaping brand-defining websites for ambitious companies. Precise typography, cinematic motion, and code you can be proud of.&quot; -- `text-sm md:text-base text-white max-w-2xl font-body font-light leading-tight`
+- **CTA buttons** (motion.div, delay 1.1, mt-6, flex gap-6): &quot;Start a Project&quot; in `liquid-glass-strong rounded-full px-5 py-2.5` with ArrowUpRight + &quot;Watch Showreel&quot; plain text with Play icon
+- **Stats cards** (motion.div, delay 1.3, mt-8, flex gap-4): Two `liquid-glass p-5 w-[220px] rounded-[1.25rem]` cards:
+- Card 1: ClockIcon, &quot;6 Weeks&quot;, &quot;Average End-to-End Launch Time&quot;
+- Card 2: GlobeIcon, &quot;140+&quot;, &quot;Brands Shipped Across Four Continents&quot;
+- Numbers: `text-4xl font-heading italic tracking-[-1px] leading-none mt-4`
+
+**Bottom trust bar** (motion.div, delay 1.4, flex-col items-center gap-4 pb-8):
+- `liquid-glass rounded-full` pill: &quot;Trusted by founders, operators, and creative directors worldwide&quot;
+- Logo names in a flex row (gap-12 md:gap-16): [&quot;Aeon&quot;, &quot;Vela&quot;, &quot;Apex&quot;, &quot;Orbit&quot;, &quot;Zeno&quot;] each as `font-heading italic text-2xl md:text-3xl tracking-tight`
+
+- **All motion elements** use shared initial/animate: `{ filter: &#39;blur(10px)&#39;, opacity: 0, y: 20 }` -&gt; `{ filter: &#39;blur(0px)&#39;, opacity: 1, y: 0 }`, duration 0.8s, easeOut
+
+---
+
+### Section 2: Capabilities
+
+- `min-h-screen`, `overflow-hidden`, `bg-black`, relative
+- **Background video**: `&lt;FadingVideo&gt;` with:
+- `src=&quot;https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_093722_ccfc7ebf-182f-419f-8a62-2dc02db7dd9d.mp4&quot;`
+- `absolute inset-0 w-full h-full object-cover z-0`
+
+- **Content** (`relative z-10 px-8 md:px-16 lg:px-20 pt-24 pb-10 flex flex-col min-h-screen`):
+- **Header** (mb-auto):
+- Label: `text-sm font-body text-white/80 mb-6` -- &quot;// Capabilities&quot;
+- Heading: `font-heading italic text-6xl md:text-7xl lg:text-[6rem] leading-[0.9] tracking-[-3px]` -- &quot;Studio craft,\nend to end&quot;
+
+- **Cards grid** (mt-16, `grid grid-cols-1 md:grid-cols-3 gap-6`), three cards:
+1. **Design** -- Icon: ImageIcon (filled image icon), Tags: [&quot;Brand Systems&quot;, &quot;Art Direction&quot;, &quot;Visual Identity&quot;, &quot;Motion&quot;], Body: &quot;We shape identities and interfaces that feel unmistakably yours -- typographic systems, component libraries, and art-directed pages that scale without losing soul.&quot;
+2. **Engineering** -- Icon: MovieIcon (film/clapboard), Tags: [&quot;React&quot;, &quot;Next.js&quot;, &quot;Headless CMS&quot;, &quot;Edge-Ready&quot;], Body: &quot;Production-grade front-ends built on modern stacks. Performant, accessible, and instrumented -- with code your team will enjoy extending long after launch.&quot;
+3. **Growth** -- Icon: LightbulbIcon, Tags: [&quot;SEO&quot;, &quot;Analytics&quot;, &quot;A/B Testing&quot;, &quot;Retention&quot;], Body: &quot;Launch is the starting line. We partner with your team on conversion, content, and iteration loops that turn a beautiful site into a compounding asset.&quot;
+
+- Each card: `liquid-glass rounded-[1.25rem] p-6 min-h-[360px] flex flex-col`
+- Top row: icon in a nested `liquid-glass h-11 w-11 rounded-[0.75rem]` square + tags (flex-wrap, gap-1.5) right-aligned, each tag is `liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap`
+- Spacer: `flex-1`
+- Bottom: title in `font-heading italic text-3xl md:text-4xl tracking-[-1px] leading-none` + body in `text-sm text-white/90 font-body font-light leading-snug max-w-[32ch]`
+
+---
+
+### Custom SVG Icons (no external icon library needed for these)
+
+- **ArrowUpRight**: 24x24, stroke, paths &quot;M7 17L17 7&quot; and &quot;M7 7h10v10&quot;
+- **Play**: 24x24, filled polygon &quot;6 4 20 12 6 20 6 4&quot;
+- **ClockIcon**: 24x24, stroke (1.5), circle r=9 + &quot;M12 7v5l3 2&quot;
+- **GlobeIcon**: 24x24, stroke (1.5), circle r=9 + horizontal line + two arc paths
+- **ImageIcon**: 24x24, filled Material-style image icon
+- **MovieIcon**: 24x24, filled Material-style movie icon
+- **LightbulbIcon**: 24x24, filled Material-style bulb icon
+
+---
+
+### Dependencies
+
+- react, react-dom
+- framer-motion
+- tailwindcss, postcss, autoprefixer
+- vite, @vitejs/plugin-react
+- typescript
+
+---
+
+### Key Design Principles
+
+- Everything is on a pure black (#000) background
+- All text is white; subtle text uses `white/80` or `white/90`
+- Liquid glass elements have near-invisible fills with gradient-stroke borders via CSS masks
+- Videos cover sections as atmospheric backgrounds, fading in/out smoothly
+- Typography: heading font is always italic with very tight tracking (negative), body font is light weight
+- Responsive: nav links hidden on mobile, grid collapses to single column, text sizes scale with breakpoints
+- Animations: staggered blur-in on load for hero content, intersection-triggered for BlurText</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

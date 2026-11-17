@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form &amp; Future — Your vision, our digital reality | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Form &amp; Future — Your vision, our digital reality</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>Build a production-ready, responsive landing page using React, Tailwind CSS v4, and Vite. The design should feature a high-end, dark-mode &quot;glassmorphism&quot; aesthetic with specific purple/pink gradients.
+
+1. Tech Stack &amp; Libraries:
+Use hls.js for video streaming.
+Use motion/react (formerly Framer Motion) for animations.
+Use react-use-measure for sizing logic.
+Use clsx and tailwind-merge for class management.
+Use lucide-react for standard icons (if needed), but I will provide custom SVG paths for specific UI elements.
+
+2. Global Styling:
+Background: Dark/Black (#010101).
+Primary Gradient: A diagonal gradient used for accents: from-[#FA93FA] via-[#C967E8] to-[#983AD6].
+Typography: Modern sans-serif, center-aligned hero text.
+
+3. Hero Section Components:
+Announcement Pill:
+A pill-shaped top badge.
+Background: Semi-transparent dark (bg-[rgba(28,27,36,0.15)]) with a subtle border.
+Icon: A &quot;Zap&quot; icon inside a gradient-filled box with a glow effect.
+Text: &quot;Used by founders. Loved by devs.&quot; in light grey.
+
+Main Headline (H1):
+Large text (responsive sizing: 48px mobile to 80px desktop).
+Text: &quot;Your Vision&quot; on line 1, &quot;Our Digital Reality.&quot; on line 2.
+Style: Text should have a gradient fill (White to Purple/Pink).
+
+Subheadline:
+Text: &quot;We turn bold ideas into modern designs that don&#39;t just look amazing, they grow your business fast.&quot;
+Color: text-white/80.
+
+CTA Button:
+&quot;Book a 15-min call&quot; text.
+Rounded full button with a white background and black text.
+Includes a circle icon with an arrow inside, styled with the primary purple gradient.
+Outer border wrapper with a glass effect.
+
+4. Hero Video Integration (Critical Details):
+Source: HLS Stream URL: https://customer-cbeadsgr09pnsezs.cloudflarestream.com/697945ca6b876878dba3b23fbd2f1561/manifest/video.m3u8
+Fallback: If HLS fails, fallback to this MP4: /_videos/v1/f0c78f536d5f21a047fb7792723a36f9d647daa1
+Implementation: Do NOT use react-player. Use a native &lt;video&gt; tag with a custom useEffect hook implementation of hls.js.
+Styling:
+Blend Mode: Use mix-blend-screen so the video black background blends into the page.
+Positioning: The video should be at the bottom of the hero. Apply a negative top margin (-mt-[150px]) so it overlaps behind the text.
+Z-Index: Ensure the text content is z-20 (above) and video is z-10 (below).
+Layout: The video must be 100% width (w-full), auto height, and stretch edge-to-edge without being cropped (do not use object-contain or fixed heights).
+Overlay: Add a gradient fade (from-[#010101] via-transparent to-[#010101]) over the video container.
+
+5. Logo Cloud Section (Animated):
+Place this section immediately below the video.
+Background: Semi-transparent glass (bg-black/20 backdrop-blur-sm) with a top border (border-white/5).
+Layout:
+Desktop: &quot;Powering the best teams&quot; text on the left, separated by a vertical divider. Animated logo slider on the right.
+Mobile: Stacked vertically.
+Animation: Create an InfiniteSlider component using motion/react that scrolls logos horizontally forever.
+Logos: Use these SVG URLs (OpenAI, Nvidia, GitHub, etc.) and apply brightness-0 invert to make them white.
+https://html.tailus.io/blocks/customers/openai.svg
+https://html.tailus.io/blocks/customers/nvidia.svg
+(Include others similarly)
+
+Please assemble these into a cohesive Hero.tsx, App.tsx, and components/ui/infinite-slider.tsx structure.
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

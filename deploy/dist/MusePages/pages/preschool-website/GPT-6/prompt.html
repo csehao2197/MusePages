@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preschool Website | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Preschool Website</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Preschool Website
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+A single-page site for [SCHOOL], a preschool in [CITY] offering [FOCUS], [RATIO_NOTE]. It must reassure parents: programs by age, a day-in-the-life timeline, three teacher portraits (AI-generated fictional people), a plain tuition table, an honest parent FAQ, and a tour-booking form confirming client-side. One page: index.html with sections (#programs, #day, #teachers, #tuition, #tour). Everything runs in the browser; nothing is submitted anywhere.
+
+- Audience: Parents of 2–5-year-olds touring three schools in a week, reading on phones at 10pm. They want ratios, rhythm, tuition honesty and teachers who look like they&#39;d kneel to talk to their kid.
+- Goal: Book the tour. Within ten seconds a parent sees the promise, a teacher&#39;s face and the tour CTA; within two minutes they&#39;ve read the day timeline and tuition.
+- Tone: Warm teacher-voice: short sentences, concrete details, gentle humor about toddler logic. No educational jargon without a plain gloss.
+
+## Stack
+- Framework: Vite 5 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: react (MIT), react-dom (MIT), motion (motion.dev, import from &#39;motion/react&#39;) (MIT), lucide-react (MIT), tailwindcss (MIT), postcss (MIT), autoprefixer (MIT), vite (MIT), @vitejs/plugin-react (MIT), typescript (Apache-2.0), @fontsource/baloo-2 (OFL-1.1), @fontsource-variable/nunito-sans (OFL-1.1)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - Scaffold with npm create vite@latest using the react-ts template. One HTML page at the project root: index.html (entry src/main.tsx).
+  - vite.config.ts: base &#39;./&#39;, plugins [react()], build { outDir &#39;dist&#39;, sourcemap false, assetsInlineLimit 0 }. Do not copy src/ into dist/.
+  - Tailwind 3.4 through PostCSS, content [&#39;./index.html&#39;, &#39;./src/**/*.{ts,tsx}&#39;]. In tailwind.config.ts add every color under Design to theme.extend.colors with kebab-case keys (warmwhite, milkyway, card, skydeep, skymist, ink, slate, crayon, crayon-deep, rule, good) and fontFamily display [&#39;Baloo 2&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;], sans [&#39;Nunito Sans Variable&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;]. Set borderRadius DEFAULT to 16px and add maxWidth { container: &#39;1120px&#39; }.
+  - In src/fonts.ts import &#39;@fontsource/baloo-2/600.css&#39;, &#39;@fontsource/baloo-2/700.css&#39; and &#39;@fontsource-variable/nunito-sans&#39;; import src/fonts.ts and src/index.css from the entry file.
+  - File layout: src/content.ts (every string, rate, hour, program, timeline stop, FAQ answer and image path, typed), src/lib/brand.ts (schoolSlug = [SCHOOL] lowercased with every run of non-alphanumeric characters replaced by &#39;-&#39;, emailDomain = schoolSlug without hyphens + &#39;.com&#39;), src/lib/storage.ts (safe localStorage get/set wrapped in try/catch, keys prefixed with schoolSlug + &#39;:&#39;).
+  - State: src/store/tour.ts is a tiny external store (useSyncExternalStore) holding { day, age, name, phone, sent } persisted to localStorage key schoolSlug + &#39;:tour&#39;.
+  - Components in src/components/: Header.tsx, Reveal.tsx (Motion whileInView wrapper), Eyebrow.tsx, Footer.tsx; Hero.tsx, Programs.tsx (ProgramCard.tsx), DayTimeline.tsx (StopCard.tsx), Teachers.tsx (TeacherCard.tsx), Tuition.tsx (RateRow.tsx), Faq.tsx, TourForm.tsx (DayChips.tsx, AgeSelect.tsx, Booked.tsx). src/pages/Home.tsx composes them.
+  - Before the first build, download every image listed under Assets into public/images/ with curl -L -o using the exact file names given. The build itself never fetches anything.
+  - public/favicon.svg as described under Assets. index.html: lang en, &lt;meta name=&#39;theme-color&#39; content=&#39;#FBF8F2&#39;&gt;, &lt;link rel=&#39;icon&#39; href=&#39;./favicon.svg&#39; type=&#39;image/svg+xml&#39;&gt;, &lt;title&gt;[SCHOOL] — A preschool in [CITY]&lt;/title&gt;.
+  - Write ASSETS.md at the project root as described under Assets.
+  - dist/ holds index.html, hashed JS/CSS, the woff2 fonts, favicon.svg and the six images. Keep it under 10 MB.
+
+## Variables
+- [SCHOOL] — School name (default: &quot;Bluebird Garden Preschool&quot;). Invented school name. Used in the wordmark, title, footer, email (hello@ + schoolSlug without hyphens + &#39;.com&#39;) and localStorage keys. Never a real school.
+- [CITY] — City (default: &quot;Boulder, Colorado&quot;). Where the school is. Used in the title, hero, hours and footer. Real cities fine; street invented.
+- [FOCUS] — Focus (default: &quot;play-based learning with real mud&quot;). One lowercase phrase naming the pedagogy. Drives the hero line, program copy and one FAQ. Keep it warm and specific.
+- [RATIO_NOTE] — Ratio note (default: &quot;1:8 in every room, 1:6 for toddlers&quot;). The staff-to-child ratio line, used in the trust strip and program cards. Keep it short and plain.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/preschool-website in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+## Design
+### Colors
+- Warm White `#FBF8F2` — Page background throughout.
+- Milkyway `#F1EDE3` — Alternate section background (Programs, Tuition), chips, hover fill.
+- Card `#FFFFFF` — Program cards, teacher cards, the tour panel, booked state.
+- Skydeep `#3A6EA5` — Primary: headlines&#39; accents, primary buttons, selected chips, timeline dots, focus ring.
+- Skymist `#E3EDF7` — Selected chip fills, icon wells, timeline base.
+- Ink `#2F3338` — Headlines and body text, icon color.
+- Slate `#66707A` — Secondary text, captions, eyebrows, closed states.
+- Crayon `#EE8B4A` — The one warm accent: the tour CTA, tuition figures, timeline highlight dot, focus-visible extras.
+- Crayon Deep `#D2742F` — CTA hover and pressed.
+- Rule `#E2DCCE` — 1px hairlines, card borders, input borders.
+- Good `#3E8E6D` — Open dot, booked check, license ticks.
+
+### Typography
+- Display: H1, H2, H3, program names, teacher names, the wordmark — Baloo 2, rounded and storybook: Baloo 2 (OFL), weights 600/700
+- Text and UI: body, eyebrows, buttons, forms, captions; tabular numerals for tuition and hours: Nunito Sans (OFL), weights 400/600/700
+
+### Layout &amp; motion
+- Spacing: 8px base unit. Container max-width 1120px, centered, side padding 48px desktop, 32px tablet, 20px under 640px. 12-column grid, column gap 24px. Section vertical padding 96px desktop, 72px under 1024px, 56px under 640px. Type scale: H1 clamp(40px, 6vw, 72px) Baloo 2 700, line-height 1.08; H2 clamp(28px, 3.8vw, 44px) Baloo 700; H3 21px Baloo 700; tuition figures Baloo 700 32px Crayon tabular; lead Nunito 400 17.5px / 1.65 Ink at 90%; body 15.5px / 1.7 (max-width 62ch); eyebrow Nunito 700 12px uppercase letter-spacing 0.15em Slate; caption 13px Slate. Buttons: height 50px, Nunito 700 14px. Primary: Skydeep fill, Card text. Tour CTA: Crayon fill, Card text. Secondary: 1px Skydeep border. Inputs: height 50px, 1px Rule border, Card fill, focus Skydeep border. Focus ring everywhere: 2px Skydeep outline with 3px offset.
+- Radius: 16px on cards, buttons, inputs, chips and photos. 999px only for pills, timeline dots and the open dot.
+- Motion: Easing: --ease-out cubic-bezier(0.22, 0.61, 0.36, 1) for reveals and the timeline draw; --ease-io cubic-bezier(0.65, 0, 0.35, 1) for the form swap. Gentle and steady — a preschool pace.
+- Motion: Reveal: blocks wrapped in &lt;Reveal&gt; start at opacity 0, translateY(12px) and settle over 750ms --ease-out when 15% visible (Motion whileInView, viewport once). Siblings stagger 75ms.
+- Motion: Hero: the classroom photo scales 1.04→1.0 over 2200ms; the H1 rises; a small drawn sun bobs once beside the eyebrow (off under reduced motion).
+- Motion: Day timeline: the horizontal base line draws left-to-right as the section scrolls; each stop&#39;s dot pops in sequence with a 120ms stagger; the current-stop highlight (lunch) fills Crayon.
+- Motion: Program cards: hover lifts 3px and the icon well fills Skymist; the age badge ticks once.
+- Motion: Teacher cards: portraits scale 1.03 on hover and the one-liner crossfades in.
+- Motion: Tuition rows: hover slides a 2px Skydeep rule; figures never animate.
+- Motion: Tour form: day chips fill Skydeep on select (150ms); invalid submit shakes 4px with kind inline labels; sending swaps to Booked (300ms --ease-io) — a drawn Crayon &#39;SEE YOU SOON&#39; sticker scaling in, &#39;We can&#39;&#39;t wait to meet [NAME] (and their grown-up).&#39; day/age echo, &#39;Change my tour&#39; pre-filled. Persisted in localStorage.
+- Motion: Links: .link-draw grows a 1px currentColor underline over 280ms on hover and focus-visible.
+- Motion: prefers-reduced-motion: reduce — no scales, draws, pops or staggers; everything at rest; color/border hovers stay. Use CSS @media in index.css plus Motion&#39;s useReducedMotion in components.
+- Imagery: Bright real photography, all six made for this template in one consistent style: sunlit empty classrooms and play spaces — never any children&#39;s faces or bodies; toys and tiny chairs do the talking. Teacher portraits are AI-generated fictional people (warm, kneeling-height energy) — placeholders a real school swaps for its own staff photos. No readable text or signage. Every photo uses object-fit cover with the object-position given under Assets, 16px corners, no shadow; photos on Warm White get a 1px Rule outline. Captions in Nunito 13px Slate. Drawn in code: the favicon, the sun glyph, timeline dots, the sticker and chips. Icons: lucide-react only, stroke width 1.75.
+
+## Pages &amp; Sections
+### School (`index.html`)
+1. **Content file and copy rules** — All copy below is written for the default values ([SCHOOL] = Bluebird Garden Preschool, [CITY] = Boulder, Colorado, [FOCUS] = play-based learning with real mud, [RATIO_NOTE] = 1:8 in every room, 1:6 for toddlers). Put every string and number in src/content.ts and render from it. If any variable value differs, rewrite the hero, all three programs, the six timeline stops, teacher lines, tuition, FAQ and tour copy so they are specific and believable for the new school, keeping the same structure and counts. All teachers, families and figures are invented; no children appear in any photo. Facts: address &#39;47 Sunflower Lane, [CITY]&#39; invented; phone (303) 555-0169; hours Mon–Fri 8:00–15:30, tours Tue/Thu 9:00 or 10:00; ages 2–5; [RATIO_NOTE]; outdoor playground rain-or-shine; snacks included, lunch from home; licensing described generically (&#39;state-licensed, copies at the front desk&#39;). Programs: &#39;Seedlings (age 2)&#39; &#39;mornings of songs, sensory play and heroic snack efforts&#39; ratio 1:6, Tue/Thu or Mon–Wed–Fri; &#39;Sprouts (ages 3–4)&#39; &#39;stories, building, the mud kitchen and its diplomacy&#39; ratio 1:8, three or five days; &#39;Blossoms (pre-K, ages 4–5)&#39; &#39;letters via treasure hunts, numbers via markets, kindergarten readiness without the drill&#39; ratio 1:8, five days. Day timeline (stop · note): &#39;8:00 Arrival &amp; free play&#39; &#39;the room warms up one backpack at a time&#39;; &#39;9:00 Circle time&#39; &#39;songs, calendar, one very important weather report&#39;; &#39;9:30 Choice centers&#39; &#39;art, blocks, drama, and the science table&#39;&#39;s current experiment&#39;; &#39;10:30 Outdoor play&#39; &#39;rain means puddles; we have the boots&#39;; &#39;11:30 Lunch&#39; &#39;from home, at tiny tables, with astonishing opinions&#39;; &#39;12:30 Story &amp; rest&#39; &#39;quiet bodies, quiet books, some heroic napping&#39;; &#39;14:30 Pickup&#39; &#39;one sticker, one story, one muddier child&#39;. Teachers: &#39;t-marisol.webp&#39; &#39;Marisol Vega (fictional)&#39; &#39;lead teacher, Blossoms&#39; &#39;twelve years; can de-escalate a block dispute at forty paces&#39;; &#39;t-derek.webp&#39; &#39;Derek Nkemdirim (fictional)&#39; &#39;lead teacher, Sprouts&#39; &#39;former park ranger; the mud kitchen is his legacy&#39;; &#39;t-hana.webp&#39; &#39;Hana Yoon (fictional)&#39; &#39;lead teacher, Seedlings&#39; &#39;fluent in toddler, which is harder than it sounds&#39;. Tuition (per month): &#39;Two mornings (Seedlings)&#39; &#39;$420&#39;; &#39;Three mornings&#39; &#39;$580&#39;; &#39;Five mornings (any age)&#39; &#39;$860&#39;; &#39;Full days, three per week&#39; &#39;$1,090&#39;; &#39;Full days, five per week&#39; &#39;$1,450&#39;; caption &#39;Sibling discount 10%; scholarships available — ask on the tour, it&#39;&#39;s a two-line form.&#39; FAQs: &#39;Does my child need to be potty-trained?&#39; &#39;No. Seedlings especially; we keep a very calm changing station and zero embarrassment.&#39;; &#39;What about naps?&#39; &#39;Rest time after lunch for all rooms; cots, sheets from home, back-rubs for the brave.&#39;; &#39;What food is provided?&#39; &#39;Morning and afternoon snack; lunch comes from home (nut-free tables, we label everything).&#39;; &#39;My child clings at drop-off.&#39; &#39;Normal and welcome — we have a goodbye window routine; most days it takes four minutes, some days eleven, both fine.&#39;; &#39;Screens?&#39; &#39;One shared projector for Friday films, otherwise the screens are windows.&#39;
+   Layout: n/a
+   Motion: n/a
+2. **Header** — Left: the wordmark &#39;[SCHOOL]&#39; (Baloo 700 18px) over &#39;Ages 2–5 · [CITY]&#39; (10px uppercase Slate) linking ./index.html. Right nav (Nunito 600 14px): &#39;Programs&#39; → #programs, &#39;A day here&#39; → #day, &#39;Teachers&#39; → #teachers, &#39;Tuition&#39; → #tuition; a small Crayon &#39;Book a tour&#39; → #tour. Under 800px: wordmark + tour button.
+   Layout: Sticky top, height 72px, Warm White/95% blur, Rule border.
+3. **Hero** — Two columns. Left: eyebrow &#39;PLAY-BASED · AGES 2–5 · [CITY]&#39;; H1 &#39;Small people,&#39; / &#39;*big mornings.*&#39; Lead (max-width 500px): &#39;[SCHOOL] is [FOCUS] — three rooms, tiny ratios ([RATIO_NOTE]), and teachers who explain the day in stickers and complete sentences.&#39; Primary &#39;Book a tour&#39; → #tour and secondary &#39;See a day here&#39; → #day; trust row: &#39;[RATIO_NOTE]&#39;; &#39;Outdoor play, rain or shine&#39;; &#39;Tours Tue &amp; Thu mornings&#39;. Right: room-play.webp (4:3) with the caption &#39;The block corner, before the architects arrive&#39;.
+   Layout: Warm White background, vertical padding 104px top; left 6 cols, right 5 cols offset 1.
+4. **Programs** — Section id=&#39;programs&#39;. Eyebrow &#39;THREE ROOMS&#39; and H2 &#39;Programs by age, gently ambitious.&#39; Three ProgramCards (age badge, name, three-line rhythm description, ratio pill, days pill): the roster. Caption: &#39;All rooms share the playground, the garden and the snack schedule — the mud is communal.&#39;
+   Layout: Milkyway background. Three columns 24px gap; cards on Card Rule-bordered with age badges in Skymist circles.
+5. **Day timeline** — Section id=&#39;day&#39;. Eyebrow &#39;A DAY HERE&#39; and H2 &#39;From backpacks to stickers.&#39; The horizontal DayTimeline: seven stops (dot, time, name, note) with the drawing base line; lunch highlighted in Crayon. Under 760px the timeline becomes vertical with a left rail.
+   Layout: Warm White background; the timeline spans the container; stops in a scrollable row on tablet.
+6. **Teachers** — Section id=&#39;teachers&#39;. Eyebrow &#39;THE TEACHERS&#39; and H2 &#39;Three people your child will name nightly.&#39; TeacherCards (portrait 4:3 hover scale, name, role, one-liner): the roster. A note: &#39;All leads hold early-childhood credentials and current first-aid (invented details; copies at the front desk).&#39;
+   Layout: Milkyway background. Three columns 24px gap; portraits Rule-outlined.
+7. **Tuition and FAQ** — Section id=&#39;tuition&#39;. Eyebrow &#39;TUITION, PLAINLY&#39; and H2 &#39;MONTHLY RATES, NO SURPRISES.&#39; Tuition rows (schedule · figure) hairline-divided from the roster with the caption. Section (continued) FAQ: five accordions (question Baloo 700 17px, answer 15.5px / 1.7) from the roster.
+   Layout: Warm White background; tuition max-width 640px; FAQ max-width 720px below.
+8. **Tour form and footer** — Section id=&#39;tour&#39;. Eyebrow &#39;BOOK A TOUR&#39; and H2 &#39;Twenty minutes, your child welcome.&#39; TourForm on Card: DayChips (Tue/Thu, 9:00 or 10:00 as two groups of chips); AgeSelect (2 / 3 / 4 / 5); name + phone; primary &#39;Request the tour&#39; with caption &#39;Saved in this browser — the real page emails the school. Nothing is sent here.&#39; Booked: the Crayon sticker, &#39;We can&#39;&#39;t wait to meet [NAME] (and their grown-up).&#39; day/time echo, &#39;Change my tour&#39; pre-filled; persisted in localStorage. Footer (Skydeep→deep gradient or solid, bone text): wordmark, &#39;47 Sunflower Lane, [CITY]&#39;, (303) 555-0169 tel:, hello@ + emailDomain; hours; bottom line &#39;© [SCHOOL]. Licensed, loved, occasionally muddy.&#39;
+   Layout: Milkyway section for the tour (panel max-width 600px); footer solid Skydeep, three-part row.
+
+## Assets
+- image: Template photos made for this design (free to redistribute with the template). Download each with curl -L -o into public/images/: https://media.vibefather.ai/assets/3c706d5d-2ab2-4098-b3c2-0d76cbe48dc1/room-play.webp → public/images/room-play.webp (Hero; alt &#39;A bright preschool room with a block corner and art easels&#39;); https://media.vibefather.ai/assets/3c706d5d-2ab2-4098-b3c2-0d76cbe48dc1/t-marisol.webp → public/images/t-marisol.webp (Teacher card; alt &#39;Marisol Vega, a fictional preschool teacher&#39;); https://media.vibefather.ai/assets/3c706d5d-2ab2-4098-b3c2-0d76cbe48dc1/t-derek.webp → public/images/t-derek.webp (Teacher card; alt &#39;Derek Nkemdirim, a fictional preschool teacher&#39;); https://media.vibefather.ai/assets/3c706d5d-2ab2-4098-b3c2-0d76cbe48dc1/t-hana.webp → public/images/t-hana.webp (Teacher card; alt &#39;Hana Yoon, a fictional preschool teacher&#39;); https://media.vibefather.ai/assets/3c706d5d-2ab2-4098-b3c2-0d76cbe48dc1/room-art.webp → public/images/room-art.webp (Programs side; alt &#39;An art easel with washable paints at child height&#39;); https://media.vibefather.ai/assets/3c706d5d-2ab2-4098-b3c2-0d76cbe48dc1/yard-mud.webp → public/images/yard-mud.webp (Trust/day side; alt &#39;A playground with a mud kitchen and rain boots&#39;). Six files in total.
+- image: Write ASSETS.md at the project root with a table: path, source URL, author, license — one row for each photo (source &#39;media.vibefather.ai, made for this template&#39;, author &#39;VibeFather&#39;, license &#39;Distributed with the template&#39;), plus rows for @fontsource/baloo-2 and @fontsource-variable/nunito-sans (OFL-1.1) and lucide-react (ISC). Teacher portraits are AI-generated fictional people per the portrait rules; NO children appear in any photo — classrooms and yards stay empty.
+- icon: lucide-react only: Sun, Blocks, Palette, CloudRain, Utensils, BookOpen, Smile, Check, Plus. Stroke width 1.75, 16–24px, color inherits. The sun glyph, timeline dots, the SEE YOU SOON sticker and favicon are drawn SVG. public/favicon.svg: viewBox 0 0 32 32, a 32x32 rect rx 9 filled #3A6EA5, a Card (#FFFFFF) bird glyph with a Crayon (#EE8B4A) sun dot. No other logo: the school name is always set as type.
+- font: Install @fontsource/baloo-2 and @fontsource-variable/nunito-sans and import them in src/fonts.ts as listed in Setup. Vite bundles the woff2 files into dist/.
+- image: Drawn in code: the sun glyph, timeline dots and rail, the sticker, chips and the favicon. No other bitmaps beyond the six photos; no illustrations; no map tiles.
+
+## Don&#39;ts
+- No backend, no form submission, no fetch to any API: the tour request saves in the browser only (localStorage) and says so; tel: links are built from the phone digits.
+- All links on this single page are anchors (./index.html#programs, #day, #teachers, #tuition, #tour) plus the footer mailto.
+- No children&#39;s faces or identifiable children in any photo — classrooms and yards stay empty; only the three teacher portraits show people, as AI-generated fictional adults.
+- Self-host everything: fonts through Fontsource, icons as npm packages or inline SVG, images downloaded into public/images/. No CDN &lt;script&gt; or &lt;link&gt; tags, no Google Fonts, no analytics.
+- Production build: minified, no source maps, no src/ copied into dist/, single command npm run build, output in dist/ under 10 MB.
+- No real schools, licensing bodies or their marks; licensing described generically; no real addresses.
+- No dates or years anywhere; day chips are weekday-named; the site never shows today&#39;s date.
+- Never mention VibeFather or any other brand inside the site except the optional credit footer link; all copy is invented US English.
+- Respect prefers-reduced-motion: no scales, draws, pops or staggers; everything at rest; color/border hovers stay.
+- The page must work at 1440x900 desktop and 390x844 mobile with zero console errors; chips, selects and the form work with keyboard only and visible focus rings.
+- Keep copy teacher-warm: no lorem, no academic jargon; every rate, hour and ratio lives in src/content.ts.
+
+---
+— Prompt by VibeFather · https://vibefather.ai/t/preschool-website · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

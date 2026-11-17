@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obsidian architecture design studio | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Obsidian architecture design studio</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>Create a single-page architecture / design studio landing page using React, Vite, TypeScript, and Tailwind CSS. The page is a fullscreen hero with a looping background video, overlaid navigation, headline, and two staggered project cards.
+
+---
+
+**TECH STACK:**
+- React 18 + TypeScript + Vite
+- Tailwind CSS 3
+- lucide-react (icons: Grid3X3, Menu, X)
+- No other dependencies
+
+---
+
+**FONT:**
+- Load &quot;Lexend&quot; from `https://db.onlinewebfonts.com/c/42dbf00de1681d38477679d3eadad56a?family=Lexend` via a `&lt;link&gt;` in index.html
+- In tailwind.config.js, extend fontFamily with: `vilsuve: [&#39;Lexend&#39;, &#39;sans-serif&#39;]`
+
+---
+
+**LOGO (inline SVG, white, 24x24):**
+```svg
+&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot;&gt;
+&lt;path d=&quot;M 156 0 C 211.228 0 256 44.772 256 100 L 256 256 L 100 256 C 44.772 256 0 211.228 0 156 L 0 0 Z M 80 80 C 80 133.019 122.981 176 176 176 C 176 122.981 133.019 80 80 80 Z&quot; /&gt;
+&lt;/svg&gt;
+```
+Use this as a React component `&lt;Logo className=&quot;w-6 h-6 text-white&quot; /&gt;` (uses `fill=&quot;currentColor&quot;`).
+
+---
+
+**BACKGROUND VIDEO:**
+- URL: `https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260624_054830_07627566-fd88-4b82-9ee8-b5d78b1c4f36.mp4`
+- Attributes: autoPlay, muted, loop, playsInline
+- Positioned: absolute inset-0, w-full h-full, object-cover
+- Parent container: relative h-screen w-full overflow-hidden bg-black
+
+---
+
+**LAYOUT STRUCTURE (all within the fullscreen container):**
+
+1. **Navigation bar** (z-10, relative):
+- Left: Logo + desktop nav links (&quot;Work&quot; active/white, &quot;Studio&quot; and &quot;Connect&quot; white/70 with hover:white)
+- Right: &quot;Enter&quot; text (desktop only) + hamburger Menu icon
+- Padding: px-5 sm:px-6 md:px-12, py-5 md:py-6
+- Desktop nav links hidden on mobile; hamburger shows on mobile (md:hidden), also visible on desktop
+
+2. **Main content area** (flex-1, relative, same horizontal padding):
+- **Hero text block** (top-left, pt-4 sm:pt-8 md:pt-16, max-w-lg):
+- H1: &quot;Shape your\nbold spaces&quot; - font-vilsuve, text-3xl sm:text-4xl md:text-6xl lg:text-7xl, text-white, leading-[0.95], tracking-tight
+- Paragraph: &quot;Designing bold forms, sculpting purposeful structures, and building a timeless legacy for all.&quot; - text-white/60, text-xs sm:text-sm md:text-base, max-w-xs, leading-relaxed
+- Button: &quot;Our Projects&quot; with Grid3X3 icon - border border-white/30, rounded-full, px-5 sm:px-6 py-2.5 sm:py-3, hover:bg-white/10
+
+- **Two staggered cards** (absolute bottom-right):
+- Container: absolute bottom-6 sm:bottom-8 md:bottom-12 right-5 sm:right-6 md:right-12
+- Grid: grid grid-cols-2 gap-3 sm:gap-4 md:gap-5
+- Card 1: col-start-1 row-start-1, self-end, w-36 sm:w-44 md:w-52 lg:w-60
+- Image: `https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260624_052633_1cc62234-04fe-4fb5-905e-66254dd3c5db.png&amp;w=1280&amp;q=85`
+- Label: &quot;CRAFT&quot; (uppercase, text-white/60, text-[10px] sm:text-xs)
+- Title: &quot;Spaces shaped with intention.&quot; (text-sm sm:text-base md:text-lg, font-semibold)
+- Grid3X3 icon bottom-right (text-white/70)
+- Card 2: col-start-2 row-start-2, w-36 sm:w-44 md:w-52 lg:w-60
+- Image: `https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260624_052653_54120660-1330-4f38-92ab-a6ba7ac15397.png&amp;w=1280&amp;q=85`
+- Label: &quot;ARCVAULT&quot; (same style)
+- Title: &quot;Form in Stone&quot; (text-base sm:text-xl md:text-2xl, font-semibold)
+- Grid3X3 icon bottom-right
+- Both cards: rounded-xl sm:rounded-2xl, aspect-square, gradient overlay (bg-gradient-to-t from-black/60 via-black/20 to-transparent), content justified to bottom
+
+- **Floating labels** (lg only, absolute positioned on background):
+- &quot;Concrete Atrium / 282 M&quot; at top-[25%] right-[30%] - small white dot + text-xs
+- &quot;Brutalist Arc / 67%&quot; at top-[45%] right-[15%] - same style
+
+- **Scroll indicator** (absolute bottom-8 left-1/2, hidden md:flex):
+- Text &quot;Scroll&quot; - text-white/40, text-[10px], uppercase, tracking-[0.3em], vertical writing mode (writingMode: &#39;vertical-rl&#39;), rotated 180deg
+
+3. **Mobile menu overlay** (fixed inset-0 z-50):
+- Toggled by `menuOpen` state
+- Backdrop: bg-black/90 backdrop-blur-xl, opacity transition 500ms
+- Content slides in from top (-translate-y-8 to translate-y-0), 500ms ease-out
+- Header: Logo left, X close button right
+- Links: &quot;Work&quot;, &quot;Studio&quot;, &quot;Connect&quot;, &quot;Enter&quot; - text-4xl, font-vilsuve, font-light, staggered entrance (each link delayed 75ms apart starting at 150ms), border-b border-white/10
+- Footer: &quot;Crafting bold spaces for an intentional world.&quot; - text-white/40 text-xs, delayed 450ms
+- pointer-events-none when closed, pointer-events-auto when open
+
+---
+
+**CSS (index.css):**
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+No additional custom CSS needed.
+
+---
+
+**KEY DESIGN DETAILS:**
+- Entire page is black with the video covering the background
+- All text is white with various opacity levels (white, white/70, white/60, white/50, white/40)
+- Fully responsive: mobile-first breakpoints at sm, md, lg
+- Cards use a CSS grid stagger pattern (not absolute positioning relative to each other)
+- Transitions on hover states and menu animations
+- No scrolling on the page (h-screen overflow-hidden)</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

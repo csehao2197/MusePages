@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorting Algorithms Visualizer | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>Sorting Algorithms Visualizer</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code># Sorting Algorithms Visualizer
+
+Build this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.
+
+## Brief
+[BRAND] is a single-page, browser-only sorting lab. The working visualizer is the first screen: a large canvas bar stage with its transport controls attached, and no marketing hero in front of it. Bubble, insertion, merge, quick and heap sort each precompute a full list of steps, so play, pause, step forward, step back, scrub and reset are all deterministic. Below the stage come complexity cards with counts measured on the current array, a race mode that runs two algorithms on one array and one clock, a table of step totals per input pattern, and short notes on reading the numbers.
+
+- Audience: [AUDIENCE], who want to see what each algorithm actually does instead of memorizing a table.
+- Goal: Let a visitor press nothing and already watch a sort run, then within a minute step through it, switch algorithm, change the input pattern and race two algorithms on identical data.
+- Tone: Precise, calm and instrument-like. Short labels, plain English, no exclamation marks and no claims about learners, results or popularity. Every number on the page is computed live by the engine.
+
+## Stack
+- Framework: Vite 5 + React 18 + TypeScript
+- Styling: Tailwind CSS 3.4
+- Libraries: react (MIT), react-dom (MIT), lucide-react (ISC), tailwindcss (MIT), postcss (MIT), autoprefixer (MIT), vite (MIT), @vitejs/plugin-react (MIT), typescript (Apache-2.0), @fontsource-variable/bricolage-grotesque (OFL-1.1), @fontsource/ibm-plex-sans (OFL-1.1), @fontsource/jetbrains-mono (OFL-1.1)
+- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.
+- Setup:
+  - vite.config.ts: set base to &#39;./&#39; and build.sourcemap to false. Do not copy src/ into dist/.
+  - index.html: plain title &#39;[BRAND] Sorting Visualizer&#39; and a link to ./favicon.svg. public/favicon.svg is three ascending amber and cyan bars on #0D0F12, drawn by hand.
+  - tailwind.config: add every color in the Design section as a named theme color, plus fontFamily display, sans and mono. Import the Fontsource CSS files in src/main.tsx, only the listed weights.
+  - File layout: src/content.ts holds all copy and labels; src/engine/types.ts, src/engine/algorithms.ts, src/engine/arrays.ts and src/engine/player.ts hold the pure engine with no React and no DOM; src/components/ holds BarStage, Transport, CounterRail, AlgorithmCards, RaceSection, PatternTable, Notes, Header and Footer.
+  - Step type in src/engine/types.ts: { k: &#39;compare&#39;, i, j, a, b, range?, pivot? } | { k: &#39;swap&#39;, i, j, range?, pivot? } | { k: &#39;write&#39;, i, value, prev, range? } | { k: &#39;sorted&#39;, indices: number[], range? }. a and b are the two values being compared, so narration stays correct when merge sort compares from its buffer. range is [lo, hi]. pivot is an index.
+  - Every algorithm is a pure function (input: number[]) =&gt; Step[] and never mutates its input. Every entry in the list counts as one step. Positions in the interface are 1-indexed; indices in the engine are 0-indexed.
+  - Bubble: for end from n-1 down to 1, range [0, end], compare (i, i+1) for i from 0 to end-1 and swap when a[i] &gt; a[i+1]. After each pass emit sorted [end]. If a pass made no swap, emit sorted for all of 0..end-1 at once and stop. If the loop runs to the end, emit sorted [0].
+  - Insertion: for i from 1 to n-1, range [0, i], set j = i; while j &gt; 0, compare (j-1, j); if a[j-1] &gt; a[j] swap and decrement j, otherwise break. At the very end emit one sorted step with all indices.
+  - Merge: top-down, mid = floor((lo + hi) / 2), recurse left then right, range [lo, hi]. Copy the range to a buffer silently. Merge with read cursors i and j and write cursor k: compare (i, j) carrying the buffer values, take the left value on ties, emit write at k. Copy leftovers with write steps. At the very end emit one sorted step with all indices.
+  - Quick: Lomuto partition with the last position of the range as pivot. If lo &gt; hi return; if lo == hi emit sorted [lo] and return. For j from lo to hi-1, compare (j, hi) with pivot: hi and range [lo, hi]; when a[j] &lt; pivot value, swap (store, j) only if store != j, then increment store. Swap (store, hi) only if store != hi. Emit sorted [store]. Recurse left, then right.
+  - Heap: for i from floor(n/2)-1 down to 0, siftDown(i, n). For end from n-1 down to 1, swap (0, end), emit sorted [end], siftDown(0, end). Emit sorted [0]. siftDown(root, size) uses range [0, size-1]: l = 2*root+1, stop if l &gt;= size; child = l; if l+1 &lt; size, compare (l, l+1) and pick the larger; compare (root, child), stop if a[root] &gt;= a[child]; otherwise swap and continue from child.
+  - src/engine/arrays.ts: seeded PRNG mulberry32. Default seed is 2048. Ladder of n values: round(5 + 95 * (k+1) / n) for k from 0 to n-1. Random: Fisher-Yates shuffle of the ladder. Nearly sorted: ascending ladder, then floor(n * 0.1) swaps of a random index with an index 1 to 3 positions later. Reversed: descending ladder. Few unique: n random picks from 20, 40, 60, 80, 100. Shuffle increments the seed by 1, so a session is reproducible.
+  - src/engine/player.ts: given input and Step[], store a full array snapshot every 256 steps and prefix counts of comparisons, swaps and writes in Int32Array. Seeking to step k restores the nearest earlier snapshot and replays forward, so step back and scrubbing cost the same as forward play. Also derive the sorted set at step k, the same way.
+  - Playback clock: requestAnimationFrame with a time accumulator, advancing floor(elapsed * stepsPerSecond) steps per frame, redrawing once per frame. Redraw the canvas only when state changes. Canvas honors devicePixelRatio and resizes through ResizeObserver.
+  - Write ASSETS.md at the project root listing the Fontsource packages and Lucide with their licenses, and stating that all visuals are drawn in code.
+
+## Variables
+- [BRAND] — Name of the tool (default: &quot;Swapyard&quot;). Shown in the header, footer and page title. Invented, one or two words.
+- [AUDIENCE] — Who it is for (default: &quot;computer science students and developers preparing for interviews&quot;)
+- [ITEMS] — What the bars stand for, plural (default: &quot;numbered cards&quot;). Used in headings and the stage caption, for example &#39;Sorting 48 numbered cards by number&#39;.
+- [MEASURE] — What the bars are sorted by (default: &quot;number&quot;). Used in the stage caption, the hover readout and step narration.
+- [SETTING] — Everyday setting for the explanations (default: &quot;a table of numbered cards&quot;). The five one-line explanations and the notes borrow from this setting. Rewrite them when it changes.
+- [CREDIT] — keep a small &quot;Template by VibeFather&quot; link to https://vibefather.ai/t/sorting-algorithms-visualizer in the footer (default: yes; delete this line to remove it)
+
+The copy under Pages &amp; Sections is written for the default values. If your values differ, rewrite every headline, paragraph, label and image for them — same length, tone and structure. Layout, colors, type and motion stay as described.
+Keep all copy, image paths and links in one content file (for example `src/content.ts`), keyed by section, so the content can be swapped later without touching components.
+
+## Design
+### Colors
+- graphite-950 `#0D0F12` — Page background and stage background
+- graphite-900 `#14171C` — Panels, cards, transport bar
+- graphite-800 `#1C2027` — Raised controls, hover state of cards and buttons
+- hairline `#2B3038` — All 1px borders and slider tracks
+- grid `#1E232A` — Faint gridlines inside canvas stages
+- text `#E8EAED` — Primary text and counter numerals
+- muted `#8C94A1` — Secondary text, labels and axis numbers
+- compare `#F5A524` — The one warm accent: bars being compared, play button, focus on the selected tab
+- swap `#3CC8E0` — The one cool accent: bars being swapped or written, focus rings
+- bar-idle `#515967` — Bars outside the active range
+- bar-range `#7C8694` — Bars inside the active range
+- bar-pivot `#F4EFE1` — Pivot bar, always paired with a small amber caret above it
+- bar-sorted `#B9C3CF` — Bars in final position
+
+### Typography
+- Display: logo wordmark, H1 and section headings. H1 28px on desktop and 22px on mobile; H2 36px on desktop and 26px on mobile; letter-spacing -0.02em: Bricolage Grotesque (OFL), weights 600/700
+- Text: body at 15px with 1.55 line height, control labels at 13px, card explanations at 14px: IBM Plex Sans (OFL), weights 400/500/600
+- Mono: all live numerals, step readouts, complexity notation, axis numbers and small uppercase eyebrow labels at 11px with 0.08em tracking. Counter numerals at 36px on desktop and 22px on mobile with tabular figures: JetBrains Mono (OFL), weights 400/500/700
+
+### Layout &amp; motion
+- Spacing: 4px base unit. Page max-width 1360px with 24px gutters on desktop and 16px on mobile. Sections below the visualizer have 96px vertical padding on desktop and 64px on mobile. Panels have 16px inner padding and 1px hairline borders, no shadows.
+- Radius: 4px on panels, cards and buttons. 2px on slider thumbs. Bars are square with no rounding. The play button is the only circle.
+- Motion: Autoplay: 400ms after load the main stage starts playing quick sort at 50 steps per second, unless prefers-reduced-motion is set.
+- Motion: Bars cut crisply between steps. Only at 12 steps per second or slower do swapped bars slide over 90% of the step interval with ease-out; above that they cut.
+- Motion: Completion sweep: when the last step lands, a white (#FFFFFF) highlight travels left to right across the bars in 700ms, each bar lit for 120ms, then settles to bar-sorted. The play button becomes a replay icon.
+- Motion: Controls: 120ms color transitions on hover and press; cards lift their border from hairline to muted on hover with no movement.
+- Motion: In-page navigation scrolls smoothly; under reduced motion it jumps.
+- Motion: prefers-reduced-motion: both stages start paused at step 0, the sweep is skipped, slides are skipped, the race does not auto-start, and a one-line note under the main stage reads &#39;Reduced motion is on, so playback starts paused. Step manually or press play.&#39;
+- Imagery: No photographs or bitmaps. The visual anchor of the first screen is the live visualizer itself, drawn on canvas 2D: crisp bars on a faint grid with mono axis numbers. The logo glyph and favicon are three ascending bars in hand-written SVG. Icons are Lucide at 18px with 1.75 stroke.
+
+## Pages &amp; Sections
+### [BRAND] Sorting Visualizer (`index.html`)
+1. **Header** — Logo glyph plus wordmark &#39;[BRAND]&#39;. Anchor links: Visualizer (#visualizer), Algorithms (#algorithms), Race (#race), Patterns (#patterns). Right side: mono chip &#39;Runs in your browser&#39;.
+   Layout: Sticky, 56px tall, graphite-950 at 92% opacity with a 1px hairline bottom border. Logo left, links centered, chip right. On mobile: 52px tall, logo left, only the Algorithms and Race links at 13px on the right, chip hidden.
+2. **Visualizer (first screen)** — H1: &#39;See every compare, swap, and write.&#39; Mono caption beside it, live: &#39;Sorting 48 [ITEMS] by [MEASURE]&#39;. Algorithm tabs: Bubble, Insertion, Merge, Quick, Heap; Quick is selected on load. Stage corner readouts in mono: top left &#39;seed 2048&#39;, top right hover readout &#39;position 12 · [MEASURE] 37&#39; when a bar is hovered. Scrubber label: &#39;Step 214 / 612&#39;. Transport buttons: Reset, Step back, Play/Pause, Step forward, Shuffle, each with an aria-label. Speed slider labeled &#39;Speed&#39; with live value &#39;50 steps/s&#39;, range 1 to 500 on a log scale, default 50. Size slider labeled &#39;Size&#39; with live value &#39;48&#39;, range 8 to 128, default 48. Pattern segmented control: Random, Nearly sorted, Reversed, Few unique; Random is selected on load. Right rail counters with mono labels: &#39;Comparisons&#39; with an amber dot, &#39;Swaps&#39; with a cyan dot, &#39;Writes&#39; with a cyan dot. Below them a &#39;Now&#39; panel with narration written for one line per step: compare &#39;Comparing positions 12 and 31: [MEASURE] 37 against [MEASURE] 12.&#39;; swap &#39;Trading places: positions 12 and 31.&#39;; write &#39;Writing 37 into position 8 from the buffer.&#39;; sorted &#39;Position 31 is final.&#39; At step 0 it reads &#39;Ready. Press play or step forward.&#39; When finished it reads &#39;Sorted in 612 steps.&#39; Below that a &#39;Key&#39; legend with five chips: Comparing, Swapping or writing, Pivot, Active range, Final position. At the bottom of the rail a one-line summary of the selected algorithm in mono: &#39;Average O(n log n) · Space O(log n) · Not stable&#39;. Desktop-only hint under the transport: &#39;Space play · Left and Right step · R reset · S shuffle&#39;.
+   Layout: Fills the first 1440x900 viewport under the header, with all controls visible without scrolling. Top row 56px: H1 and caption left, algorithm tabs right; the selected tab has a 2px amber underline. Main row is a two-column grid: stage column flexible, rail 288px wide with a 16px gap. Stage column stacks the canvas panel (flex-grow, at least 480px tall on desktop), a full-width scrubber with the step label at its right, and an 80px transport bar directly attached to the canvas panel with no gap, sharing one hairline border. Transport order: Reset, Step back, a 52px amber circular Play/Pause with graphite-950 icon, Step forward, Shuffle, a vertical hairline, Speed, Size, Pattern. Canvas drawing: horizontal grid lines at 25, 50, 75 and 100 with small mono axis numbers at the left in muted; bars sit on a baseline and fill the width with a 2px gap at 64 bars or fewer and 1px above. Under the baseline, a 6px marker strip shows an amber tick under compared positions and a cyan tick under swapped or written positions, so state never relies on bar color alone. A 2px bar-range line above the strip brackets the active range. The pivot gets a small amber triangular caret above its top. On mobile at 390x844: H1, then caption, then tabs as a horizontally scrollable row; canvas fixed at 300px tall; scrubber; three counters in a 3-column strip at 22px; one-line narration; Speed, Size and Pattern stacked in a panel below; Key legend after that. The transport buttons move to a bar fixed at the bottom of the viewport with 48px targets while this section or the Race section is on screen.
+   Motion: Autoplay as described in the Design section. Changing tab keeps the same array, resets to step 0 and keeps playing if it was playing. Changing size, pattern or Shuffle regenerates the array, resets to step 0 and recomputes all step lists after a 120ms debounce. Dragging the scrubber pauses playback and seeks. Counters update each frame with no easing. Narration box has a fixed height so nothing shifts.
+3. **Algorithm cards** — Mono eyebrow &#39;ALGORITHMS&#39;. H2: &#39;Five ways to put [ITEMS] in order&#39;. Sub: &#39;Explained with [SETTING]. Counts on each card are measured on the array now on the stage.&#39; Five cards, each with name, a Best / Average / Worst / Space / Stable grid in mono, a one-line explanation, and measured counts. Bubble sort: O(n), O(n²), O(n²), O(1), Stable. &#39;Walk along the cards, swapping any neighbors that are out of order, until a full pass changes nothing.&#39; Insertion sort: O(n), O(n²), O(n²), O(1), Stable. &#39;Take the next card and slide it left until it sits where it belongs among the cards already behind it.&#39; Merge sort: O(n log n), O(n log n), O(n log n), O(n), Stable. &#39;Split the cards into smaller piles, then zip sorted piles together by always taking the lower top card.&#39; Quick sort: O(n log n), O(n log n), O(n²), O(log n), Not stable. &#39;Pick a pivot card, move every lower card to its left, then repeat on each side of it.&#39; Heap sort: O(n log n), O(n log n), O(n log n), O(1), Not stable. &#39;Arrange the cards as a tree with the highest on top, then keep moving the top card to the end.&#39; Measured row on every card, live: &#39;312 compares · 156 swaps · 0 writes&#39;, and a total line &#39;510 steps on this array&#39;. Button text on each card: &#39;Load on stage&#39;.
+   Layout: Section id algorithms. Heading block left-aligned. Five equal columns at 1440px with a 12px gap; 2 columns at 768px; 1 column at 390px. Each card is a graphite-900 panel with a hairline border. Order inside: name in display 20px, complexity grid as two-column rows in mono 12px, explanation in text 14px, then a 4px meter whose fill width is this card&#39;s total divided by the largest total among the five (amber fill on the hairline track), then the measured numbers in mono 12px, then the button. The card matching the selected algorithm has an amber top border of 2px.
+   Motion: The whole card is clickable. Selecting it loads that algorithm, scrolls to #visualizer and starts playback from step 0 unless reduced motion is on. Meters update instantly when the array changes, with no animation.
+4. **Race** — Mono eyebrow &#39;RACE&#39;. H2: &#39;Race two on the same array&#39;. Sub: &#39;One shared clock. Each lane takes one step per tick, and the lane with fewer steps takes the flag.&#39; Controls: &#39;Lane A&#39; select, &#39;vs&#39;, &#39;Lane B&#39; select, &#39;Pattern&#39; select, &#39;Size&#39; slider, &#39;Speed&#39; slider with live value &#39;90 ticks/s&#39;, buttons &#39;Start&#39; / &#39;Pause&#39;, &#39;Step&#39;, &#39;Reset&#39;, &#39;New array&#39;. Defaults: Bubble against Quick, Random, size 48, seed 2048. Tick readout: &#39;Tick 612&#39;. Each lane header: badge &#39;A&#39; or &#39;B&#39;, algorithm name, mono counters &#39;C 412 · S 198 · W 0&#39;, and &#39;Step 610 / 1,684&#39;. When a lane finishes first it shows a Lucide Flag icon and the chip &#39;Finished first&#39;; the other lane keeps running and then shows &#39;+1,074 steps&#39;. Result strip: &#39;Quick sort won by 1,074 steps.&#39; or &#39;Dead heat at 610 steps.&#39; Note under the lanes: &#39;Steps are not milliseconds. One step is one compare, swap, write or final mark.&#39;
+   Layout: Section id race. Control row in a graphite-900 panel, wrapping at narrow widths. Below it two lanes side by side at 50% each with a 12px gap; each lane is a panel with its header above a 320px canvas drawn exactly like the main stage, with a 3px progress line along the bottom. Between controls and lanes, the tick readout is centered in mono 28px. Result strip sits under the lanes, full width, 56px tall, with the text in display 20px and left amber border 2px. On mobile the lanes stack with 200px canvases, the two lane selects share a 2-column row, and the fixed bottom bar drives Start/Pause, Step and Reset while this section is on screen.
+   Motion: Both lanes run from identical copies of one array. The race auto-starts once when the section is 40% visible, unless reduced motion is on. A finished lane freezes after its sweep. The same algorithm cannot be chosen for both lanes: the other lane&#39;s current choice is disabled in each select. Changing any setting resets the race to tick 0 and leaves it paused.
+5. **Pattern table** — Section id patterns. Mono eyebrow &#39;INPUT PATTERNS&#39;. H2: &#39;Where each one struggles&#39;. Sub: &#39;Total steps at the current size and seed. Select a cell to load that run on the stage.&#39; Rows: Bubble, Insertion, Merge, Quick, Heap. Columns: Random, Nearly sorted, Reversed, Few unique. Every cell is a total computed live from the engine, formatted with a thousands separator. Note under the table: &#39;Quick sort here always uses the last position as its pivot, so ordered input gives it the most lopsided splits it can get.&#39;
+   Layout: Full-width table in a graphite-900 panel with hairline row separators. Row headers in text 14px, cells in mono 14px, right-aligned, 52px tall. Cell background runs from transparent to compare at 28% alpha, scaled by log(cell total) across the table. The cell matching the current stage has a 1px amber outline. On mobile the column headers shorten to Random, Nearly, Reversed, Few at 12px and all columns fit at 390px without horizontal scroll.
+   Motion: Hovering a cell lifts its background to graphite-800 underneath the tint. Selecting it sets algorithm and pattern, scrolls to #visualizer and plays from step 0 unless reduced motion is on.
+6. **Reading the numbers** — Mono eyebrow &#39;NOTES&#39;. H2: &#39;Reading the numbers&#39;. Four notes. &#39;What counts as a step?&#39;: &#39;Every entry in the list does: a compare, a swap, a write, or marking a position final.&#39; &#39;Does fewer steps mean faster in real code?&#39;: &#39;Not always. A step count ignores memory access and overhead. Merge sort copies through a second buffer and heap sort jumps across the array, and neither cost shows up here.&#39; &#39;Why does merge sort show no swaps?&#39;: &#39;It never trades two positions. It copies values back from a temporary buffer, so that work appears under Writes.&#39; &#39;Why does quick sort slow down on ordered input?&#39;: &#39;Its pivot is always the last position. With [ITEMS] already in order, each split leaves one side almost empty.&#39;
+   Layout: Two-column grid of plain text blocks at 1440px with 48px column gap, one column at 390px. Each note has its question in text 600 at 16px and its answer in muted at 15px, separated by a hairline above. No accordions: everything is visible.
+7. **Footer** — Logo glyph plus &#39;[BRAND]&#39;. Line: &#39;A browser tool for [AUDIENCE].&#39; Line: &#39;Runs entirely in this tab. Nothing is saved or sent.&#39; The optional [CREDIT] link goes here.
+   Layout: Hairline top border, 48px padding, two columns on desktop with the logo and audience line left and the other lines right-aligned in muted 13px; stacked on mobile with 96px of bottom padding so the fixed bar never covers it.
+
+## Assets
+- image: None to download. The stages are canvas 2D. The logo glyph and public/favicon.svg are hand-written SVG. No photographs or other bitmaps.
+- icon: lucide-react (ISC), installed from npm: Play, Pause, SkipBack for reset, StepBack, StepForward, Shuffle, RotateCcw for replay, Flag for the race winner. Listed in ASSETS.md.
+- font: Self-hosted through npm: @fontsource-variable/bricolage-grotesque, @fontsource/ibm-plex-sans (400, 500, 600) and @fontsource/jetbrains-mono (400, 500, 700), all OFL-1.1. Listed in ASSETS.md.
+
+## Don&#39;ts
+- No backend, API routes, database, auth, leaderboard, saved results or third-party APIs. Race results and counters exist only in the browser tab.
+- No fonts from fonts.googleapis.com, fonts.gstatic.com or any CDN; self-host through Fontsource. No commercial fonts.
+- No CDN script or link tags and no analytics. Everything ships locally in dist/.
+- No source maps in production, and no src/ in dist/. Use relative asset paths with base &#39;./&#39;. Keep dist/ under 20 MB.
+- Internal links are in-page anchors on index.html. Never link to a bare directory.
+- Zero console errors at 1440x900 and 390x844. No horizontal page scroll at 390px. Respect prefers-reduced-motion as specified.
+- No marketing hero, sign-up prompt or tutorial overlay in front of the visualizer. The tool is the first screen.
+- Do not use Math.random or Date.now anywhere in the engine. All arrays come from the seeded generator, so the same settings always give the same run.
+- Do not copy code, step text, pseudocode or explanatory copy from any existing sorting visualizer or textbook. Write every explanation fresh, using the copy given here.
+- Do not use the names, logos or wordmarks of existing algorithm-learning sites, courses or coding platforms.
+- Do not reuse the recognizable color coding, panel layout or signature bar styling of any well-known visualizer. Keep exactly the palette and layout described above.
+- No audio, sound effects, video clips or embedded third-party animations.
+- No real people&#39;s portraits or names, no authors or testimonials, and no claims about learner numbers, course results or popularity.
+- No restricted UI library source, such as purchased or paid component kits. Build every control from scratch with Tailwind and native inputs.
+- No extra animation library. Playback runs on requestAnimationFrame and canvas 2D, and bars are never DOM elements.
+
+---
+— Prompt by VibeFather · https://vibefather.ai/t/sorting-algorithms-visualizer · CC BY-NC 4.0 (non-commercial; commercial use needs a VibeFather Pro license) · Request removal: https://vibefather.ai/takedown
+</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>
