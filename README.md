@@ -30,7 +30,6 @@ MusePages 收集由 AI 根据原始需求生成的网站首页。同一个 promp
 | `npm run generate -- <prompt_scope> <display_model_name>` | 按编号、区间或 `All` 执行[页面生成工作流](#页面生成工作流)，第二个参数指定展示名称和输出目录 |
 | `npm run ai-generate -- <ai model>` | 执行[AI页面生成工作流](#ai页面生成工作流) |
 | `npm run dist` | 按发布选择执行[dist工作流](#dist工作流)，生成 `deploy\dist\MusePages` |
-| `npm run publish` | 将静态集合复制到 `deploy\site\MusePages` |
 | `npm run stats` | 从 `deploy\config.json` 更新 `deploy\stats.json`，按分类、展示模型及标签统计 |
 
 `generate` 已实现，配置与限制见[模型与发布配置](#模型与发布配置)。`ai-generate` 仍是待实现接口；现有 `dist` 使用按 prompt 文件名分组的 version 2 配置执行完整本地汇集，兼容迁移旧版数组配置，生成每个 prompt 一个轮播面板，按配置顺序展示选中模型；增量处理和作品详情页尚待实现。
@@ -48,11 +47,9 @@ websiteprompts.ai 使用站点地图与公开搜索索引核对覆盖，保留�
 | 命令 | 用途 |
 | --- | --- |
 | `npm run generate:sample` | 生成固定示例及截图，登记发布选项，不改当前网站 |
-| `npm run deploy:sync` | 扫描已有结果并补充发布选项，不发布 |
-| `npm run deploy:watch` | 持续监听生成结果并登记选项，按 Ctrl+C 停止 |
 | `npm run config` | Windows 终端交互勾选发布选项，仅保存配置 |
 
-交互选择使用 Python 标准库：↑↓ 移动、空格勾选、Enter 保存、Esc 或 Ctrl+C 取消，Home/End 跳到首尾。保存仅更新 `deploy\config.json` 的 `enabled`，保留 `deployed` 及其他字段；集合生成与复制分别运行 `npm run dist`、`npm run publish`。脚本与发布器共享写锁，并在保存时核对配置是否被其他进程修改。
+交互选择使用 Python 标准库：↑↓ 移动、空格勾选、Enter 保存、Esc 或 Ctrl+C 取消，Home/End 跳到首尾。保存仅更新 `deploy\config.json` 的 `enabled`，保留 `deployed` 及其他字段；集合生成运行 `npm run dist`。脚本与发布器共享写锁，并在保存时核对配置是否被其他进程修改。
 
 固定示例写入 `out\pages\001-destination-guide\unspecified\`；`unspecified` 表示模型未知，不能改名冒充已知模型。同步只登记含 HTML `index.html` 或声明 Next.js 依赖的 `package.json` 的目录，不证明其已完成或可发布。优先复用共享 npm workspace 依赖，缺少依赖时再安装；截图需要 Playwright Chromium。
 
@@ -75,7 +72,7 @@ websiteprompts.ai 使用站点地图与公开搜索索引核对覆盖，保留�
 
 集合采用暖白背景、深绿文字、衬线标题和响应式三列布局，以截图为主。面板以标签样式展示共享分类和最多两个模型标签；点击分类按分类筛选，点击模型标签按标签筛选。当前首页实现位于 `src\gallery\index.html`，发布器据此生成本地集合；作品详情页仍为目标设计。
 
-`dist` 同时生成 `collections\index.html`，供管理员核对已启用的全部模型页面：每个模型结果独立一张卡片，保留分类、标签与模型筛选，复用现有页面和截图；主页仍按 prompt 使用轮播。该预览页及 Collections 导航入口仅保留在 dist，`publish` 复制公开内容时排除根目录 `collections` 并移除该入口。
+`dist` 同时生成 `collections\index.html`，供管理员核对已启用的全部模型页面：每个模型结果独立一张卡片，保留分类、标签与模型筛选，复用现有页面和截图；主页仍按 prompt 使用轮播。生成目录包含该预览页及 Collections 导航入口，上传前须自行确认公开范围。
 
 网站的语言为全英文。不允许有任何其他语言。
 
@@ -120,7 +117,7 @@ node src\workflows\script\generate-preview.mjs out\pages\006-travel-agency-homep
 
 核验截图 PNG 格式与尺寸后，先关闭浏览器和临时服务，再原子替换 `preview.png`；失败、超时或 Ctrl+C 取消时保留旧预览，清理本次临时文件与服务，不终止其他已有服务。同一目录通过 `.preview.lock` 避免并发截图，中断后确认没有活动进程再处理遗留锁。
 
-已有发布器会自动识别静态目录中的 `preview.png`，在执行 `npm run dist` 时复制到 `deploy\dist\MusePages\pages\<prompt_slug>\<ai model>\preview.png` 并显示，无需新增配置字段。`deploy:sync` 和 `deploy:watch` 只同步发布选项，不生成截图或刷新网站。页面生成脚本已在静态检查通过后、发布登记前自动调用此截图入口；只读 `--check` 不截图。`dist` 要求模型元数据的四项状态均为 `true`；截图本身仍由生成流程核验，图库缺图时的 `No preview provided` 不能作为完成依据。单独执行截图脚本不修改模型元数据、发布选择或已发布网站。
+已有发布器会自动识别静态目录中的 `preview.png`，在执行 `npm run dist` 时复制到 `deploy\dist\MusePages\pages\<prompt_slug>\<ai model>\preview.png` 并显示，无需新增配置字段。页面生成脚本已在静态检查通过后、发布登记前自动调用此截图入口；只读 `--check` 不截图。`dist` 要求模型元数据的四项状态均为 `true`；截图本身仍由生成流程核验，图库缺图时的 `No preview provided` 不能作为完成依据。单独执行截图脚本不修改模型元数据、发布选择或已发布网站。
 
 生成流程在模型源码目录的隐藏文件 `.generation-preview.sha256` 中保存静态产物与截图的 SHA-256 摘要，不增加发布字段，也不将记录纳入静态导出。静态摘要包括公开 slug、模型目录及除根部 `preview.png` 外的所有静态文件。模型元数据 `preview: true`、摘要一致且预览 PNG 格式、尺寸正确时复用；`preview: false`、没有记录、截图缺失、内容不符或静态文件变化时重新截图，核验通过后设置 `preview: true`。静态检查或截图失败时设置 `preview: false`、`validated: false`，保留源码和旧预览并报告待处理，不继续发布登记；修复后重跑只补后续步骤，不重新生成 `generated: true` 的源码。
 
@@ -150,9 +147,9 @@ AI 页面生成工作流以用户指定的 `<ai model>` 为输入，由 AI agent
 
 ### dist工作流
 
-dist 工作流以 `deploy\config.json` 中的发布选择为输入，由 `node src/workflows/script/deploy-site.mjs dist` 组装本地目标网站，输出到 `deploy\dist\MusePages\`。`deploy\dist\` 与 `deploy\site\` 使用相同的站点目录结构。
+dist 工作流以 `deploy\config.json` 中的发布选择为输入，由 `node src/workflows/script/deploy-site.mjs dist` 组装本地目标网站，输出到 `deploy\dist\MusePages\`。
 
-配置 `siteUrl` 后同时生成 `sitemap.xml` 和 `robots.txt`，收录集合首页及已启用模型首页，随发布选择同步更新。当前公开地址为 `https://musepages.pages.dev/`；运行 `npm run dist`、`npm run publish` 并上传后，可在 Google Search Console 提交 `https://musepages.pages.dev/sitemap.xml`。
+配置 `siteUrl` 后同时生成 `sitemap.xml` 和 `robots.txt`，收录集合首页及已启用模型首页，随发布选择同步更新。当前公开地址为 `https://musepages.pages.dev/`；运行 `npm run dist` 并上传后，可在 Google Search Console 提交 `https://musepages.pages.dev/sitemap.xml`。
 
 当前命令先核验完整文件清单与链接，再从选中模型的静态导出直接同步到 `deploy\dist\MusePages`，不创建 `.site-build-*` 或重命名网站目录。内容一致的文件保持不变，复制新增或变化的文件，移除不再选中的内容；一致时提示 `No changes`，有变化时提示 `Updated local static site`，分别统计新增、更新、移除、未变的模型首页，总数单独显示。两种结果都明确说明仅处理本地站点；逐作品状态核验仍是下文的目标设计。
 
@@ -173,10 +170,6 @@ dist 工作流以 `deploy\config.json` 中的发布选择为输入，由 `node s
 取消选择后，下次 `dist` 移除未选中的页面、卡片和资源，保留其他内容一致的文件。全部选项关闭时生成无作品的有效集合首页。
 
 该工作流不调用 AI、不构建作品源码，也不直接上传 Cloudflare。结束后报告本次部署、已部署跳过、状态补写及异常清单；本地汇集成功不代表已完成线上部署。
-
-### publish工作流
-
-`npm run publish` 执行 `src\workflows\script\publish-site.mjs`：保留 `deploy\site\MusePages\` 根目录的 `.git`、`.ssh`、`google*.html` 和 `robots.txt`，清空其余内容，再复制 `deploy\dist\MusePages\` 中除根目录 `.git`、`.ssh` 外的内容。同名静态文件随源内容更新，源中缺少时保留已有验证文件和 `robots.txt`。目标目录缺失时自动创建；其他站点和源目录保持不变。
 
 `deploy\site\` 是本地发布目录，由主仓库忽略；其中的独立 Git 仓库单独管理，不作为主仓库的子模块提交。
 
@@ -221,7 +214,6 @@ src\
     script\                         # 工作流脚本与回归测试
       render-prompt-page.mjs         # 目标页面生成脚本
       deploy-site.mjs                # 本地发布入口
-      publish-site.mjs               # 清空并复制静态集合到站点目录
       ...                           # 示例生成与回归测试
   tools\                            # 历史示例验证等辅助工具
   downloads\manifest.json           # 下载覆盖、来源映射与异常记录
@@ -242,8 +234,6 @@ deploy\
   config.json                       # 发布选择，位于网站目录之外
   dist\                             # 静态集合输出根目录
     MusePages\                      # npm run dist 生成的网站
-  site\
-    MusePages\                      # npm run publish 清空后复制
 task\
   TASK.md                           # 用户维护的本轮目标
   progress.log                      # 已忽略的执行与恢复记录
@@ -417,9 +407,9 @@ prompt 目录仅容纳模型结果目录。公开标题与 slug 保存在 `deplo
 
 每个 prompt 对应一个 key，使用原始文件名。`pages[<prompt>].pages` 中的 `model` 对应实际模型目录，prompt key 及组内模型名忽略大小写后保持唯一。`weight` 为有限数值，默认 `1`；首页面板按权重降序排列，同权重沿用配置顺序，页面数组顺序决定面板内模型的轮播顺序。prompt 对象可保留其他自定义字段。新选项默认关闭，同步保留已有开关、权重和顺序，重复登记复用原项，源码临时缺失时保留旧配置。`slug` 使用去编号的公开名称，`staticDir` 相对于模型源码目录，指向实际静态产物。
 
-`deployed` 是布尔字段，旧配置缺少时补为 `false`，非布尔值会被拒绝。`deploy:sync`、`deploy:watch` 和生成登记不会将其标记成功，也不会覆盖已有状态。`npm run dist` 完成静态校验并成功同步本地网站后，将本次已纳入集合的模型选项设为 `deployed: true`，未选中并已从集合移除的项设为 `false`，再原子保存配置。发布失败保留旧状态；配置保存失败时尝试回滚网站，回滚失败则报告恢复路径。修改源码或开关不会自动改变该记录，仍须实际发布并核验版本。
+`deployed` 是布尔字段，旧配置缺少时补为 `false`，非布尔值会被拒绝。生成登记不会将其标记成功，也不会覆盖已有状态。`npm run dist` 完成静态校验并成功同步本地网站后，将本次已纳入集合的模型选项设为 `deployed: true`，未选中并已从集合移除的项设为 `false`，再原子保存配置。发布失败保留旧状态；配置保存失败时尝试回滚网站，回滚失败则报告恢复路径。修改源码或开关不会自动改变该记录，仍须实际发布并核验版本。
 
-`npm run deploy:sync`、生成登记和 `npm run dist` 兼容 version 1 的顶层页面数组及旧 version 2 的 prompt 数组值，成功写入时统一为上述 prompt 对象结构，保留开关、顺序及已有字段。选择器兼容旧 version 2，实际保存选择时采用新结构。同步或登记仅更新配置；本地集合由 `npm run dist` 组装。
+生成登记和 `npm run dist` 兼容 version 1 的顶层页面数组及旧 version 2 的 prompt 数组值，成功写入时统一为上述 prompt 对象结构，保留开关、顺序及已有字段。选择器兼容旧 version 2，实际保存选择时采用新结构。生成登记仅更新配置；本地集合由 `npm run dist` 组装。
 
 #### 分类与标签设置
 

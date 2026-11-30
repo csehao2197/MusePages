@@ -20,11 +20,6 @@ import path from "node:path";
 import os from "node:os";
 import
 {
-    setTimeout
-}
-from "node:timers/promises";
-import
-{
     spawnSync
 }
 from "node:child_process";
@@ -33,8 +28,7 @@ import
     publishSite,
     renderGallery,
     registerGeneratedPage,
-    syncDeployConfig,
-    watchDeployConfig
+    syncDeployConfig
 }
 from "./deploy-site.mjs";
 
@@ -1626,35 +1620,6 @@ test("different prompts cannot share a public slug even when their models differ
     });
 });
 
-test("watching adds an externally generated result to config without publishing it", async (t) =>
-{
-    const workspace = await fixture(t);
-    const input = path.join(workspace, "data", "prompts", "001-travel");
-    await mkdir(input);
-    await writeFile(path.join(input, "001-travel.md"), "prompt");
-    const watcher = await watchDeployConfig(workspace);
-    try
-    {
-        await result(workspace, "001-travel", "model-a");
-        const deadline = Date.now() + 5000;
-        let config;
-        do {
-            await setTimeout(100);
-            config = await configFile(workspace);
-        } while (options(config).length === 0 && Date.now() < deadline);
-        assert.equal(options(config).length, 1);
-        assert.equal(config.pages["001-travel"].pages[0].enabled, false);
-        await assert.rejects(lstat(path.join(workspace, "deploy", "dist")),
-        {
-            code: "ENOENT"
-        });
-    }
-    finally
-    {
-        await watcher.close();
-    }
-});
-
 test("concurrent sync operations preserve one option and leave no lock behind", async (t) =>
 {
     const workspace = await fixture(t);
@@ -1697,15 +1662,18 @@ test("the JavaScript dist CLI and npm run dist assemble the exact configured web
         assert.equal(execution.status, 0, execution.stderr);
         return execution.stdout;
     };
-    const obsolete = spawnSync(process.execPath, [path.join(workflows, "deploy-site.mjs"), "publish"],
+    for (const command of ["publish", "sync", "watch"])
     {
-        cwd: workspace,
-        encoding: "utf8",
-        timeout: 15000,
-    });
-    assert.equal(obsolete.status, 1);
-    assert.match(obsolete.stderr, /Unknown command: publish\. Use dist, sync, or watch\./);
-    assert.match(cli("sync"), /options synchronized: 2/);
+        const obsolete = spawnSync(process.execPath, [path.join(workflows, "deploy-site.mjs"), command],
+        {
+            cwd: workspace,
+            encoding: "utf8",
+            timeout: 15000,
+        });
+        assert.equal(obsolete.status, 1);
+        assert.ok(obsolete.stderr.includes(`Unknown command: ${command}. Use dist.`));
+    }
+    await syncDeployConfig(workspace);
     const config = await configFile(workspace);
     config.siteUrl = "https://musepages.pages.dev/";
     config.pages["001-travel"].pages[0].enabled = true;

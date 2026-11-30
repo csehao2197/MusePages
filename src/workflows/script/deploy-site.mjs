@@ -1,10 +1,5 @@
 import
 {
-    watch
-}
-from "node:fs";
-import
-{
     createHash,
     randomUUID
 }
@@ -960,70 +955,12 @@ export async function publishSite(workspace = root)
     });
 }
 
-export async function watchDeployConfig(workspace = root)
-{
-    const output = path.join(workspace, "out", "pages");
-    await mkdir(output,
-    {
-        recursive: true
-    });
-    await directory(path.join(workspace, "out"));
-    await directory(output);
-    let timer;
-    let pending = Promise.resolve();
-    const watcher = watch(output,
-    {
-        recursive: true
-    }, () =>
-    {
-        clearTimeout(timer);
-        timer = setTimeout(() =>
-        {
-            pending = pending.then(() => syncDeployConfig(workspace))
-                .then((config) => console.log(`Deployment options synchronized: ${pageOptions(config).length}`))
-                .catch((error) => console.error("Deployment option sync failed:", error));
-        }, 150);
-    });
-    watcher.on("error", (error) => console.error("Output watcher failed:", error));
-    try
-    {
-        await syncDeployConfig(workspace);
-    }
-    catch (error)
-    {
-        watcher.close();
-        throw error;
-    }
-    return {
-        async close()
-        {
-            clearTimeout(timer);
-            watcher.close();
-            await pending;
-        },
-    };
-}
-
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
 {
     try
     {
         const command = process.argv[2] ?? "dist";
-        if (command === "sync")
-        {
-            const config = await syncDeployConfig();
-            console.log(`Deployment options synchronized: ${pageOptions(config).length}`);
-        }
-        else if (command === "watch")
-        {
-            const watcher = await watchDeployConfig();
-            console.log("Watching out\\pages for new deployment options. Press Ctrl+C to stop.");
-            for (const signal of ["SIGINT", "SIGTERM"]) process.once(signal, () =>
-            {
-                void watcher.close();
-            });
-        }
-        else if (command === "dist")
+        if (command === "dist")
         {
             const result = await publishSite();
             console.log(result.changed ?
@@ -1034,7 +971,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         }
         else
         {
-            throw Error(`Unknown command: ${command}. Use dist, sync, or watch.`);
+            throw Error(`Unknown command: ${command}. Use dist.`);
         }
     }
     catch (error)
