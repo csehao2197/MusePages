@@ -207,6 +207,132 @@ test("missing resources, JavaScript errors and blank pages preserve an existing 
     }
 });
 
+test("accepts a cancelled video request only after the same video decodes, preserving genuine resource failures", async (t) =>
+{
+    const f = await fixture(t);
+    const browser = await chromium.launch(
+    {
+        headless: true
+    });
+    let clip;
+    try
+    {
+        const page = await browser.newPage();
+        const bytes = await page.evaluate(async () =>
+        {
+            const canvas = document.createElement("canvas");
+            canvas.width = 160;
+            canvas.height = 90;
+            const context = canvas.getContext("2d");
+            const stream = canvas.captureStream(20);
+            const recorder = new MediaRecorder(stream,
+            {
+                mimeType: "video/webm;codecs=vp8"
+            });
+            const chunks = [];
+            const finished = new Promise((resolve) =>
+            {
+                recorder.ondataavailable = (event) => chunks.push(event.data);
+                recorder.onstop = resolve;
+            });
+            recorder.start();
+            for (let frame = 0; frame < 5; frame++)
+            {
+                context.fillStyle = "#27805a";
+                context.fillRect(0, 0, canvas.width, canvas.height);
+                await new Promise((resolve) => setTimeout(resolve, 60));
+            }
+            recorder.stop();
+            await finished;
+            stream.getTracks().forEach((track) => track.stop());
+            return [...new Uint8Array(await new Blob(chunks).arrayBuffer())];
+        });
+        clip = Buffer.from(bytes);
+    }
+    finally
+    {
+        await browser.close();
+    }
+    await writeFile(path.join(f.directory, "clip.webm"), clip);
+    await writeFile(path.join(f.directory, "replacement.webm"), clip);
+    await writeFile(path.join(f.directory, "client.js"), "document.body.dataset.loaded='yes';");
+    const launch = chromium.launch.bind(chromium);
+    let mode;
+    t.mock.method(chromium, "launch", async (options) =>
+    {
+        const browser = await launch(options);
+        const newPage = browser.newPage.bind(browser);
+        browser.newPage = async (options) =>
+        {
+            const page = await newPage(options);
+            let aborted = false;
+            await page.route("**/*", async (route) =>
+            {
+                const name = mode.script ? "client.js" : "clip.webm";
+                if (!mode.metadataOnly && !aborted && route.request().url().endsWith(name))
+                {
+                    aborted = true;
+                    await route.abort(mode.errorCode || "aborted");
+                }
+                else
+                {
+                    await route.continue();
+                }
+            });
+            return page;
+        };
+        return browser;
+    });
+    const preview = path.join(f.directory, "preview.png");
+    for (const scenario of [
+        { retry: true },
+        { metadataOnly: true },
+        { retry: false, reason: /video failed to decode|Aborted media did not decode/ },
+        { retry: true, replacement: true, reason: /Aborted media did not decode/ },
+        { retry: true, errorCode: "connectionreset", reason: /Failed resource/ },
+        { script: true, reason: /Failed resource/ },
+    ])
+    {
+        mode = scenario;
+        const recovery = scenario.retry ? `<script>
+            const video = document.querySelector("video");
+            video.addEventListener("error", () =>
+            {
+                video.src = "${scenario.replacement ? "replacement.webm" : "clip.webm"}";
+                video.load();
+            }, { once: true });
+        </script>` : "";
+        const html = scenario.metadataOnly ?
+            `<h1>Video homepage</h1><video controls preload="metadata" src="clip.webm"></video><script>
+                const video = document.querySelector("video");
+                Object.defineProperty(video, "readyState", { value: HTMLMediaElement.HAVE_METADATA });
+                Object.defineProperty(video, "networkState", { value: HTMLMediaElement.NETWORK_IDLE });
+            </script>` :
+            `<h1>Video homepage</h1><video autoplay muted loop playsinline src="clip.webm"></video>${recovery}${scenario.script ? '<script src="client.js"></script>' : ""}`;
+        await writeFile(path.join(f.directory, "index.html"), html);
+        await writeFile(preview, "keep old preview");
+        if (scenario.reason)
+        {
+            await assert.rejects(generatePreview(f.directory,
+            {
+                workspace: f.workspace,
+                timeoutMs: 15000
+            }), scenario.reason);
+            assert.equal(await readFile(preview, "utf8"), "keep old preview");
+        }
+        else
+        {
+            const result = await generatePreview(f.directory,
+            {
+                workspace: f.workspace,
+                timeoutMs: 15000
+            });
+            assert.equal((await readFile(result.file)).subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+        }
+        await assertClean(f.directory);
+    }
+});
+
 test("timeouts and cancellation retain the old preview and release the lock", async (t) =>
 {
     const f = await fixture(t);

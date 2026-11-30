@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>web3 branding creative collective | Prompt | MusePages</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f2;--ink:#203d37;--muted:#69756f;--line:#dce1d8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:32px 24px}a{color:inherit;text-underline-offset:4px}a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid #ae592d;outline-offset:4px}
+    h1{font:normal clamp(28px,5vw,44px)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:32px 0 16px}.intro{color:var(--muted)}
+    .codebox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:24px}
+    .codebox-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 20px;background:#edf2eb;border-bottom:1px solid var(--line)}
+    .codebox h2{margin:0;font:600 13px/1.5 system-ui,sans-serif}
+    .copy-prompt{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+    .copy-prompt:hover{background:#dce1d8}.copy-prompt svg{width:20px;height:20px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:650px){main{padding:24px 16px}pre{padding:16px}code{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../index.html">Back to MusePages</a>
+    <h1>web3 branding creative collective</h1>
+    <p class="intro">The original prompt, shown in full as plain text.</p>
+    <section class="codebox" aria-labelledby="prompt-heading">
+      <div class="codebox-header">
+        <h2 id="prompt-heading">Prompt</h2>
+        <button class="copy-prompt" type="button" aria-label="Copy prompt" title="Copy prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <pre tabindex="0" role="region" aria-label="Prompt text"><code>**Prompt:**
+
+Build a full-viewport hero section in React + TypeScript with Tailwind CSS. Use `lucide-react` for the `Instagram` and `Send` icons. The section must match these specs exactly.
+
+**Fonts (load in index.css):**
+```css
+@import url(&#39;https://db.onlinewebfonts.com/c/38c9851a552c219fba7878035cef1a1c?family=Britanica-Black&#39;);
+@import url(&#39;https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap&#39;);
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: &#39;Inter&#39;, sans-serif; overflow-x: hidden; }
+```
+Also use `Geist, sans-serif` for the giant headline (fallback to sans-serif if Geist isn&#39;t loaded).
+
+**Background video asset (verbatim URL):**
+```
+https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260511_213626_db1bde2b-521c-4b22-91f3-35c072eb8771.mp4
+```
+
+**Two inline SVG logo components (verbatim path data):**
+
+`LogoWhite` — width 30, height 22, viewBox `0 0 30 22`, fill none:
+- `&lt;path d=&quot;M2 4C2 4 8 1 15 6C22 11 28 8 28 8&quot; stroke=&quot;white&quot; strokeWidth=&quot;3.5&quot; strokeLinecap=&quot;round&quot;/&gt;`
+- `&lt;path d=&quot;M2 16C2 16 8 13 15 18C22 23 28 20 28 20&quot; stroke=&quot;white&quot; strokeWidth=&quot;3.5&quot; strokeLinecap=&quot;round&quot;/&gt;`
+
+`LogoRed` — width 26, height 20, viewBox `0 0 30 22`, fill none, same two paths but `stroke=&quot;#e02b10&quot;`.
+
+**Structure — one root `&lt;div&gt;`** with classes `relative w-full min-h-screen overflow-hidden` and inline style `backgroundColor: &#39;#e02b10&#39;`. It contains, in order:
+
+1. **Background `&lt;video&gt;`** — classes `absolute inset-0 w-full h-full object-cover`, attributes `autoPlay muted loop playsInline`, `src` equal to the URL above.
+
+2. **Navbar** `&lt;nav&gt;` — classes `absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-6 md:px-10 py-4 md:py-5 gap-2`.
+- Left cluster: `flex items-center gap-3 sm:gap-6` containing `&lt;LogoWhite /&gt;` and a hidden-on-mobile group `hidden sm:flex items-center gap-2` with:
+- `HOME` button: `bg-white text-black text-xs px-5 py-2 rounded-full`, inline style `fontFamily: &#39;Inter, sans-serif&#39;, fontWeight: 700`.
+- `RITUALS` and `RATES` buttons mapped from array: `text-white text-xs px-5 py-2 rounded-full border border-white/60 hover:border-white transition-all`, inline style `fontFamily: &#39;Inter, sans-serif&#39;, fontWeight: 400`.
+- Right cluster: `flex items-center gap-3 sm:gap-4`:
+- Instagram icon button: `text-white hover:opacity-70 transition-opacity`, icon `&lt;Instagram size={18} strokeWidth={1.5} /&gt;`.
+- Send icon button: same classes plus `hidden sm:block`, icon `&lt;Send size={16} strokeWidth={1.5} /&gt;`.
+- `Reservations` button: `border border-white text-white text-xs px-3 sm:px-5 py-2 rounded-full hover:bg-white hover:text-red-600 transition-all whitespace-nowrap`, inline style `fontFamily: &#39;Inter, sans-serif&#39;`.
+
+3. **Content wrapper** `&lt;div&gt;` with `relative z-20 min-h-screen flex flex-col px-4 sm:px-6 md:px-10`, containing three rows:
+
+**Row 1 (navbar spacer):** `&lt;div className=&quot;h-[72px] shrink-0&quot; /&gt;`
+
+**Row 2 (middle):** `&lt;div&gt;` with `flex-1 flex flex-col md:flex-row md:items-center md:justify-between mx-auto gap-10 md:gap-32 py-8 md:py-0`, inline style `maxWidth: &#39;1100px&#39;, width: &#39;100%&#39;`.
+- **Left block** `max-w-[260px]`:
+- `&lt;p&gt;` classes `text-white text-[13px] tracking-[0.22em] uppercase leading-snug mb-2`, style `fontFamily: &#39;Inter, sans-serif&#39;, fontWeight: 700`, text `MARKETING&lt;br /&gt;COLLECTIVE`.
+- `&lt;p&gt;` classes `text-white text-[13px] leading-relaxed`, style `fontFamily: &#39;Inter, sans-serif&#39;, opacity: 0.8`, text `Creative growth blueprints&lt;br /&gt;for bold brands in Web3 era`.
+- **Right block** `max-w-[260px] text-left`:
+- Row `flex justify-start mb-2` containing `&lt;LogoRed /&gt;`.
+- `&lt;p&gt;` classes `text-white text-[14px] leading-relaxed mb-3`, style `fontFamily: &#39;Inter, sans-serif&#39;`, text: `MetricX is the essential growth dashboard for bold agencies. Monitor reach, refine spend, steer campaigns, surface insights, delight your clients every day.`
+- `&lt;p&gt;` classes `text-white text-[13px] leading-loose`, style `fontFamily: &#39;Inter, sans-serif&#39;, opacity: 0.7`, text `Audiences Dashboards Spend&lt;br /&gt;Performance Channels Growth`.
+
+**Row 3 (bottom):** `&lt;div&gt;` with `pb-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 lg:gap-6 shrink-0`.
+- **Column 1** `flex-1 min-w-0`:
+- `&lt;h1&gt;` classes `text-white select-none mb-6 md:mb-10`, inline style `fontFamily: &#39;Geist, sans-serif&#39;, fontWeight: 600, fontSize: &#39;clamp(56px, 13vw, 155px)&#39;, letterSpacing: &#39;-0.04em&#39;, lineHeight: 0.78, width: &#39;fit-content&#39;`, text `creative&lt;br /&gt;studio`.
+- Sub-row `flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6`:
+- `&lt;p&gt;` classes `text-white text-[14px] leading-relaxed`, style `fontFamily: &#39;Inter, sans-serif&#39;, minWidth: &#39;160px&#39;`, text `Sharp ideas only. We craft&lt;br /&gt;brands that own Web3.`
+- `&lt;button&gt;` classes `bg-white text-black rounded-full hover:bg-gray-100 active:scale-95 transition-all shadow-lg w-full sm:w-auto`, inline style `fontFamily: &#39;Inter, sans-serif&#39;, fontWeight: 600, fontSize: &#39;15px&#39;, whiteSpace: &#39;nowrap&#39;, padding: &#39;24px 60px&#39;`, text `begin now`.
+- **Column 2 (stat cards)** `flex gap-4 sm:gap-6`, mapping `[[&#39;80%&#39;, &#39;Reach uplift&#39;], [&#39;92%&#39;, &#39;Client loyalty&#39;]]`:
+- Card `&lt;div&gt;` classes `rounded-2xl px-5 sm:px-6 py-5 flex flex-col items-start justify-between text-left flex-1 lg:flex-initial`, inline style `minWidth: &#39;150px&#39;, minHeight: &#39;150px&#39;, background: &#39;rgba(255,255,255,0.92)&#39;, backdropFilter: &#39;blur(10px)&#39;`.
+- Big number `&lt;p&gt;` classes `leading-none`, style `fontFamily: &#39;Britanica-Black, sans-serif&#39;, fontSize: &#39;clamp(2rem, 6vw, 2.6rem)&#39;, color: &#39;#111&#39;`.
+- Label `&lt;p&gt;` classes `text-[12px] mt-auto`, style `fontFamily: &#39;Inter, sans-serif&#39;, color: &#39;#888&#39;`.
+
+**Animations / interactions:**
+- Background video auto-loops muted.
+- Nav link borders animate via `transition-all` on hover from `border-white/60` to `border-white`.
+- Icon buttons fade to `opacity-70` on hover via `transition-opacity`.
+- Reservations button swaps to white bg / red-600 text on hover via `transition-all`.
+- `begin now` button has `hover:bg-gray-100` and `active:scale-95` via `transition-all`.
+- Stat cards use `backdrop-filter: blur(10px)` over the red/video backdrop.
+
+No other animations, keyframes, or JS state. No Supabase needed for this visual-only section.</code></pre>
+    </section>
+  </main>
+  <script>
+  {
+    const copyButton = document.querySelector(".copy-prompt");
+    const copyStatus = document.querySelector('[role="status"]');
+    copyButton.addEventListener("click", async () =>
+    {
+        copyStatus.textContent = "";
+        const text = document.querySelector("pre code").textContent;
+        try
+        {
+            if (navigator.clipboard && window.isSecureContext)
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            else
+            {
+                const input = document.createElement("textarea");
+                input.value = text;
+                input.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+                document.body.append(input);
+                try
+                {
+                    input.select();
+                    if (!document.execCommand("copy")) throw Error("Copy failed");
+                }
+                finally
+                {
+                    input.remove();
+                    copyButton.focus({ preventScroll: true });
+                }
+            }
+            copyStatus.textContent = "Prompt copied.";
+            copyButton.title = "Prompt copied";
+        }
+        catch
+        {
+            copyStatus.textContent = "Unable to copy. Select the prompt text to copy it.";
+            copyButton.title = "Unable to copy";
+        }
+    });
+  }
+  </script>
+</body>
+</html>

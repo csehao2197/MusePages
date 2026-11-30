@@ -1,0 +1,48 @@
+:root
+{
+    --fluent-mica: #11161d;
+    --fluent-solid: #1b242e;
+    --fluent-ink: #edf2f7;
+    --fluent-border: #657489;
+    --fluent-acrylic: #1b2a3ae0;
+    --fluent-opaque: #1b2a3a;
+    --fluent-acrylic-ink: #edf2f7;
+    --fluent-acrylic-muted: #c2d3e6;
+    --fluent-acrylic-border: #8eafd199;
+    --fluent-focus: #f7ae74;
+    --fluent-selected: #76b7ff;
+    --fluent-danger: #ffaaa7;
+    --fluent-scrim: #080e17e8;
+    --fluent-reveal: #76b7ff33;
+}
+.performance-layer, .config-summary
+{
+    isolation: isolate;
+    transform: translateZ(0);
+}
+.performance-layer > *, .config-summary > *
+{
+    position: relative;
+    z-index: 1;
+}
+.table-wrap
+{
+    padding: 20px;
+}
+.product-card
+{
+    position: relative;
+    overflow: hidden;
+}
+.product-card[data-reveal-active]::after
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: radial-gradient(circle 140px at var(--reveal-x) var(--reveal-y), #76b7ff, transparent 70%);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+}

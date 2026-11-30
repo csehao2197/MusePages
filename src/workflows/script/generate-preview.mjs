@@ -290,8 +290,19 @@ export async function generatePreview(input,
             });
             page.setDefaultTimeout(timeoutMs);
             const failures = new Set();
+            const abortedMedia = new Set();
             page.on("pageerror", (error) => failures.add(error.message));
-            page.on("requestfailed", (request) => failures.add(`Failed resource: ${request.url()}`));
+            page.on("requestfailed", (request) =>
+            {
+                if (request.resourceType() === "media" && request.failure()?.errorText === "net::ERR_ABORTED")
+                {
+                    abortedMedia.add(request.url());
+                }
+                else
+                {
+                    failures.add(`Failed resource: ${request.url()}`);
+                }
+            });
             page.on("response", (response) =>
             {
                 if (response.status() >= 400) failures.add(`HTTP ${response.status()}: ${response.url()}`);
@@ -320,6 +331,32 @@ export async function generatePreview(input,
                         style.visibility !== "hidden" && style.display !== "none" && style.opacity !== "0";
                 };
                 await Promise.all([...document.images].filter(visible).map((image) => image.decode()));
+                await Promise.all([...document.querySelectorAll("video")].filter((video) =>
+                    visible(video) && (video.autoplay || video.readyState >= 2 ||
+                        (video.networkState === 2 && !["none", "metadata"].includes(video.preload)))).map((video) =>
+                    new Promise((resolve, reject) =>
+                    {
+                        if (video.error) return reject(Error("A page video failed to decode"));
+                        if (video.readyState >= 2) return resolve();
+                        const loaded = () =>
+                        {
+                            video.removeEventListener("error", failed);
+                            resolve();
+                        };
+                        const failed = () =>
+                        {
+                            video.removeEventListener("loadeddata", loaded);
+                            reject(Error("A page video failed to decode"));
+                        };
+                        video.addEventListener("loadeddata", loaded,
+                        {
+                            once: true
+                        });
+                        video.addEventListener("error", failed,
+                        {
+                            once: true
+                        });
+                    })));
                 const elements = [...document.querySelectorAll("body, body *")].filter(visible);
                 if (!elements.some((element) => element.innerText?.trim() ||
                         element.matches("img, svg, canvas, video") ||
@@ -333,6 +370,16 @@ export async function generatePreview(input,
                 animations: "disabled",
                 timeout: timeoutMs
             });
+            if (abortedMedia.size)
+            {
+                const unresolved = await page.evaluate((urls) =>
+                {
+                    const media = [...document.querySelectorAll("video, audio")];
+                    return urls.filter((url) => !media.some((element) =>
+                        element.currentSrc === url && element.readyState >= 2 && !element.error));
+                }, [...abortedMedia]);
+                for (const url of unresolved) failures.add(`Aborted media did not decode: ${url}`);
+            }
             if (failures.size) throw Error(`Preview validation failed:\n${[...failures].join("\n")}`);
             if (image.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" ||
                 image.readUInt32BE(16) !== viewport.width || image.readUInt32BE(20) !== viewport.height)

@@ -1,0 +1,44 @@
+export async function verify(page, assert)
+{
+    const base = page.url().split("#")[0];
+    await page.goto(base + "#configure");
+    await page.locator('[name="cpu"]').selectOption("r8");
+    await assert.equal(await page.locator("#add-build").isDisabled(), true);
+    await assert.match(await page.locator("#compatibility").innerText(), /Platform mismatch.*Cooling mismatch/s);
+    await page.locator('[name="board"]').selectOption("b2");
+    await page.locator('[name="gpu"]').selectOption("f90");
+    await assert.match(await page.locator("#compatibility").innerText(), /GPU clearance.*Power headroom/s);
+    await page.locator('[name="cooling"]').selectOption("liquid");
+    await assert.match(await page.locator("#compatibility").innerText(), /Radiator clearance/);
+    await page.locator('[name="case"]').selectOption("tower");
+    await page.locator('[name="power"]').selectOption("p850");
+    await assert.equal(await page.locator("#add-build").isDisabled(), false);
+    await page.getByRole("button", { name: "Create saved configuration link" }).click();
+    await assert.match(await page.locator("#build-link").getAttribute("href"), /cpu=r8.*power=p850/);
+    await page.locator("#add-build").click();
+    await assert.match(await page.locator("#cart-items").innerText(), /R8-800.*F90-16/s);
+    await page.locator('[data-quantity="0"]').fill("2");
+    await page.locator('[data-quantity="0"]').press("Tab");
+    await assert.equal(await page.locator("#cart-count").innerText(), "2");
+    await page.locator('[name="zone"]').selectOption("pickup");
+    await assert.match(await page.locator("#cart-total").innerText(), /Example shipping: \$0.00/);
+    await page.locator('[name="consent"]').check();
+    await page.locator('[name="payment"]').selectOption("declined");
+    await page.getByRole("button", { name: "Review local order" }).click();
+    await assert.match(await page.locator("#checkout-error").innerText(), /Mock payment declined/);
+    await page.locator('[name="payment"]').selectOption("success");
+    await page.getByRole("button", { name: "Review local order" }).click();
+    await page.getByRole("button", { name: "Confirm demo order" }).click();
+    await assert.match(await page.locator("#order-copy").innerText(), /Nothing charged, reserved, sent or shipped/);
+    await page.goto(base + "#lab");
+    await page.locator('#lab-form [name="resolution"]').selectOption("2160");
+    await assert.match(await page.locator("#benchmark-table").innerText(), /89/);
+    await page.goto(base + "#support");
+    await page.locator("#support-search").fill("unfindable topic");
+    await assert.match(await page.locator("#support-results").innerText(), /No support notes match/);
+    await page.locator('[name="reference"]').fill("NOT-A-REAL-ORDER");
+    await page.getByRole("button", { name: "Check sample status" }).click();
+    await assert.match(await page.locator("#tracking-result").innerText(), /No sample order found/);
+    await page.goto(base + "#home");
+    return 14;
+}

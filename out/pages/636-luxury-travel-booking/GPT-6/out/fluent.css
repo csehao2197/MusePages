@@ -1,0 +1,198 @@
+:root
+{
+    --fluent-control-radius: 4px;
+    --fluent-overlay-radius: 12px;
+    --fluent-control-motion: 180ms;
+    --fluent-sheet-motion: 320ms;
+    --fluent-ease: cubic-bezier(.16, 1, .3, 1);
+    --fluent-blur: 24px;
+    --fluent-overlay-shadow: 0 2px 6px #07131b20, 0 16px 38px #07131b26;
+    --fluent-sheet-shadow: 0 4px 12px #07131b25, 0 24px 64px #07131b30;
+    --fluent-overlay-layer: 10;
+    --fluent-dialog-layer: 30;
+}
+body[data-fluent-material="mica"]
+{
+    background: var(--fluent-mica);
+}
+[data-fluent-material="acrylic"]
+{
+    background: var(--fluent-acrylic) !important;
+    color: var(--fluent-acrylic-ink) !important;
+    border: 1px solid var(--fluent-acrylic-border);
+    border-radius: var(--fluent-overlay-radius);
+    backdrop-filter: blur(var(--fluent-blur)) saturate(110%) !important;
+    box-shadow: var(--fluent-overlay-shadow);
+    z-index: var(--fluent-overlay-layer);
+}
+[data-fluent-material="acrylic"] :is(p, small)
+{
+    color: var(--fluent-acrylic-muted);
+}
+header[data-fluent-material="acrylic"]
+{
+    border-radius: 0;
+    position: relative;
+}
+[data-fluent-material="solid"]
+{
+    background: var(--fluent-solid) !important;
+    color: var(--fluent-ink);
+    backdrop-filter: none !important;
+    border-color: var(--fluent-border);
+    border-radius: var(--fluent-control-radius);
+}
+:is(button, a.button, input, select)
+{
+    border-radius: var(--fluent-control-radius);
+    transition: background-color var(--fluent-control-motion) var(--fluent-ease),
+        border-color var(--fluent-control-motion) var(--fluent-ease),
+        box-shadow var(--fluent-control-motion) var(--fluent-ease);
+}
+:is(button, a.button)
+{
+    min-height: 44px;
+}
+:is(button, a.button):active
+{
+    box-shadow: inset 0 0 0 2px var(--fluent-selected);
+}
+:is(button, a.button):disabled, [aria-disabled="true"]
+{
+    opacity: .55;
+    cursor: not-allowed;
+    background-image: none !important;
+    box-shadow: none;
+}
+:is(button, a.button)[data-reveal-active]
+{
+    background-image: radial-gradient(circle 100px at var(--reveal-x) var(--reveal-y),
+        var(--fluent-reveal), transparent 75%) !important;
+}
+:focus-visible
+{
+    outline: 3px solid var(--fluent-focus);
+    outline-offset: 4px;
+}
+h1[tabindex]:focus
+{
+    outline: none;
+}
+input:not([type=checkbox],[type=radio],[type=range]), select
+{
+    border-bottom-width: 2px;
+}
+input:user-invalid
+{
+    border-color: var(--fluent-danger);
+    border-bottom-width: 3px;
+}
+button[aria-pressed="true"], button[aria-selected="true"]
+{
+    box-shadow: inset 0 -3px var(--fluent-selected);
+    font-weight: 700;
+}
+dialog[data-fluent-material="solid"]
+{
+    border: 1px solid var(--fluent-border);
+    border-radius: var(--fluent-overlay-radius);
+    box-shadow: var(--fluent-sheet-shadow);
+    z-index: var(--fluent-dialog-layer);
+}
+dialog[open]
+{
+    animation: fluent-sheet-in var(--fluent-sheet-motion) var(--fluent-ease);
+}
+dialog::backdrop
+{
+    background: var(--fluent-scrim);
+}
+.fluent-icon
+{
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    mask: var(--fluent-icon-source) center / contain no-repeat;
+    flex-shrink: 0;
+    vertical-align: middle;
+    margin-right: 7px;
+}
+@keyframes fluent-sheet-in
+{
+    from
+    {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to
+    {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@supports not (backdrop-filter: blur(1px))
+{
+    [data-fluent-material="acrylic"]
+    {
+        background: var(--fluent-opaque) !important;
+        backdrop-filter: none !important;
+    }
+}
+@media (prefers-reduced-motion: reduce)
+{
+    :is(button, a.button, input, select)
+    {
+        transition: none;
+    }
+    dialog[open]
+    {
+        animation: none !important;
+    }
+    [data-reveal-active]
+    {
+        background-image: none !important;
+    }
+}
+@media (prefers-contrast: more)
+{
+    [data-fluent-material="acrylic"]
+    {
+        background: var(--fluent-opaque) !important;
+        border-color: currentColor;
+        backdrop-filter: none !important;
+    }
+    [data-reveal-active]
+    {
+        background-image: none !important;
+    }
+}
+@media (forced-colors: active)
+{
+    [data-fluent-material]
+    {
+        background: Canvas !important;
+        color: CanvasText !important;
+        border-color: CanvasText;
+        backdrop-filter: none !important;
+        box-shadow: none;
+    }
+    [data-reveal-active]
+    {
+        background-image: none !important;
+    }
+    :focus-visible
+    {
+        outline-color: Highlight;
+    }
+}
+@media print
+{
+    [data-fluent-material="acrylic"]
+    {
+        background: white !important;
+        color: black !important;
+        backdrop-filter: none !important;
+        box-shadow: none;
+    }
+}

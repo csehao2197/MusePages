@@ -1,0 +1,40 @@
+export async function verify(page, assert)
+{
+    await page.evaluate(() => location.hash = "demo");
+    await page.locator("#example").selectOption("write");
+    await page.locator("#demo-form > .button").click();
+    assert.match(await page.locator("#response").innerText(), /Friday.*Tuesday/s);
+    await page.locator("#review-action").click();
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#action-dialog").evaluate((dialog) => dialog.open), false);
+    await page.locator("#review-action").click();
+    await page.locator("#approve").click();
+    assert.match(await page.locator("#action-status").innerText(), /No message sent/);
+    await page.evaluate(() => location.hash = "templates");
+    await page.locator("#search").fill("no-such-template");
+    assert.match(await page.locator("#template-count").innerText(), /No matches/);
+    await page.locator("#clear").click();
+    await page.locator("#category").selectOption("Recall");
+    assert.equal(await page.locator(".template").count(), 2);
+    await page.evaluate(() => location.hash = "privacy");
+    await page.locator('[name="calendar"]').check();
+    assert.match(await page.locator("#permission-summary").innerText(), /confirmation/);
+    await page.evaluate(() => location.hash = "plans");
+    await page.locator("#annual").check();
+    assert.match(await page.locator(".plan-card").nth(1).innerText(), /\$160/);
+    await page.locator('[data-plan="Plus"]').click();
+    assert.match(await page.locator("#selected-plan").innerText(), /Plus.*160/);
+    await page.locator("#continue").click();
+    await page.locator('[name="name"]').fill("Alex Example");
+    await page.locator('[name="email"]').fill("alex@example.com");
+    await page.locator("#step-two input[type=checkbox]").check();
+    await page.locator("#step-two .button").click();
+    assert.match(await page.locator("#signup-status").innerText(), /No account was created/);
+    await page.reload({ waitUntil: "networkidle" });
+    assert.match(await page.locator("#selected-plan").innerText(), /Plus.*160/);
+    await page.evaluate(() => location.hash = "privacy");
+    await page.locator("#reset-all").click();
+    assert.match(await page.locator("#reset-status").innerText(), /cleared/);
+    await page.evaluate(() => location.hash = "home");
+    return 11;
+}

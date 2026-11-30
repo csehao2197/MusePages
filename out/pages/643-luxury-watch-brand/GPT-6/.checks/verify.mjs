@@ -1,0 +1,46 @@
+export async function verify(page, assert)
+{
+    const base = page.url().split("#")[0];
+    await page.goto(base + "#collection");
+    await page.locator('[name="complication"]').selectOption("GMT");
+    await assert.equal(await page.locator("#collection-grid .watch-card").count(), 1);
+    await page.locator('[name="size"]').selectOption("38");
+    await assert.match(await page.locator("#collection-grid").innerText(), /No timepieces match/);
+    await page.getByRole("button", { name: "Reset collection" }).click();
+    await page.goto(base + "#watch");
+    await page.locator('[name="material"]').selectOption("rose");
+    await page.locator('[name="strap"]').selectOption("navy");
+    await assert.match(await page.locator("#reference-summary").innerText(), /E38-RG-NAVY.*\$13,750/);
+    await assert.match(await page.locator("#configured-watch svg").getAttribute("aria-label"), /rose case and navy/);
+    await page.getByRole("button", { name: "Request this reference" }).click();
+    await assert.match(await page.locator("#appointment-reference").innerText(), /E38-RG-NAVY/);
+    await page.goto(base + "#caliber");
+    await page.locator('[data-layer="0"]').focus();
+    await page.keyboard.press("ArrowRight");
+    await assert.equal(await page.locator('[data-layer="1"]').getAttribute("aria-pressed"), "true");
+    await assert.match(await page.locator("#layer-copy").innerText(), /Store the energy/);
+    await page.goto(base + "#size");
+    await page.locator('[name="wrist"]').fill("140");
+    await page.getByRole("button", { name: "Show strap guidance" }).click();
+    await assert.match(await page.locator("#size-result").innerText(), /short strap/);
+    await page.goto(base + "#service");
+    await page.locator('[name="condition"]').selectOption("water");
+    await page.getByRole("button", { name: "Show care guidance" }).click();
+    await assert.match(await page.locator("#service-result").innerText(), /Do not wind, heat/);
+    await page.locator('[name="condition"]').selectOption("normal");
+    await page.locator('[name="years"]').fill("6");
+    await page.getByRole("button", { name: "Show care guidance" }).click();
+    await assert.match(await page.locator("#service-result").innerText(), /assessment is due/);
+    await page.goto(base + "#appointment");
+    await page.getByRole("button", { name: "Review appointment" }).click();
+    await assert.equal(await page.locator("#review-dialog").evaluate((dialog) => dialog.open), false);
+    await page.locator('[name="consent"]').check();
+    await page.getByRole("button", { name: "Review appointment" }).click();
+    await assert.match(await page.locator("#review-summary").innerText(), /E38-RG-NAVY/);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Review appointment" }).click();
+    await page.getByRole("button", { name: "Confirm local demonstration" }).click();
+    await assert.equal(await page.locator("#appointment-success").isVisible(), true);
+    await page.goto(base + "#home");
+    return 13;
+}

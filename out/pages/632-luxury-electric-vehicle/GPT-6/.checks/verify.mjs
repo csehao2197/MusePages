@@ -1,0 +1,41 @@
+export async function verify(page, assert)
+{
+    await page.locator("#distance").fill("450");
+    await page.locator("#distance").dispatchEvent("input");
+    assert.match(await page.locator("#weather-results").innerText(), /Charging stop needed/);
+    await page.locator("#reset-range").click();
+    assert.match(await page.locator("#weather-results").innerText(), /46%/);
+    await page.locator('[data-material="wool"]').click();
+    assert.match(await page.locator("#material-detail").innerText(), /breathable/);
+    await page.evaluate(() => location.hash = "models");
+    await page.locator("#model-filter").selectOption("performance");
+    assert.equal(await page.locator(".model-card").count(), 1);
+    await page.locator("[data-select-model]").click();
+    await page.locator('[name="paint"][value="bronze"]').check();
+    await page.locator("#wheels").selectOption("21");
+    await page.locator("#charger").check();
+    assert.equal(await page.locator("#total").innerText(), "$97,450");
+    assert.match(await page.locator("#config-range").innerText(), /339 mi/);
+    assert.match(await page.locator("#config-car").getAttribute("alt"), /Dune Bronze/);
+    await page.evaluate(() => location.hash = "drive");
+    await page.locator('#drive-form button[type="submit"], #drive-form > button').click();
+    assert.equal(await page.locator("#confirmation").evaluate((dialog) => dialog.open), false);
+    await page.locator('[name="studio"]').selectOption("Seattle");
+    const date = await page.locator('[name="date"]').getAttribute("min");
+    await page.locator('[name="date"]').fill(date);
+    await page.locator('[name="name"]').fill("Alex Example");
+    await page.locator('[name="email"]').fill("alex@example.com");
+    await page.locator('[name="consent"]').check();
+    await page.locator("#drive-form > button").click();
+    await page.locator("#confirmation").waitFor({ state: "visible" });
+    assert.match(await page.locator("#confirmed-detail").innerText(), /Serein R at Seattle/);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#confirmation").evaluate((dialog) => dialog.open), false);
+    await page.evaluate(() => location.hash = "ownership");
+    await page.locator("#charge-region").selectOption("Northeast");
+    assert.match(await page.locator("#stations").innerText(), /6 illustrative/);
+    await page.locator("summary").first().click();
+    assert.equal(await page.locator("details").first().getAttribute("open"), "");
+    await page.evaluate(() => location.hash = "home");
+    return 13;
+}

@@ -1,0 +1,41 @@
+export async function verify(page, assert)
+{
+    const base = page.url().split("#")[0];
+    await page.goto(base + "#viewer?work=fold");
+    await assert.equal(await page.locator("#viewer-title").innerText(), "Quiet Fold");
+    await assert.match(await page.locator("#viewer-artist").innerText(), /Emil Orin/i);
+    await page.getByRole("button", { name: "Play slow study", exact: true }).click();
+    await assert.match(await page.locator("#viewer-state").innerText(), /Study running.*Reduced motion: static/);
+    await page.getByRole("button", { name: "Still mode", exact: true }).click();
+    await assert.match(await page.locator("#viewer-state").innerText(), /Still \/ paused/);
+    await page.locator("#save-current").click();
+    await page.reload();
+    await assert.equal(await page.locator("#saved-count").innerText(), "1");
+    await page.goto(base + "#inquiry");
+    await assert.match(await page.locator("#inquiry-references").innerText(), /Quiet Fold \/ Emil Orin/);
+    await page.locator('[name="consent"]').check();
+    await page.getByRole("button", { name: "Review collector brief" }).click();
+    await assert.match(await page.locator("#review-copy").innerText(), /Saved references: Quiet Fold \/ Emil Orin/);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Review collector brief" }).click();
+    await page.getByRole("button", { name: "Confirm local demonstration" }).click();
+    await assert.match(await page.locator("#success-copy").innerText(), /Nothing was sent, sold or reserved/);
+    await page.goto(base + "#archive");
+    await page.locator('[name="year"]').selectOption("2025");
+    await page.locator('[name="medium"]').selectOption("Spatial");
+    await assert.match(await page.locator("#archive-results").innerText(), /No archive records match/);
+    await page.goto(base + "#artists");
+    await page.locator("#artist-filter").selectOption("Generative");
+    await assert.equal(await page.locator("#artist-results > article").count(), 1);
+    await page.goto(base + "#journal");
+    await page.locator("#journal-filter").selectOption("Access");
+    await assert.equal(await page.locator("#journal-results > article").count(), 1);
+    await page.locator("#event-month").selectOption("01");
+    await assert.match(await page.locator("#events").innerText(), /No sample programs scheduled/);
+    await page.locator("#saved-open").click();
+    await page.getByRole("button", { name: "Clear saved & visited work IDs" }).click();
+    await assert.equal(await page.locator("#saved-count").innerText(), "0");
+    await page.keyboard.press("Escape");
+    await page.goto(base + "#home");
+    return 13;
+}

@@ -1,0 +1,46 @@
+export async function verify(page, assert)
+{
+    const base = page.url().split("#")[0];
+    await page.goto(base + "#catalog");
+    await page.locator('#filters [name="subject"]').selectOption("Design");
+    await assert.equal(await page.locator("#catalog-courses .course-card").count(), 1);
+    await page.locator('#filters [name="weeks"]').selectOption("3");
+    await assert.match(await page.locator("#catalog-courses").innerText(), /No courses match/);
+    await page.goto(base + "#paths");
+    await page.getByRole("button", { name: "Show a reasoned recommendation" }).click();
+    await assert.match(await page.locator("#path-result").innerText(), /below the expected effort/);
+    await page.locator('[name="hours"]').selectOption("6");
+    await page.getByRole("button", { name: "Show a reasoned recommendation" }).click();
+    await assert.match(await page.locator("#path-result").innerText(), /fits your 6-hour/);
+    await page.goto(base + "#lesson");
+    await page.locator('[data-chapter="1"]').click();
+    await assert.match(await page.locator("#caption").innerText(), /empty state should not be a dead end/);
+    await page.getByRole("button", { name: "Add note at current chapter" }).click();
+    await assert.equal(await page.locator("#notes li").count(), 1);
+    await page.locator("#complete").check();
+    await assert.match(await page.locator("#progress-state").innerText(), /1 of 3/);
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download sample project brief" }).click();
+    await assert.equal((await download).suggestedFilename(), "lantern-common-shelf-sample-brief.txt");
+    await page.goto(base + "#enroll");
+    await page.locator('[name="plan"]').selectOption("split");
+    await assert.match(await page.locator("#enroll-summary").innerText(), /2 × \$240/);
+    await page.getByRole("button", { name: "Review cohort selection" }).click();
+    await assert.equal(await page.locator("#review-dialog").evaluate((dialog) => dialog.open), false);
+    await page.locator('[name="consent"]').check();
+    await page.locator('[name="payment"]').selectOption("declined");
+    await page.getByRole("button", { name: "Review cohort selection" }).click();
+    await assert.match(await page.locator("#enroll-error").innerText(), /Mock payment declined/);
+    await page.locator('[name="payment"]').selectOption("success");
+    await page.getByRole("button", { name: "Review cohort selection" }).click();
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Review cohort selection" }).click();
+    await page.getByRole("button", { name: "Confirm local demonstration" }).click();
+    await assert.equal(await page.locator("#enroll-success").isVisible(), true);
+    await page.goto(base + "#teams");
+    await page.locator('[name="seats"]').selectOption("20");
+    await page.getByRole("button", { name: "Prepare local team estimate" }).click();
+    await assert.match(await page.locator("#team-result").innerText(), /\$8,400/);
+    await page.goto(base + "#home");
+    return 13;
+}

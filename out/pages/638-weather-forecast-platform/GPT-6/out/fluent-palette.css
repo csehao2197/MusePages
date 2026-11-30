@@ -1,0 +1,67 @@
+:root
+{
+    --fluent-mica: #f0f5f5;
+    --fluent-solid: #fcfefe;
+    --fluent-ink: #19374b;
+    --fluent-border: #9fb4c0;
+    --fluent-acrylic: #153247de;
+    --fluent-opaque: #153247;
+    --fluent-acrylic-ink: #f2f7f8;
+    --fluent-acrylic-muted: #c8dce5;
+    --fluent-acrylic-border: #b8d5df88;
+    --fluent-focus: #ee947c;
+    --fluent-selected: #1d7193;
+    --fluent-danger: #a6372c;
+    --fluent-scrim: #112c41b3;
+    --fluent-reveal: #a2d9ed44;
+}
+[data-route="map"] .sheet[data-fluent-material="acrylic"]
+{
+    align-self: start;
+}
+[data-route="map"] .two
+{
+    position: relative;
+    padding: 20px;
+    background: #b9d0d3;
+    border: 1px solid #95afb1;
+}
+@media (min-width: 900px)
+{
+    [data-route="map"] .two
+    {
+        display: block;
+        padding: 0;
+    }
+    #map-canvas
+    {
+        min-height: 550px;
+    }
+    #map-canvas span
+    {
+        left: 30%;
+    }
+    [data-route="map"] .sheet[data-fluent-material="acrylic"]
+    {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        width: 42%;
+        z-index: var(--fluent-overlay-layer);
+    }
+}
+.table-wrap
+{
+    padding: 20px;
+    border: 1px solid var(--fluent-border);
+}
+body.high-contrast [data-fluent-material="acrylic"]
+{
+    background: var(--fluent-opaque) !important;
+    backdrop-filter: none !important;
+    border: 2px solid currentColor;
+}
+body.high-contrast [data-reveal-active]
+{
+    background-image: none !important;
+}

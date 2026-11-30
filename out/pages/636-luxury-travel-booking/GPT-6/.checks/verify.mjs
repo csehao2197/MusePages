@@ -1,0 +1,40 @@
+export async function verify(page, assert)
+{
+    await page.locator("#quick-destination").selectOption("japan");
+    assert.match(await page.locator("#quick-context").innerText(), /10 nights.*14,500/);
+    await page.locator("#quick button").click();
+    assert.equal(await page.locator("#destination").inputValue(), "japan");
+    await page.evaluate(() => location.hash = "destinations");
+    await page.locator("#season").selectOption("Winter");
+    await page.locator("#style").selectOption("Culture");
+    assert.match(await page.locator("#results").innerText(), /No match/);
+    await page.locator("#clear-filters").click();
+    assert.equal(await page.locator("#journeys .journey-card").count(), 4);
+    await page.evaluate(() => location.hash = "journey");
+    await page.locator('[data-map="2"]').click();
+    assert.match(await page.locator("#map-place").innerText(), /Glacial country/);
+    assert.equal(await page.locator('[data-day="2"]').getAttribute("open"), "");
+    await page.evaluate(() => location.hash = "stays");
+    await page.locator('[data-save="lodge"]').click();
+    await page.reload({ waitUntil: "networkidle" });
+    assert.equal(await page.locator("#saved-count").innerText(), "1");
+    await page.locator("#open-shortlist").click();
+    assert.match(await page.locator("#shortlist-lines").innerText(), /Basalt Lodge/);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => location.hash = "compose");
+    await page.locator("#departure").fill(await page.locator("#departure").getAttribute("min"));
+    await page.locator('[name="name"]').fill("Alex Example");
+    await page.locator('[name="email"]').fill("alex@example.com");
+    await page.locator("#composer > .button").click();
+    assert.match(await page.locator("#brief-status").innerText(), /at least one/);
+    await page.locator('[name="interest"]').first().check();
+    await page.locator("#composer > .button").click();
+    assert.match(await page.locator("#confirmation-copy").innerText(), /2 travelers.*12,000/s);
+    await page.keyboard.press("Escape");
+    await page.locator("#open-shortlist").click();
+    await page.locator("#clear-shortlist").click();
+    assert.match(await page.locator("#shortlist-lines").innerText(), /No stays/);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => location.hash = "home");
+    return 11;
+}

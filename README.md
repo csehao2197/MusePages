@@ -112,6 +112,8 @@ node src\workflows\script\generate-preview.mjs out\pages\006-travel-agency-homep
 
 脚本使用已有的 Playwright Chromium，等待页面网络空闲、字体及首屏图片加载完成，检查 HTTP 错误、资源加载失败、JavaScript 异常及明显空白页面后截图。统一使用 **1200 × 900 CSS 像素、deviceScaleFactor 为 1** 的桌面视口，截取首屏而非整个长页面，保持集合卡片中的预览比例一致。仍须人工打开图片核对视觉效果，自动检查无法识别所有业务错误页面；截图不能代替静态资源、交互和移动端验证。
 
+首屏加载中的视频须解码出实际画面；Chromium 取消的媒体请求仅在同一 URL 的媒体已成功解码且无媒体错误时接受，其他资源失败及 HTTP 错误仍中止截图。
+
 新结果将截图保存为 `out\pages\<prompt>\<ai model>\out\preview.png`，与 `out\index.html` 同目录。历史结果若使用 `staticDir: "."`，则截取该静态目录中的 `index.html`，将 `preview.png` 保存在模型目录根部；始终以实际配置的 `staticDir` 为准，不修改导出路径来迁就截图。
 
 输入须位于当前仓库的 `out\pages\<prompt>\<ai model>\` 内，不接受符号链接。截图以公开的 `pages\<prompt_slug>\<ai model>\` 子路径访问静态首页；slug 默认使用去编号的文件名，兼容读取历史 prompt 级记录，不依赖 `file://` 协议。默认总超时为 60 秒，可用 `--timeout-ms=120000` 调整，最大 300 秒。缺少 Chromium 时明确报错，不自动安装依赖。
@@ -132,7 +134,7 @@ node src\workflows\script\generate-preview.mjs out\pages\006-travel-agency-homep
 
 ### 页面生成工作流
 
-页面生成工作流接收 `prompt_scope` 和 `display_model_name` 两个位置参数；由 `src\workflows\script\render-prompt-page.mjs` 从 `http://localhost:8000/v1/models` 获取唯一模型，按指定范围和展示目录生成网站代码与静态首页。
+页面生成工作流接收 `prompt_scope` 和 `display_model_name` 两个位置参数；由 `src\workflows\script\render-prompt-page.mjs` 按指定范围和展示目录生成网站代码与静态首页。
 
 流程依次完成模型配置校验、已有结果检查、缺失页面生成和静态产物准备。已有结果按[覆盖检查规则](#生成覆盖检查与模型匹配)判断，不因未验证、未发布或配置未登记而重复生成源码。
 
@@ -142,7 +144,7 @@ node src\workflows\script\generate-preview.mjs out\pages\006-travel-agency-homep
 
 ### AI页面生成工作流
 
-AI 页面生成工作流以用户指定的 `<ai model>` 为输入，由 AI agent 读取 [src\workflows\AI Agent\render-prompt-pages.md](./src/workflows/AI%20Agent/render-prompt-pages.md)，按照其中的指引组织执行页面生成任务。它与页面生成工作流的目标一致，区别在于由 agent 根据 Markdown 指令安排范围、执行与恢复；具体生成操作可复用现有 `.mjs` 脚本，不重复实现安全与状态规则。
+AI 页面生成工作流以用户指定的 `<ai model>` 为输入，由 AI agent 读取 [src\workflows\AI Agent\render-prompt-pages.md](./src/workflows/AI%20Agent/render-prompt-pages.md)，按照其中的指引直接执行页面生成任务。它与页面生成工作流的目标一致，区别在于由 agent 根据 Markdown 指令安排范围、执行与恢复；`src\workflows\script\render-prompt-page.mjs` 的命令行入口不供 AI agent 直接执行，AI agent 可以读取该文件、导入并调用其中的函数。
 
 两种入口遵循相同的目录、模型身份、结果检查和状态规则，不维护两套标准。编排 agent 的模型身份不能代替实际生成页面的模型身份。
 
@@ -175,6 +177,8 @@ dist 工作流以 `deploy\config.json` 中的发布选择为输入，由 `node s
 ### publish工作流
 
 `npm run publish` 执行 `src\workflows\script\publish-site.mjs`：保留 `deploy\site\MusePages\` 根目录的 `.git`、`.ssh`、`google*.html` 和 `robots.txt`，清空其余内容，再复制 `deploy\dist\MusePages\` 中除根目录 `.git`、`.ssh` 外的内容。同名静态文件随源内容更新，源中缺少时保留已有验证文件和 `robots.txt`。目标目录缺失时自动创建；其他站点和源目录保持不变。
+
+`deploy\site\` 是本地发布目录，由主仓库忽略；其中的独立 Git 仓库单独管理，不作为主仓库的子模块提交。
 
 ### 生成覆盖检查与模型匹配
 
@@ -259,9 +263,11 @@ task\
 
 ### 页面生成脚本
 
+**`src\workflows\script\render-prompt-page.mjs` 的命令行入口不供 AI agent 直接执行；AI agent 可以读取该文件、导入并调用其中的函数，按上述 AI 页面生成工作流直接生成页面。**
+
 `src\workflows\script\render-prompt-page.mjs` 按以下顺序编排：
 
-1. **发现本地模型**：请求 `http://localhost:8000/v1/models`，要求 `data` 恰好包含一个模型，使用其有效 `id` 核对身份。
+1. **核验模型身份**：确认实际执行生成的模型 ID，用于身份核对和元数据记录，与展示标签独立。
 2. **读取需求与设计指引**：遍历原始需求 Markdown，结合 `src\workflows\AI Agent\DESIGN.md` 准备输入，不把 README、生成记录或已有代码当作原始 prompt，不擅自扩展需求。
 3. **判断是否需要生成**：对照元数据、实际代码和当前需求，按[覆盖检查规则](#生成覆盖检查与模型匹配)筛选；有效结果跳过，仅缺静态导出时保留源码，只补后续产物。
 4. **调用 Codex 生成源码**：对获准生成的缺失项，再次检查并加锁，以对应展示目录为子进程工作目录，非交互调用 `codex exec`。`-c` 指定本地 Responses 服务，`--model` 使用发现的真实模型 ID；标准输入以 `Implement the specification in render-prompt-pages.md.` 开头，在 `Arguments:` 中传入当前编号 `prompt_scope` 和用户指定的 `display_model_name`，并要求完整阅读规范、完成修改及遵循项目约定。
@@ -308,7 +314,7 @@ node --test src\workflows\script\render-prompt-pages.test.mjs src\workflows\scri
 
 文档应明确以下内容：
 
-1. **输入与范围**：接收用户指定的 `<ai model>` 和本轮授权范围，读取原始 prompt 与 `src\workflows\AI Agent\DESIGN.md`，明确真实生成模型及允许写入的位置；调用 `.mjs` 生成脚本时，由该脚本发现本地服务的唯一模型。
+1. **输入与范围**：接收用户指定的 `<ai model>` 和本轮授权范围，读取原始 prompt 与 `src\workflows\AI Agent\DESIGN.md`，明确真实生成模型及允许写入的位置。
 2. **执行依据**：沿用[页面生成脚本](#页面生成脚本)的步骤与[覆盖检查规则](#生成覆盖检查与模型匹配)，不另设判断标准。模型身份无法核实或不匹配时报告阻塞；已有有效结果跳过，需要覆盖或重试时先取得授权。
 3. **输出要求**：源码写入 `out\pages\<prompt>\<ai model>\`，静态首页及资源写入其 `out\` 子目录；按[分类与标签设置](#分类与标签设置)在 `deploy\config.json` 的 `pages[<prompt>].category` 填写有效分类，并填写模型元数据的 `tags`，无合适标签时保存 `[]`。按[项目状态元数据](#项目状态元数据)核验并记录结果，登记默认关闭的发布选项，不把 Agent 返回成功当作生成完成。
 4. **恢复与交付**：约定超时、有限重试和中断恢复方式，保留已有有效产物；结束时汇总生成、跳过、待确认、失败及剩余缺失项，说明原因和后续步骤，不自动部署目标网站。
@@ -365,11 +371,11 @@ prompt 目录仅容纳模型结果目录。公开标题与 slug 保存在 `deplo
 
 ### 模型与发布配置
 
-生成脚本直接请求无认证本地服务 `http://localhost:8000/v1/models`，使用唯一模型的 `data[0].id` 作为 Codex `--model`、报告模型名和元数据 `modelId`；`src\workflows\config.json` 已由在线发现替代。零个、多个或无效模型 ID 均明确报错，连接超时为 10 秒。
+真实模型身份以实际执行生成的模型 ID 为准，记录到报告和元数据 `modelId`。AI agent 直接生成时使用自身的真实模型 ID；调用生成服务时核验实际服务模型。
 
-`display_model_name` 仅指定展示目录，保留大小写；例如 `003 QWen3` 写入 `out\pages\<prompt>\QWen3\`。每次运行（含 `--check` 和补登记）先发现模型，因此需要本地服务在线；已有结果仍按真实模型身份校验并保留源码。AI Agent 的范围由本轮任务约定，发布选择独立保存在 `deploy\config.json`。
+`display_model_name` 仅指定展示目录，保留大小写；例如 `003 QWen3` 写入 `out\pages\<prompt>\QWen3\`。已有结果按真实模型身份校验并保留源码。AI Agent 的范围由本轮任务约定，发布选择独立保存在 `deploy\config.json`。
 
-实际生成还需兼容的 Codex CLI，以及服务的 `POST /v1/responses`、流式响应和工具调用支持。模型列表仅证明服务声明提供该 ID；Codex 事件报告不同模型 ID 时会拒绝结果。隔离测试使用模拟服务与子进程，真实服务联调需单独验证。
+使用 Codex 脚本入口生成时，需兼容的 Codex CLI，以及服务的 `POST /v1/responses`、流式响应和工具调用支持。模型列表仅证明服务声明提供该 ID；Codex 事件报告不同模型 ID 时会拒绝结果。隔离测试使用模拟服务与子进程，真实服务联调需单独验证。脚本入口的服务发现逻辑不作为 AI agent 直接生成的前置条件。
 
 生成脚本与发布器使用 **version 2** 发布配置。`pages` 以原始 prompt Markdown 文件名（不含 `.md`，保留内部编号）为 key，每个值为 prompt 对象，其 `pages` 字段保存模型页面数组。新选项保持 `enabled: false`、`deployed: false`，同步保留已有开关、发布状态、模型顺序及用户展示信息；已有 slug 或导出路径与元数据冲突时报告登记失败。
 

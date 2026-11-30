@@ -1,0 +1,42 @@
+export async function verify(page, assert)
+{
+    const base = page.url().split("#")[0];
+    await page.goto(base + "#scenario?node=1");
+    await assert.match(await page.locator("#evidence").innerText(), /Broad service role/);
+    await page.locator("#role").selectOption("ciso");
+    await assert.match(await page.locator("#evidence").innerText(), /Potential impact first/);
+    await page.getByRole("button", { name: "Simulate approved review" }).click();
+    await assert.match(await page.locator("#action-status").innerText(), /Acknowledge/);
+    await page.locator("#owner-approval").check();
+    await page.getByRole("button", { name: "Simulate approved review" }).click();
+    await assert.match(await page.locator("#action-status").innerText(), /exposure remains unverified/);
+    await page.getByRole("button", { name: "Reset scenario" }).click();
+    await assert.equal(await page.locator("#owner-approval").isChecked(), false);
+    await page.goto(base + "#integrations");
+    await page.locator('[name="category"]').selectOption("Endpoint");
+    await page.locator('[name="status"]').selectOption("Prototype");
+    await assert.match(await page.locator("#integration-results").innerText(), /No integrations match/);
+    await page.getByRole("button", { name: "Reset integrations" }).click();
+    await page.locator('#integration-results button').first().click();
+    await assert.match(await page.locator("#integration-copy").innerText(), /No secret values/);
+    await page.keyboard.press("Escape");
+    await assert.equal(await page.locator("#integration-dialog").evaluate((dialog) => dialog.open), false);
+    await page.goto(base + "#trust");
+    await page.locator("#resource-filter").selectOption("Data handling");
+    await assert.equal(await page.locator("#resources .resource").count(), 1);
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download sample text brief" }).click();
+    await assert.equal((await download).suggestedFilename(), "northstar-concept-brief.txt");
+    await page.goto(base + "#briefing");
+    await page.locator("#environment").selectOption("regulated");
+    await assert.match(await page.locator("#environment-guidance").innerText(), /No certification is claimed/);
+    await page.getByRole("button", { name: "Review technical agenda" }).click();
+    await assert.equal(await page.locator("#review-dialog").evaluate((dialog) => dialog.open), false);
+    await page.locator('[name="consent"]').check();
+    await page.getByRole("button", { name: "Review technical agenda" }).click();
+    await assert.match(await page.locator("#review-summary").innerText(), /Residency and deletion questions/);
+    await page.getByRole("button", { name: "Confirm local demonstration" }).click();
+    await assert.match(await page.locator("#success-copy").innerText(), /Nothing was sent, connected or scheduled/);
+    await page.goto(base + "#home");
+    return 14;
+}
